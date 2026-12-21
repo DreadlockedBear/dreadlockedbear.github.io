@@ -1,0 +1,50 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dreadybear • CSS для Janitor AI</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1120px,91%);background:#101116;color:#f5f4ed;font:16px Arial;color-scheme:dark}header,nav,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:24px 0;font:bold 13px monospace;letter-spacing:1px}b,em,small{color:#cbfa72}button,input,textarea{font:inherit;color:inherit;background:transparent;border:1px solid #474852;padding:11px 16px;border-radius:22px;max-width:100%}button{cursor:pointer}button:hover,.on{background:#cbfa72;color:#141519;border-color:transparent}section{position:relative;overflow:hidden;padding:5vw 0 4vw;border-block:1px solid #35363c}h1{font-size:clamp(48px,8.7vw,114px);letter-spacing:-.08em;line-height:.91;margin:0;position:relative}em{font-family:Georgia;font-weight:400}canvas{position:absolute;right:-4%;top:0;width:54%;height:100%}p,footer{color:#afb1be;line-height:1.55}section p{position:relative;margin:25px 0 0}nav{padding:30px 0}nav div{display:flex;gap:6px;flex-wrap:wrap}article{border-top:1px solid #38393e;padding:22px 0;display:grid;grid-template-columns:29% 1fr auto;align-items:center;gap:4%}figure{margin:0;min-height:145px;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 70% 120%,#935ee3,transparent 70%),#262338}h2{font-size:clamp(24px,3vw,40px);margin:9px 0;letter-spacing:-.05em;overflow-wrap:anywhere}article p{margin:0;overflow-wrap:anywhere}small{font:13px monospace}pre{background:#090a0d;overflow:auto;padding:20px;max-height:52vh;line-height:1.6}dialog{width:min(760px,94%);background:#1b1c22;border:1px solid #52535d;border-radius:20px;padding:24px}dialog::backdrop{background:#05060adc}form input,textarea{width:100%;margin:7px 0 15px;border-radius:10px}textarea{font:15px monospace}footer{border-top:1px solid #38393e}a{color:inherit}select{padding:10px;margin-bottom:12px}#msg{position:fixed;bottom:15px;left:5%;background:#cbfa72;color:black;padding:12px} @media(max-width:700px){article{grid-template-columns:1fr;gap:16px}canvas{opacity:.55;width:48%}section{padding:42px 0}section p{max-width:60%}nav input{width:100%}header{font-size:11px}nav button{padding:9px 12px}}
+</style>
+<header><strong><b>✳</b> DREADYBEAR</strong><span>JANITOR AI / CSS</span></header>
+<section><canvas></canvas><h1>Архив<br><em>стилей</em></h1><p>CSS для оформления профилей Janitor AI</p></section>
+<nav><div id="tabs"></div><input id="query" type="search" placeholder="Поиск по архиву" aria-label="Поиск"></nav><main></main>
+<footer><span id="count"></span><button id="edit" hidden>＋ Редактор архива</button></footer>
+<dialog id="view"><div class="bar"><h2 id="title"></h2><button onclick="this.closest('dialog').close()">Закрыть</button></div><pre tabindex="0"></pre><div class="bar"><button class="on" id="copy">Копировать CSS</button><button id="save">Скачать .css ↓</button></div></dialog>
+<dialog id="editor"><form><div class="bar"><h2>Редактор архива</h2><button type="button" onclick="editor.close()">Закрыть</button></div>
+<p>Изменения попадут в скачанный index.html. Чтобы опубликовать их, замените файл в репозитории. Для следующей правки откройте последнюю копию.</p>
+<select id="pick" aria-label="Выбрать работу"></select>
+<label>Название<input required id="nameField"></label><label>Категория<input required id="category"></label><label>Описание<input id="desc"></label><label>CSS без тегов style<textarea required rows="9" id="css"></textarea></label>
+<div class="bar"><button class="on">Сохранить и скачать index.html</button><button type="button" id="remove">Удалить и скачать</button></div></form></dialog>
+<script type="application/json" id="data">[
+{"name":"Северное сияние","cat":"Фон","desc":"Сиреневое свечение на тёмном фоне страницы.","css":"body {\n  background: radial-gradient(ellipse at 70% 100%, #935ee3, transparent 70%), #262338 !important;\n  background-attachment: fixed !important;\n}"},
+{"name":"Лаймовый акцент","cat":"Текст","desc":"Яркое выделение текста при копировании.","css":"::selection {\n  color: #101116;\n  background: #cbfa72;\n}"},
+{"name":"Полярная звезда","cat":"Детали","desc":"Светлая звезда перед именем в профиле.","css":".pp-uc-title::before {\n  content: '✦';\n  margin-right: .4em;\n  color: #fff3cc;\n  text-shadow: 0 0 14px #ffd483;\n}"}
+]</script>
+<script>
+const $=s=>document.querySelector(s),items=JSON.parse($('#data').textContent),base=document.documentElement.cloneNode(true),el=(tag,t)=>{let n=document.createElement(tag);n.textContent=t;return n}
+let filter=''
+function download(name,t){let a=el('a','');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function render(){
+tabs.replaceChildren();$('main').replaceChildren()
+for(let c of new Set(['',...items.map(i=>i.cat)])){let b=el('button',c||'Все');b.className=c===filter?'on':'';b.onclick=()=>{filter=c;render()};tabs.append(b)}
+let n=0
+items.forEach((i,j)=>{
+if(filter&&filter!==i.cat||!Object.values(i).join(' ').toLowerCase().includes(query.value.trim().toLowerCase()))return
+n++
+let row=el('article',''),f=el('figure',''),d=el('div',''),b=el('button','Открыть код ↗')
+if(i.cat==='Текст'){f.style.background='#242932';let t=el('span','Aa Бб');t.style.cssText='font:italic 48px Georgia;background:#cbfa72;color:#15161a';f.append(t)}
+else if(i.cat==='Детали'){f.style.cssText='background:radial-gradient(circle,#67483e,#241f29);color:#fff3cc;font:72px Georgia;text-shadow:0 0 20px #ffd483';f.textContent='✦'}
+else if(i.name!=='Северное сияние'){f.style.font='italic 52px Georgia';f.textContent='{ }'}
+d.append(el('small',String(j+1).padStart(2,'0')+' / '+i.cat),el('h2',i.name),el('p',i.desc))
+b.onclick=()=>{$('#title').textContent=i.name;$('pre').textContent=i.css;copy.textContent='Копировать CSS';copy.onclick=async()=>{try{await navigator.clipboard.writeText(i.css);copy.textContent='Скопировано ✓'}catch{getSelection().selectAllChildren($('pre'));copy.textContent='Нажмите Ctrl+C / ⌘C'}};save.onclick=()=>download(i.name+'.css',i.css);view.showModal()}
+row.append(f,d,b);$('main').append(row)})
+count.textContent='Найдено работ · '+n;if(!n)$('main').append(el('p','Работ не найдено.'))
+}
+query.oninput=render;render()
+edit.hidden=location.protocol!=='file:'
+pick.add(new Option('＋ Новая работа','-1'));items.forEach((i,j)=>pick.add(new Option(i.name,j)))
+pick.onchange=()=>{let i=items[pick.value]||{};nameField.value=i.name||'';category.value=i.cat||'';desc.value=i.desc||'';css.value=i.css||'';$('#remove').hidden=!i.name}
+edit.onclick=()=>{pick.onchange();editor.showModal()}
+function exportPage(list){base.querySelector('#data').textContent=JSON.stringify(list,null,2).replaceAll('<','\\u003c');download('index.html','<!doctype html>'+base.outerHTML);editor.close()}
+$('form').onsubmit=e=>{e.preventDefault();let list=items.slice();list.splice(+pick.value<0?0:+pick.value,+pick.value<0?0:1,{name:nameField.value,cat:category.value,desc:desc.value,css:css.value});exportPage(list)}
+$('#remove').onclick=()=>{if(confirm('Удалить работу из новой копии?'))exportPage(items.filter((_,j)=>j!==+pick.value))}
+let cv=$('canvas'),ctx=cv.getContext('2d');cv.width=1200;cv.height=700
+for(let k=0;k<90;k++){ctx.beginPath();for(let x=-600;x<=600;x+=3){let y=148*Math.sin(x/143+k*.026)+k*2.7-120-x*.22;ctx.lineTo(x+600,y+350)}ctx.strokeStyle='hsla('+(265-k*1.98)+',88%,75%,.78)';ctx.lineWidth=1.6;ctx.stroke()}
+</script></html>
