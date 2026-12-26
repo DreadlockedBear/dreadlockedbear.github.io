@@ -1,68 +1,78 @@
-<!doctype html>
-<html lang="ru">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DreadyBear — CSS для Janitor AI</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DreadyBear • Ночная смена — CSS для Janitor AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:auto;width:min(1160px,91%);background:#f7f4ec;color:#231f1c;font:16px Arial,sans-serif}
-header,nav,footer,.row,#tabs{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header,footer{padding:21px 0;font:bold 14px monospace}
-strong{font:900 22px Arial;letter-spacing:-1.3px}
-b,em,a,header strong span{color:#c43421}
-button,input,textarea,select{font:inherit;color:inherit;background:none;border:1px solid #c8c3ba;padding:11px 16px;border-radius:7px;max-width:100%}
-button{cursor:pointer;font-weight:600;font-size:14px}
-button:hover,.active{background:#24211f;color:white;border-color:transparent}
-section{position:relative;border-block:1.5px solid;padding:50px 0;overflow:hidden}
-h1{font-size:clamp(65px,9vw,119px);letter-spacing:-.085em;line-height:.97;margin:16px 0 20px}
-em{font:italic 1.05em/.9 Georgia,serif;letter-spacing:-.08em}
-p{line-height:1.45;color:#615b55;margin:0}
-section p{font-size:18px;max-width:60%}
-small,section b{font: bold 12px monospace;letter-spacing:1.4px;text-transform:uppercase}
-svg{position:absolute;width:36%;right:1%;bottom:0;max-height:98%}
-nav{padding:26px 0}
-#tabs{justify-content:start;gap:5px}
-#tabs button{border-radius:40px}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:36px 22px;padding-bottom:48px}
-article{min-width:0;position:relative;overflow-wrap:anywhere}
-figure{margin:0 0 20px;background:#24222b;height:clamp(180px,16vw,220px);display:grid;place-items:center;overflow:hidden;border-radius:12px;color:#fff;font:italic 68px Georgia}
+body{margin:0;background:#121020;color:#fff0d6;font:16px/1.45 monospace;color-scheme:dark}
+button,input,textarea,select,a{color:inherit;font:inherit;max-width:100%}
+button,input,textarea,select{background:#231e38;border:1px solid #665071;padding:10px 14px}
+button{cursor:pointer;font-weight:bold}
+button:hover,.active,button:focus-visible{background:#ff93ae;color:#201329;border-color:#ff93ae}
+header,nav,footer,.row,#tabs{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer,main,nav,#notice{width:min(1180px,91%);margin:auto}
+header,footer{padding:16px 0;font-size:14px}
+header strong{font:bold 21px monospace;letter-spacing:-1px}
+b,a,small{color:#ff98af}
+#basket{color:#7df8de;border-color:#487679}
+#basket:hover,#basket:focus-visible{color:#161229;background:#7df8de}
+section{position:relative;isolation:isolate;overflow:hidden;height:max(525px,45vw,min(70svh,760px));border-block:3px solid #080818;background:#211932}
+canvas{height:100%;width:100%;position:absolute;inset:0;image-rendering:pixelated;object-fit:cover;object-position:67% 50%;z-index:-3}
+section:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#100d21 0%,#100d21ed 20%,#100d21bb 36%,transparent 60%),repeating-linear-gradient(#10092112 0 1px,transparent 1px 4px)}
+.intro{width:min(1180px,91%);margin:auto;position:relative;top:50%;transform:translateY(-50%);pointer-events:none}
+.intro button{pointer-events:auto}
+.intro b{letter-spacing:2px;font-size:13px;color:#7df8de}
+h1{font:1000 clamp(68px,8.2vw,124px)/.86 Arial,sans-serif;letter-spacing:-.075em;text-transform:uppercase;margin:22px 0 32px;text-shadow:0 5px #98525e,0 10px #23132e;transform:skewY(-4deg);transform-origin:left}
+h1 span{color:#ff8aa9;text-shadow:0 5px #a03361,0 10px #23132e}
+.intro button{display:block;margin:10px 0;padding:12px 19px;box-shadow:4px 4px #0b0718}
+#talk{position:absolute;bottom:5%;left:65%;transform:translateX(-50%);background:#fff1d7;color:#26182d;text-align:left;width:min(405px,40%);border:4px solid #140e23;box-shadow:4px 4px #140e23;padding:13px 18px;line-height:1.4}
+#talk:before{content:"DREADYBEAR";display:block;font:bold 12px monospace;letter-spacing:2px;color:#b02f5c;margin-bottom:4px}
+#talk:after{content:"▼";color:#b02f5c;float:right;animation:blink 1.3s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){#talk:after{animation:none}}
+nav{padding:30px 0}#tabs{justify-content:start;gap:5px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px 22px;padding-bottom:50px}
+article{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column}
+figure{margin:0 0 16px;background:#27233a;height:195px;display:grid;place-items:center;overflow:hidden;color:white;font:italic 68px Georgia}
 figure img{width:100%;height:100%;object-fit:cover;min-height:0}
 figure span{background:#cbfa72;color:#17181c;line-height:1;padding:0 6px}
 .s3{background:radial-gradient(ellipse at 70% 100%,#935ee3,transparent 70%),#262338}
-.s2{background:#17181c}
+.s2{background:#1e2028}
 .s1{background:radial-gradient(circle,#664231,#221822 75%);color:#fff3cc;text-shadow:0 0 30px #ffd483;font:96px Georgia}
-article button{display:flex;justify-content:space-between;text-align:left;width:100%;border:none;padding:8px 0;font-size:25px;letter-spacing:-1px}
-article button:after{content:'↗';font-weight:400}
-article button:before{content:'';position:absolute;inset:0}
-article button:hover,article:hover button{background:none;color:#c43421}
-footer{border-top:1px solid}
-dialog{width:min(620px,94%);background:#f7f4ec;color:inherit;border:none;border-radius:14px;padding:26px;overflow-wrap:anywhere}
-dialog::backdrop{background:#18120ecc}
+article button:first-of-type{text-align:left;border:none;background:none;color:#fff0d6;font:bold 25px Arial;padding:6px 0}
+article button:first-of-type:after{content:' ↗';color:#7df8de}
+article button:first-of-type:hover{color:#ff98af}
+article p{flex:1;margin:5px 0 16px;color:#c0b8d4}
+article figure{cursor:pointer}article:hover figure{outline:2px solid #ff98af}
+footer{border-top:1px dashed #665071}
+dialog{width:min(640px,94%);background:#181429;color:inherit;border:2px solid #ff98af;padding:24px;overflow-wrap:anywhere}
+dialog::backdrop{background:#080617dc}
 h2{margin:6px 0}
-pre,textarea{font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#211f20;color:#fff4d9;padding:18px;border-radius:8px;max-height:40vh;overflow:auto}
-label,dialog p{display:block;margin:15px 0}
-label>*{display:block;width:100%;margin-top:6px}
-select{width:100%}
-@media(max-width:850px){section{padding:30px 0}section p{font-size:15px;max-width:50%}em{display:block}svg{width:48%;right:-2%}nav input{width:100%}strong{font-size:20px}header button{padding:9px}#tabs button{padding:10px 13px}}
+pre,textarea{font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#0e0b1b;color:#fff4d9;padding:16px;max-height:40vh;overflow:auto}
+label,dialog p{display:block;margin:15px 0}label>*{display:block;width:100%;margin-top:6px}select{width:100%}
+#receipt{background:#fff1d7;color:#21172d;border:0}
+#lines .row{border-bottom:1px dashed;padding:9px 0}#receipt button{color:#fff1d7}#receipt button:hover{color:#21172d}
+@media(max-width:900px){canvas{object-position:72% center}#talk{left:71%;width:47%}h1{font-size:7.8vw}}
+@media(max-width:680px){
+header strong{font-size:17px}header button{font-size:13px;padding:9px}header .help{display:none}
+section{height:605px}canvas{height:410px;top:123px;object-position:70% center}
+section:before{background:linear-gradient(#141026 0 20%,transparent 38% 68%,#141026 87%)}
+.intro{top:0;transform:none;height:100%;padding-top:20px}
+h1{font-size:clamp(41px,10.5vw,65px);margin:17px 0;transform:skewY(-2deg)}
+h1 br{display:none}.intro b{font-size:11px}
+.actions{position:absolute;bottom:15px;display:grid;gap:8px;width:100%}.intro button{margin:0}
+#talk{left:50%;bottom:138px;width:91%;font-size:14px;padding:10px;min-height:84px}
+nav input{width:100%}#tabs button{padding:9px;font-size:14px}
+}
 </style>
-<header><strong><span>✳</span> DreadyBear</strong><button onclick="help.showModal()">Как установить?</button></header>
-<section><b>Janitor AI &nbsp;/&nbsp; CSS</b><h1>Архив <em>стилей</em></h1><p>Готовый CSS для твоего профиля на Janitor AI</p>
-<svg viewBox="0 0 380 260" aria-hidden="true" fill="#24211f">
-<g fill="#cd3722"><path d="M49 52q3 25 23 27-20 2-23 27-3-25-23-27 20-2 23-27M329 14q2 16 16 18-14 2-16 18-2-16-16-18 14-2 16-18"/>
-<text x="275" y="92" font-family="monospace" font-weight="bold" font-size="34" transform="rotate(12 275 92)">&lt;/&gt;</text></g>
-<g transform="rotate(-9 166 117)">
-<circle cx="105" cy="58" r="33"/><circle cx="229" cy="58" r="33"/>
-<path d="M66 117C70 4 261 4 267 117Q273 158 237 177Q298 181 302 260H19Q25 171 94 173Q60 156 66 117"/>
-<g fill="#f7f4ec"><ellipse cx="174" cy="136" rx="43" ry="29"/><ellipse cx="135" cy="104" rx="6" ry="9"/><ellipse cx="208" cy="104" rx="6" ry="9"/></g>
-<ellipse cx="174" cy="124" rx="14" ry="8"/><path d="M174 130v10q-10 11-18 0m18 0q10 11 18 0" stroke="#24211f" stroke-width="4" fill="none"/>
-</g>
-<path d="M146 252l26-104q2-8 10-8h171q9 0 6 10l-26 102zM80 252h256v10H80z" fill="#d53b24" stroke="#f7f4ec" stroke-width="5"/>
-<text x="229" y="217" fill="#fff6e4" font-size="50">✳</text>
-<path d="M49 242q6-44 54-25q19 8 12 26m-17-13-3 11m-14-13-4 12" fill="none" stroke="#f7f4ec" stroke-width="4" stroke-linecap="round"/>
-</svg></section>
+<header><strong><b>✳</b> DreadyBear</strong><div class="row"><button class="help" onclick="help.showModal()">Как установить?</button><button id="basket">Чек [0]</button></div></header>
+<section>
+<canvas width="480" height="216" aria-label="Медведь за кассой ночного магазина, за окном город"></canvas>
+<div class="intro"><b>OPEN 24/7 • JANITOR AI CSS</b><h1>Ночная<br> <span>смена</span></h1>
+<div class="actions"><button class="active" onclick="document.querySelector('nav').scrollIntoView()">▶ Забрать CSS</button><button id="coffee">Угостить кассира кофе</button></div></div>
+<button id="talk">Я устал, босс. У меня опять на мобилке всё уехало вправо.</button></section>
+<dialog id="receipt"><div class="row"><h2>ЧЕК № 000404</h2><button onclick="receipt.close()">Закрыть</button></div><p>DREADYBEAR / НОЧНАЯ СМЕНА</p><div id="lines"></div><p>ИТОГО ................ 0 ₽</p><button id="collect">Забрать весь CSS ↗</button></dialog>
 <nav><div id="tabs"></div><input type="search" id="query" placeholder="Поиск по названию или CSS" aria-label="Поиск"></nav>
 <p id="notice" role="status"></p><main></main>
-<footer><span id="count"></span><button id="edit">＋ Редактор автора</button></footer>
+<footer><button onclick="help.showModal()">Как установить?</button><span id="count"></span><button id="edit">＋ Редактор автора</button></footer>
 <dialog id="help"><h2>Установка на Janitor AI</h2><p>Открой стиль и нажми «Копировать со &lt;style&gt;». В редакторе профиля открой исходный HTML описания, вставь блок после существующего кода и сохрани профиль.</p><p>Если у тебя уже открыт блок &lt;style&gt;, вставь внутрь только CSS.</p><button onclick="help.close()">Понятно</button></dialog>
 <dialog id="view"><div class="row"><h2 id="heading"></h2><button onclick="view.close()">Закрыть</button></div><pre tabindex="0"></pre><div class="row"><button class="active" id="wrap">Копировать со &lt;style&gt;</button><button id="copy">Только CSS</button><button id="save">Скачать .css ↓</button></div><p id="statusText" role="status"></p></dialog>
 <dialog id="editor"><div class="row"><h2>Редактор автора</h2><button onclick="editor.close()">Закрыть</button></div>
@@ -99,10 +109,91 @@ function render(){
  if(i.cover?.startsWith('https://')){const im=el('img');im.loading='lazy';im.alt='';im.onerror=()=>f.textContent='{ }';im.src=i.cover;f.append(im)}
  else if(id==='s2')f.append(el('span','Aa Бб'))
  else f.textContent=id==='s1'?'✦':id==='s3'?'':'{ }'
- b.onclick=()=>show(i);row.append(f,el('small',i.cat),b,el('p',i.desc));main.append(row)}
+ b.onclick=()=>show(i);f.onclick=b.onclick
+ const add=el('button',chosen.has(id)?'✓ В чеке · убрать':'+ В чек')
+ add.onclick=()=>{if(chosen.has(id))chosen.delete(id);else chosen.add(id);total();render()}
+ row.append(f,el('small',i.cat),b,el('p',i.desc),add);main.append(row)}
  count.textContent='Найдено работ · '+main.childElementCount
  if(!main.childElementCount)main.append(el('p','Ничего не найдено. Измени запрос или категорию.'))
 }
+const ctx=document.querySelector('canvas').getContext('2d')
+const ink='#150f26',pink='#ff86ab',mint='#85f6de',cream='#ffdcaa'
+let seed=473
+function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function oval(x,y,w,h,c){for(let j=-h;j<=h;j++){let r=Math.round(w*Math.sqrt(1-(j/h)**2));rect(x-r,y+j,2*r+1,1,c)}}
+function label(t,x,y,size,c){ctx.fillStyle=c;ctx.font='bold '+size+'px monospace';ctx.fillText(t,x,y)}
+function scene(coffee=0){
+seed=473
+for(let y=0;y<161;y++)rect(0,y,480,1,'hsl('+(247+y*.5)+' 48% '+(19+y*.31)+'%)')
+for(let i=0;i<150;i++)rect(rnd()*480,rnd()*90,1,1,'#ffcce7')
+oval(380,47,17,17,'#ffa3bb');oval(380,47,14,14,cream)
+for(let i=0;i<25;i++)rect(250+rnd()*180,48+rnd()*25,5+rnd()*32,1,'#ee89ab')
+for(let n=0;n<2;n++)for(let x=185;x<442;){
+ let w=10+Math.floor(rnd()*22),y=58+n*26+Math.floor(rnd()*38),c=n?'#292244':'#593767'
+ rect(x,y,w,90,c);rect(x+4,y-5,6,6,c);rect(x+5,y-13,1,12,c);rect(x+5,y-14,1,1,pink)
+ for(let j=x+3;j<x+w-2;j+=5)for(let k=y+4;k<151;k+=7)if(rnd()>.53)rect(j,k,2,3,[mint,pink,cream,'#927abb'][Math.floor(rnd()*4)])
+ x+=w+1
+}
+for(let x of [225,268,405,420]){rect(x,0,6,170,ink);rect(x,0,1,160,'#95638e')}
+for(let j=0;j<6;j++){rect(222,j*4,200,3,'#291831');rect(222,j*4,200,1,'#975080')}
+for(let x of [0,414]){
+ rect(x,0,226,174,ink)
+ for(let y=5;y<170;y+=39){
+ rect(x+2,y,221,34,'#442849');rect(x+2,y,221,2,pink)
+ for(let i=x+4;i<x+216;i+=13){
+ let c=['#de617a','#668abb','#e89665','#509b99','#9b6096'][Math.floor(rnd()*5)],h=15+Math.floor(rnd()*9)
+ rect(i,y+34-h,11,h,c);rect(i+2,y+32-h,7,2,c);rect(i+3,y+30-h,5,2,ink)
+ rect(i+1,y+36-h,1,h-4,'#ffffff55');rect(i+8,y+34-h,3,h,'#140d263d')
+ rect(i+1,y+21,9,7,cream);rect(i+3,y+23,5,3,c);rect(i,y+36,6,2,'#ffeec4')
+ }}
+}
+rect(278,0,1,17,ink);rect(342,0,1,17,ink)
+rect(271,16,79,25,ink);rect(273,18,75,21,pink);rect(274,19,73,19,'#451e42')
+ctx.shadowColor=pink;ctx.shadowBlur=6;label('OPEN',280,34,17,pink);label('24H',324,32,10,mint);ctx.shadowBlur=0
+// Cashier
+function fur(x,y,w,h){oval(x,y,w,h,ink);oval(x,y-1,w-3,h-3,'#9d4757');oval(x-1,y-3,w-5,h-5,'#cf735e')}
+oval(335,154,47,41,ink);oval(335,154,43,38,'#397582')
+rect(308,128,55,36,'#25223d');rect(315,133,17,7,cream);label('BEAR',316,139,6,ink)
+for(let x of [301,369]){fur(x,73,16,16);oval(x,73,8,8,'#753248')}
+fur(335,101,46,34)
+oval(335,111,19,13,cream)
+for(let x of [313,357]){
+ rect(x-5,98,11,3,ink);rect(x-1,100,4,4,ink);rect(x-4,106,9,1,'#9d4757');rect(x-7,109,8,2,'#ff9079')
+}
+oval(335,106,6,4,ink);rect(334,108,2,7,ink);rect(329,114,12,2,ink)
+oval(333,73,34,17,ink);oval(333,72,31,14,'#b52e5e');oval(327,69,23,10,'#ec5275')
+rect(296,77,71,7,ink);rect(297,77,66,3,pink);label('CSS',318,74,12,cream)
+rect(0,154,480,62,ink);rect(0,157,480,21,'#905071');rect(0,158,480,2,'#feb285');rect(0,179,480,3,pink)
+for(let i=0;i<120;i++)rect(rnd()*480,162+rnd()*15,2+rnd()*15,1,'#512c51')
+for(let x of [300,370]){fur(x,151,16,12);for(let j=-4;j<7;j+=5)rect(x+j,155,1,4,ink)}
+rect(232,115,59,36,ink);rect(235,118,53,28,'#426476');rect(238,121,47,22,'#142333');label('0.00',242,137,15,mint)
+rect(255,150,12,10,ink);rect(234,158,54,5,ink)
+rect(389,136,20,29,ink);rect(391,138,16,24,cream);rect(391,144,16,11,'#c9446b');label('!!',394,153,9,cream);rect(387,136,24,4,ink)
+if(coffee){for(let j=0;j<3;j++)for(let k=0;k<16;k++)rect(393+5*j+2*Math.sin(k*.5),132-k,1,1,'#fff4da');for(let x of [313,357]){oval(x,100,6,7,ink);rect(x-2,96,3,3,cream)}}
+}
+scene()
+let cups=0,line=0
+const jokes=['Пакет нужен? У нас только ZIP.','Я поставил !important. Теперь у нас две важные проблемы.','Вам Киришиму в пакет или так понесёте?','Пробил один пиксель. Почему в чеке сто вьюпортов?','До конца смены осталось 3 правки. Так было и вчера.']
+talk.onclick=()=>talk.textContent=jokes[line++%jokes.length]
+coffee.onclick=()=>{
+ scene(++cups)
+ talk.textContent=['Спасибо. Я опять чувствую каскад.','Теперь я слышу, как грузятся шрифты.','БОСС Я ВИЖУ ХЭШКЛАССЫ ЗАКРЫТЫМИ ГЛАЗАМИ'][cups-1]||'Кофе × '+cups+'. Пульс уже в em.'
+}
+const chosen=new Set()
+function total(){basket.textContent='Чек ['+chosen.size+']'}
+function bill(){
+ lines.replaceChildren()
+ for(const id of chosen){
+ const r=el('div'),remove=el('button','Убрать')
+ r.className='row';remove.onclick=()=>{chosen.delete(id);total();bill();render()}
+ r.append(el('span',items[id].name),remove);lines.append(r)}
+ if(!chosen.size)lines.textContent='Пока пусто. Выбери «+ В чек» под нужными стилями.'
+ collect.hidden=!chosen.size
+}
+basket.onclick=()=>{bill();receipt.showModal()}
+collect.onclick=()=>{receipt.close();show({name:'DreadyBear',css:[...chosen].map(id=>items[id].css).join('\n\n')})}
+
 query.oninput=render;render()
 edit.onclick=()=>{
  pick.replaceChildren(new Option('＋ Новая работа',''))
@@ -123,6 +214,6 @@ document.querySelector('form').onsubmit=e=>{
 }
 fetch('./catalog.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
  if(!data||!Object.values(data).every(i=>i.name&&i.cat&&i.css))throw Error()
- items=data;render()
+ items=data;for(const id of chosen)if(!items[id])chosen.delete(id);total();bill();render()
 }).catch(()=>notice.textContent='Открыта резервная копия. Обнови страницу позже.')
 </script></html>
