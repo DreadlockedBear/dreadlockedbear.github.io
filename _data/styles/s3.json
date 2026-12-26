@@ -1,0 +1,6 @@
+{
+  "name": "Северное сияние",
+  "cat": "Фон",
+  "desc": "Сиреневое свечение на тёмном фоне страницы.",
+  "css": "body {\n  background: radial-gradient(ellipse at 70% 100%, #935ee3, transparent 70%), #262338 !important;\n  background-attachment: fixed !important;\n}"
+}
