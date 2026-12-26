@@ -1,0 +1,6 @@
+{
+  "name": "Полярная звезда",
+  "cat": "Детали",
+  "desc": "Светлая звезда перед именем в профиле.",
+  "css": ".pp-uc-title::before {\n  content: '✦';\n  margin-right: .4em;\n  color: #fff3cc;\n  text-shadow: 0 0 14px #ffd483;\n}"
+}
