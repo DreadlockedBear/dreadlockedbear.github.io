@@ -41,7 +41,7 @@ function initial(){return {bg:'#2a2143',list:[
  layer('actions',[480,353,234,62,20,14],[80,463,230,58,18,14],'','#251e37','#91efdc'),
 ]}}
 const actionRow=types.actions[1]
-const actionSelector=':is('+actionRow+',.chakra-stack:has(> .pp-uc-follow-button)):has(.pp-uc-follow-button,.pp-uc-options-menu,.Btn)'
+const actionSelector=':is('+actionRow+',[class*="_actionsRow_"],.chakra-stack:has(> .pp-uc-follow-button)):has(.pp-uc-follow-button,.pp-uc-options-menu,.Btn)'
 const demo=l=>l.t==='text'&&['✦   OPEN 24 / 7   ✦','Я устал, босс. Даже в превью.'].includes(l.text)
 let data=initial(),mode=0,view=false,historyStack=[],drag=null
 try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
@@ -53,6 +53,7 @@ function draw(){
  const [w,h]=dims[mode]
  stage.style.cssText='max-width:'+w+'px;aspect-ratio:'+w+'/'+h+';background:'+data.bg
  stage.replaceChildren()
+ if(view){nativePreview(w,h);return}
  data.list.forEach((l,i)=>{
  const [x,y,a,b,f,r]=l.g[mode],n=document.createElement('div')
  n.className='item'+(l.id===id&&!view?' sel':'')
@@ -155,14 +156,14 @@ function generate(){
 .profile-page-container-flex-box { width:100%; min-width:0; }
 ${root} { display:block!important; position:relative!important; isolation:isolate; container-type:inline-size; width:100%!important; min-width:0!important; max-width:1080px!important; height:auto!important; min-height:0!important; aspect-ratio:1080/560; padding:0!important; margin:0!important; border:none!important; border-radius:0!important; box-shadow:none!important; background:${data.bg}!important; overflow:visible!important; }
 ${root} :is(.profile-background-box-1,.profile-background-box-2,.profile-background-box-3) {display:none!important}
-${root} :is(.profile-info-wrapper-box,.profile-info-stack,.profile-info-hstack,.profile-info-stack-inner,.profile-info-stack-inner-flex,.pp-uc-about-me,.css-3nlpdq) {display:contents!important; overflow:visible!important}
-${root} .pp-uc-avatar {width:100%!important; height:100%!important; object-fit:cover; border-radius:inherit!important}
+${root} :is(.profile-info-wrapper-box,.profile-info-stack,.profile-info-hstack,.profile-info-stack-inner,.profile-info-stack-inner-flex,.pp-uc-about-me,.css-3nlpdq,[class*="_actions_"]:has(> [class*="_actionsRow_"])) {display:contents!important; overflow:visible!important}
+${root} .pp-uc-avatar :is(.chakra-avatar__initials,img) {width:100%;height:100%;object-fit:cover;border-radius:inherit;display:grid;place-items:center}\n${root} .pp-uc-avatar {width:100%!important; height:100%!important; object-fit:cover; border-radius:inherit!important}
 ${root} .css-1aq5geu:not(:has(.pp-uc-follow-button,.pp-uc-options-menu,.Btn)) {display:none!important}
 ${root} .pp-uc-followers-count {gap:.3em}
 ${root} ${actionSelector} {gap:8px}
 ${root} ${actionSelector} :is(.pp-uc-follow-button,.pp-uc-options-menu,.pp-uc-follow-text){color:inherit!important; font:inherit!important; background:transparent!important; border:0!important}
 ${root} ${actionSelector}:focus-within {z-index:9999!important}
-${root} button._btn_1fl1d_2 {position:absolute; top:4px; right:4px; z-index:10000}
+${root} .profile-info-stack > :has(> button[aria-label="Customize profile page"]) {position:absolute!important;right:4px;top:44px;z-index:10001}\n${root} button._btn_1fl1d_2 {position:absolute; top:4px; right:4px; z-index:10000}
 ${root} .profile-janitor-plus-box {position:absolute; top:4px; left:4px; z-index:1000}
 ${root} .profile-badges {position:absolute; bottom:0; right:0; z-index:1000}
 `
@@ -179,6 +180,57 @@ ${root} .profile-badges {position:absolute; bottom:0; right:0; z-index:1000}
  if(m)css+='}\n'
  }
  return html+'\n<style>\n'+css+'</style>'
+}
+function fitFrame(){
+ const frame=stage.querySelector('iframe')
+ if(frame)frame.style.transform='scale('+stage.getBoundingClientRect().width/dims[mode][0]+')'
+}
+window.addEventListener('resize',fitFrame)
+function nativePreview(w,h){
+ const owner=$('role').selectedIndex===1
+ const sample=t=>escapeHTML(data.list.find(l=>l.t===t).sample||types[t][2])
+ const name=sample('title').replace(/^@/,'')
+ const [number,...words]=sample('count').split(/\s+(?=[^0-9])/)
+ const frame=document.createElement('iframe')
+ frame.title='Проверка экспорта на модели Janitor'
+ frame.setAttribute('sandbox','')
+ frame.style.cssText='position:absolute;inset:0;border:0;transform-origin:0 0;width:'+w+'px;height:'+(h+146)+'px'
+ const code=generate()
+ frame.srcdoc=`<!doctype html><meta charset="utf-8"><style>
+ *{box-sizing:border-box}body{margin:0;background:#16141f;color:#eee;font:16px Arial;overflow:hidden}
+ .chakra-stack,.profile-page-flex,.profile-info-hstack,.profile-info-stack-inner-flex,.pp-uc-followers-count{display:flex}
+ .profile-info-stack,.profile-info-stack-inner{flex-direction:column}
+ .profile-info-stack-inner,.profile-info-stack-inner-flex,.pp-uc-title{overflow:hidden}
+ .pp-uc-avatar{display:grid;background:#635981;border-radius:50%;place-items:center;font-size:5cqw}
+ button,input{border:0;background:#342e47;padding:8px;border-radius:5px;color:white}
+ ._btn_1fl1d_2{background:#eb97db;color:#221b26}
+ .profile-page-container-flex-box{padding:14px;font-size:14px}
+ .character-list-pagination-flex{display:flex;gap:6px;margin-top:12px}
+ input{min-width:0;flex:1}
+ .pp-cc-list-empty{text-align:center;color:#ac9fbf}
+ </style>
+ <div class="profile-page-flex">
+ <div class="pp-uc-background profile-uc-background">
+ <div class="profile-background-box-1"></div><div class="profile-background-box-2"></div><div class="profile-background-box-3"></div>
+ <div class="profile-info-wrapper-box"><div class="chakra-stack profile-info-stack css-8g8ihq">
+ ${owner?'<div class="_root_o2nnw_1"><button aria-label="Customize profile page">⚙</button></div>':''}
+ <div class="chakra-stack profile-info-hstack css-1uodvt1">
+ <div class="pp-uc-avatar-container profile-avatar-container"><span class="chakra-avatar pp-uc-avatar"><div class="chakra-avatar__initials">DB</div></span>${owner?'<a aria-label="Edit" style="position:absolute;right:0;top:0">✎</a>':''}</div>
+ <div class="chakra-stack profile-info-stack-inner"><div class="profile-info-stack-inner-flex">
+ <h2 class="pp-uc-title profile-title-heading">@${name}</h2><div class="profile-janitor-plus-box"></div></div>
+ <div class="pp-uc-followers-count"><span>${number}</span><span>${words.join(' ')}</span></div>
+ <div class="pp-uc-member-since">${sample('since')}</div>
+ ${owner?'<button class="_btn_1fl1d_2">Редактировать профиль</button>':''}</div></div>
+ <div class="pp-uc-about-me profile-about-me">${code}</div>
+ <div class="_actions_4wbmy_227 css-3nlpdq"><div class="chakra-stack _actionsRow_4wbmy_232 css-1aq5geu">${owner?'':'<button class="pp-uc-follow-button"><span class="pp-uc-follow-text">Follow</span></button><button class="pp-uc-options-menu">···</button>'}</div></div>
+ </div></div></div>
+ <div class="profile-page-container-flex-box"><div class="chakra-tabs profile-tabs-chakra-tabs"><div class="pp-tabs-wrapper"><button class="pp-tabs-button">Персонажи</button></div>
+ <div class="pp-tabs-panels"><div class="profile-tab-panel"><div class="_characters_1t3jl_1"><div class="characters-list-container-flex">
+ <div class="character-list-pagination-flex"><div class="character-list-pagination-box"></div><input class="pp-fl-search-input" placeholder="Поиск персонажей"><button class="pp-fl-filter-button">Фильтр</button><button>Новые</button></div>
+ <div><p class="pp-cc-list-empty">Нет персонажей</p></div></div></div></div></div></div></div></div>`
+ stage.style.aspectRatio=w+'/'+(h+146)
+ stage.append(frame);fitFrame()
+ $('message').textContent='Макет пустого профиля с экспортированным CSS. '+(owner?'Вид владельца по дампу.':'Кнопки гостя смоделированы.')+' Стили интерфейса приблизительные.'
 }
 function refreshExport(){
  const missing=data.list.filter(l=>l.t==='image'&&!l.text).length
