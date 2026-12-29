@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 16 · JanitorAI</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 17 · JanitorAI</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#111019;color:#f1edf8;font:14px/1.45 system-ui;display:flex;flex-direction:column;height:100dvh}header,nav,.row{display:flex;align-items:center;gap:6px}header,nav{padding:10px 14px;border-bottom:1px solid #383447;background:#201e2c}header strong{font-size:18px}#logo{width:32px}i{flex:1}button,select,input,textarea{font:inherit;color:inherit;background:#302d40;border:1px solid #454058;border-radius:7px;padding:8px;min-width:0}button,select{cursor:pointer}button:hover,.on{background:#463852;border-color:#fc98ba}button:disabled{opacity:.45}.pink{background:#ffa7c4;color:#241629;font-weight:bold}main{display:grid;grid-template-columns:216px minmax(0,1fr) 266px;min-height:0;flex:1}aside{background:#1d1b29;padding:14px;overflow:auto}aside button{width:100%;text-align:left;margin-bottom:5px}h3{color:#90e3d2;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 9px}aside h3:first-child{margin-top:0}small,p,label,output{color:#c6bfd6;font-size:13px}label{display:block;margin:12px 0}input,textarea,select{display:block;width:100%;margin-top:4px;color:white}textarea{resize:vertical;min-height:86px}input[type=color]{height:36px;padding:3px}section{min-height:0;display:flex;flex-direction:column}#work{overflow:auto;flex:1;padding:16px;background:radial-gradient(#383346 1px,transparent 1px) 0 0/18px 18px}#stage{margin:auto}iframe{border:none;transform-origin:0 0;display:block}nav{flex-wrap:wrap;padding:8px}nav button{padding:6px 9px}small{display:block}#status{color:#91e7d6}body.full main{grid-template-columns:1fr}.full aside{display:none}#out{font:12px monospace;height:45vh;white-space:pre}code{overflow-wrap:anywhere;color:#ffa7c4}#left b{font-size:16px}button small{margin-top:4px}#mobile{display:none}
 @media(max-width:960px){main{grid-template-columns:178px minmax(0,1fr) 220px}header small,output{display:none}}
@@ -135,10 +135,49 @@ header button,#themes summary{padding:6px 3px}
 #dock #right .ways button{font-size:11px}
 #dock #right .ways span{display:block;margin:0}
 }
+body main,body:not(.full) main,body.edit:not(.full) main,body.closed:not(.full) main,body.full main{display:flex!important;flex-direction:row;min-height:0;overflow:hidden}
+#tree,#tree.big,#tree.only{height:100%;flex:0 0 clamp(196px,16vw,248px);border:0;border-right:1px solid #393445;padding:10px;min-height:0}
+#tree .treehead{display:flex;justify-content:space-between;align-items:center;padding:0 4px 7px;font-weight:700;font-size:16px}
+#tree .treehead button{font-size:19px}
+#tree .groupEdit{color:#c9bedb;font-size:12px;text-align:left;width:100%;padding-left:16px}
+#tree .label{font-size:13px}
+.node[draggable]{cursor:grab}
+.node[draggable] .label:before{content:'⠿ ';color:#a8a0bd}
+.node.target{box-shadow:inset 0 2px #94ffe0}
+#right{flex:0 0 clamp(254px,20vw,332px);display:block;max-height:none;min-height:0;border-left:1px solid #393445;order:3}
+section{flex:1;min-height:0}
+body.closed #right,body.full #right,body.full #tree,.full #tools,.full #path{display:none!important}
+#tools,#path{display:flex;align-items:center;gap:5px}
+#tools{padding:7px;justify-content:center;background:#201e2c;border-top:1px solid #393446}
+#tools button{padding:7px 16px}
+#tools button:not(.pink):not(.on),#path button{border:0;background:transparent}
+#tools button:hover,#path button:hover{background:#423648}
+#path{padding:5px 12px;background:#191824;overflow:auto;color:#9e96b1;font-size:13px;min-height:42px}
+#path button{white-space:nowrap;color:#d6cce5;padding:6px}
+#path .current{color:#9ce2d2;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+#pop{position:fixed;z-index:100;background:#282538;border:1px solid #514964;border-radius:12px;padding:10px;width:220px;box-shadow:0 8px 30px #0008;max-height:65dvh;overflow:auto}
+#pop button{display:block;width:100%;text-align:left;margin-top:5px;overflow-wrap:anywhere}
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#right .jump button{font-size:13px;margin:0}
+#hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:31px}
+#work{padding:10px}
+@media(max-width:850px){
+body main,body:not(.full) main,body.edit:not(.full) main,body.closed:not(.full) main,body.full main{flex-direction:column}
+#tree,#tree.only,#right{order:3;flex:0 0 40dvh;width:100%;max-height:40dvh;min-height:0}
+#tree .treehead{display:none}
+#tree .node button:not(.label){padding:9px}
+#tools{gap:2px;padding:6px 2px}
+#tools button{font-size:12px;padding:8px 5px}
+#hint{display:none}
+#path{padding:2px 4px;min-height:35px;gap:1px}
+#path button{font-size:12px}
+#work{padding:5px}
+}
 </style>
 <div id=toast role=status></div><input hidden type=file id=cssFile accept=".css,.txt,.html,.htm">
 <header><div id=logo></div><strong>Подсобка</strong><details id=themes><summary>Шаблоны</summary><div id=choices></div></details><button onclick="go(12)">Проект</button><output id=status></output><i></i><button title="Отменить" id=undo onclick="step(0)">↶</button><button title="Повторить" id=redo onclick="step(1)">↷</button><button id=view onclick="preview()">Просмотр</button><button class=pink onclick="go(7)">Получить код</button></header>
-<main><div id=left></div><div id=dock><div id=tree hidden><div class=bar><input type=search id=findLayer placeholder="Поиск слоёв" aria-label="Поиск слоёв"><button onclick="foldTree()" id=fold title="Развернуть или уменьшить список">↕</button><button title="Закрыть слои" onclick="closeTree()">×</button></div><div id=rows></div></div><aside id=right></aside></div><section><nav><button id=pc onclick="device(0)">ПК</button><button id=phone onclick="device(1)">Телефон</button><span id=size></span><i></i><button onclick="zoom=Math.max(.2,factor-.1);fit()">−</button><span id=scale></span><button onclick="zoom=factor+.1;fit()">＋</button><button onclick="zoom=0;fit()">Вписать</button></nav><div id=hint>Тяните элемент мышью или нажмите для настройки. На телефоне сначала коснитесь элемента.</div><div id=work><div id=stage><iframe id=frame title="Макет JanitorAI" sandbox="allow-same-origin"></iframe></div></div></section></main><input id=file type=file accept=".json" hidden>
+<main><div id=tree hidden><div class=treehead>Слои<button onclick="closeTree()" title="Свернуть слои">×</button></div><div class=bar><input type=search id=findLayer placeholder="Поиск слоёв" aria-label="Поиск слоёв"></div><div id=rows></div></div><section><nav><button id=pc onclick="device(0)">ПК</button><button id=phone onclick="device(1)">Телефон</button><span id=size></span><i></i><button onclick="zoom=Math.max(.2,factor-.1);fit()">−</button><span id=scale></span><button onclick="zoom=factor+.1;fit()">＋</button><button onclick="zoom=0;fit()">Вписать</button></nav><div id=hint>Нажмите для выбора · Тяните для перемещения · Правый клик для выбора под курсором</div><div id=work><div id=stage><iframe id=frame title="Макет JanitorAI" sandbox="allow-same-origin"></iframe></div></div><div id=path></div></section><aside id=right></aside></main>
+<footer id=tools><button id=layersBtn onclick="toggleTree()">Слои</button><button onclick="go(0)">Стиль</button><button class=pink onclick="go(10)">＋ Добавить</button><button onclick="go(9)">CSS</button><button id=props onclick="inspect()">Свойства</button></footer><div id=pop hidden></div><input id=file type=file accept=".json" hidden>
 <script>
 const $=id=>document.getElementById(id),W=[1080,390],stage=$('stage'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const bear='<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#351d38" d="M2 3h9v3h10V3h9v11h2v12h-4v4H4v-4H0V14h2z"/><path fill="#cd795d" d="M4 5h5v6H4zm19 0h5v6h-5zM5 11h22v4h3v10h-4v3H6v-3H2V15h3z"/><path fill="#ff91ac" d="M7 5h4V2h10v3h4v5H7zM4 11h24v2H4z"/><path fill="#ffdfae" d="M10 20h12v6H10zM15 4h2v5h-2zm-2 2h6v1h-6z"/><path fill="#301b37" d="M6 16h6v2H6zm14 0h6v2h-6zm-6 5h4v2h-4zm1 2h2v2h-2z"/></svg>';
@@ -163,11 +202,11 @@ const layers=[
 ['Аватар','.pp-uc-avatar-container',1],['Имя','.pp-uc-title',1],['Подписчики','.pp-uc-followers-count',1],['Дата регистрации','.pp-uc-member-since',1],['Подписка','.pp-uc-follow-button',1],['Опции','.pp-uc-options-menu',1],['О себе','.ps10',1],['Галерея','.ps-pics',4],['Ссылки','.ps-nav',5],['Вкладки','.pp-tabs-wrapper',2],['Поиск и фильтры','.profile-filters-flex-outer',2],['Список ботов','.pp-cc-list-container',2],['Карточки','.pp-cc-wrapper',3],['Имя бота','.pp-cc-name',3],['Теги','.pp-cc-tags',3],['Чаты','.profile-character-card-stats-box',3],['Токены','.profile-character-card-box',3],['Описание','.profile-character-card-description-box',3],['Контакты','.ps-contact',1],['Номера страниц','.pp-pg-container',2]]
 const start=layers.length
 for(let i=0;i<16;i++)layers.push(['Блок '+(i+1),'.db-item-'+i,8])
-let treeOpen=false,selected=-1,drag=null,suppress=false
+let treeOpen=innerWidth>=1180,selected=-1,drag=null,suppress=false
 opts.font.push('Verdana, sans-serif','Trebuchet MS, sans-serif','Garamond, serif','Courier New, monospace','system-ui, sans-serif')
 const fields11={x:0,y:0,mx:0,my:0,z:0,w:0,mw:0,size:0,round:0,angle:0,fade:100,hover:0,anim:0,face:0,tint:'',fill:'',rules:'',hidden:0}
 for(let i=0;i<layers.length;i++){
- D['L'+i+'_alias']='';D['L'+i+'_locked']=0;limits['L'+i+'_locked']=[0,1]
+ D['L'+i+'_order']=i;limits['L'+i+'_order']=[0,100];D['L'+i+'_alias']='';D['L'+i+'_locked']=0;limits['L'+i+'_locked']=[0,1]
  for(let [name,val] of Object.entries(i<start?fields11:{...fields11,flowBlock:0,kind:0,content:'',href:''})){
  let k='L'+i+'_'+name;D[k]=val
  if(typeof val==='string')continue
@@ -177,8 +216,9 @@ for(let i=0;i<layers.length;i++){
  }}
 D.custom='';D.source='';D.markup='';D.mode=0;opts.mode=['Конструктор + свой CSS','Только загруженный код']
 const val=(i,n)=>P['L'+i+'_'+n],active=i=>i<start||val(i,'kind')
+function ordered(){return layers.map((_,i)=>i).slice(start).filter(activeIndex=>active(activeIndex)).sort((a,b)=>val(a,'order')-val(b,'order'))}
 function extras(demo){
-return layers.map((_,i)=>{
+return ordered().map(i=>{
 if(i<start||!active(i))return ''
 let k=val(i,'kind'),s=val(i,'content'),h=val(i,'href'),c='db-item-'+(i-start)
 if(k===2)return url(s)?img(s,c):demo?'<div class="'+c+'">▧ Введите HTTPS URL</div>':''
@@ -205,9 +245,9 @@ if(rules||v('rules'))a+=q+'{'+rules+v('rules')+'}\n'
 })
 return ('\n.ps10{position:relative}\n@keyframes db1{50%{transform:translateY(-6px)}}@keyframes db2{50%{filter:brightness(1.35)}}\n'+a+(b?'@media(max-width:760px){'+b+'}\n':''))}
 let P={...D},m=innerWidth<=780?1:0,zoom=0,factor=1,t=0,past=[],future=[],last='',stamp=0
-function clean(x){if(![10,11,12,13,15,16].includes(x?.version)||!x.data)throw Error();let q={...D};for(let k in D){if(x.version<16&&!(k in x.data))continue;let v=x.data[k];if(typeof v!==typeof D[k])throw Error();if(typeof v==='number'){let [a,b]=limits[k]||[0,opts[k].length-1];if(!Number.isInteger(v)||v<a||v>b)throw Error()}if(D[k][0]==='#'&&!/^#[a-f0-9]{6}$/i.test(v))throw Error();q[k]=v}return q}
+function clean(x){if(![10,11,12,13,15,16,17].includes(x?.version)||!x.data)throw Error();let q={...D};for(let k in D){if(x.version<17&&!(k in x.data))continue;let v=x.data[k];if(typeof v!==typeof D[k])throw Error();if(typeof v==='number'){let [a,b]=limits[k]||[0,opts[k].length-1];if(!Number.isInteger(v)||v<a||v>b)throw Error()}if(D[k][0]==='#'&&!/^#[a-f0-9]{6}$/i.test(v))throw Error();q[k]=v}return q}
 try{P=clean(JSON.parse(localStorage.getItem(key)))}catch{}
-const pack=()=>JSON.stringify({version:16,data:P})
+const pack=()=>JSON.stringify({version:17,data:P})
 function save(){try{localStorage.setItem(key,pack());$('status').textContent='✓ Сохранено'}catch{$('status').textContent='Сохраните JSON'}}
 function change(values,k=''){if(!k||last!==k||Date.now()-stamp>800){past.push(P);if(past.length>80)past.shift()}stamp=Date.now();last=k;future=[];P={...P,...values};save();draw();if(!k)ui();else if(treeOpen&&/_(alias|content|hidden|z)$/.test(k))renderTree()}
 function step(r){let a=r?future:past;if(a.length){(r?past:future).push(P);P=a.pop();last='';save();draw();ui()}}
@@ -229,23 +269,54 @@ function apply(i){$('themes').open=false;if(P.mode){say('Сначала вклю
 for(let k of positionKeys)if(+k.split('_')[0].slice(1)<start)v[k]=0
 Object.assign(v,{place:v.card===1?0:1,offset:0,scrollBox:0,listWidth:100,align:1})
 change(v);choose(2);$('work').scrollTop=0}
-function panel(id){if(!id&&treeOpen&&selected>=0){selected=-1;t=11;highlight();ui();return}document.body.classList.toggle('closed',!id);fit()}
+function narrow(){return innerWidth<=850}
+function syncView(){
+let open=treeOpen&&!P.mode
+$('tree').hidden=!open
+$('layersBtn').classList.toggle('on',open)
+document.body.classList.toggle('hasTree',open)
+$('props').classList.toggle('on',!document.body.classList.contains('closed'))
+$('pop').hidden=true
+pathBar()
+}
+function panel(id){document.body.classList.toggle('closed',!id);if(id&&narrow())treeOpen=false;syncView();fit()}
+function toggleTree(){
+if(P.mode)return say('Слои доступны в конструкторе')
+treeOpen=!treeOpen
+if(treeOpen&&narrow())document.body.classList.add('closed')
+syncView();renderTree();revealRow();fit()
+}
+function inspect(){if(document.body.classList.contains('closed')){ui();panel('right')}else panel('')}
+function pathBar(){
+let a=selected,items=[[0,'Профиль']]
+if(P.mode){$('path').textContent='Открыт собственный CSS';return}
+if(a>=0){
+if(t===3||t===2){if(a!==11)items.push([2,'Список']);if(t===3&&a!==12)items.push([3,'Карточка'])}
+else if(a>=start)items.push([1,'О себе'])
+else if(t===1)items.push([1,'Шапка'])
+else items.push([t,names[t]])
+}else if(t!==0)items.push([t,names[t]||({9:'CSS',10:'Добавить',12:'Проект'})[t]])
+$('path').innerHTML=items.map(([id,n])=>'<button onclick="go('+id+')">'+esc(n||'Слои')+'</button>').join(' › ')+(a>=0?' › <button class=current onclick="panel(1)">'+esc(layerLabel(a))+'</button>':'')
+}
 function preview(){$('themes').open=false;document.body.classList.toggle('full');$('view').textContent=document.body.classList.contains('full')?'К правке':'Просмотр';highlight();syncDrag();fit()}
 function go(i){$('themes').open=false;if(document.body.classList.contains('full'))preview();choose(i)}
-function focusLayer(i){pick(i);let el=doc.querySelector(layers[i][1]);if(el&&el.getClientRects().length)$('work').scrollTop=Math.max(0,el.getBoundingClientRect().top*factor-55)}
+function focusLayer(i){pick(i);let el=doc.querySelector(layers[i][1]);if(!el||!el.getClientRects().length)return
+let b=el.getBoundingClientRect(),w=$('work')
+if(b.top*factor<w.scrollTop||b.top*factor>w.scrollTop+w.clientHeight-60)w.scrollTop=Math.max(0,b.top*factor-55)}
 function mini(i){
 let side=i===1||i===3,x=i===1?31:5,w=side?52:78,y=side?5:24
 return '<svg viewBox="0 0 88 56"><rect width="88" height="56" rx="5" fill="#171522"/><circle cx="'+[11,14,44,72][i]+'" cy="12" r="6" fill="#ffa7c4"/><g fill="#9587af">'+(i===0?'<rect x="21" y="9" width="28" height="5" rx="2"/>':side?'<rect x="'+(i===1?5:63)+'" y="23" width="18" height="3"/>':'')+Array.from({length:side?3:i===2?4:3},(_,j)=>'<rect rx="2" x="'+(x+(side?0:j*(i===2?20:27)))+'" y="'+(y+(side?j*16:0))+'" width="'+(side?w:i===2?17:24)+'" height="'+(side?13:27)+'" fill="'+(j%2?'#70618e':'#51486b')+'"/>').join('')+'</g></svg>'
 }
-function choose(i){treeOpen=i===11&&!P.mode
-if(treeOpen&&selected>=0){ui();panel('right');revealRow();return}
-selected=-1;highlight();$("right").scrollTop=0;t=i;ui();panel('right')}
+function choose(i){
+if(i===11)return toggleTree()
+selected=-1;t=i;highlight();$('right').scrollTop=0;ui();panel('right')
+}
 function input(k,l,type='text'){let v=P[k],a=limits[k],s=opts[k];return '<label>'+l+(s?'<select data-k="'+k+'">'+s.map((x,i)=>'<option '+(i===v?'selected':'')+' value="'+i+'">'+x+'</option>').join('')+'</select>':type==='area'?'<textarea data-k="'+k+'">'+esc(v)+'</textarea>':'<input data-k="'+k+'" '+(a?'type=number min='+a[0]+' max='+a[1]:'type='+type)+' value="'+esc(v)+'">')+'</label>'}
 $('right').oninput=e=>{let el=e.target,k=el.dataset.k;if(k==='mode'){change({mode:+el.value});return}if(!k||!el.validity.valid||el.type==='number'&&!el.value)return;change({[k]:typeof D[k]==='number'?+el.value:el.value},k)}
 $('right').onchange=e=>{if(e.target.dataset.k&&(!e.target.validity.valid||e.target.type==='number'&&!e.target.value))ui()}
 function ui(){if(P.mode)treeOpen=false;document.body.classList.toggle('edit',t===9);
-$('choices').innerHTML=presets.map(([n,d],i)=>'<button class="tile '+(fields.every((k,j)=>P[k]===presets[i][j+2])?'on':'')+'" onclick="apply('+i+')">'+mini(i)+'<span><b>'+n+'</b><small>'+d+'</small></span></button>').join('')+(savedLayout?'<button class=restore onclick="restoreLayout()">↶ Моя раскладка</button>':'')+(P.mode?'':'<button class=restore onclick="pinLayout();ui();say(&quot;Текущая раскладка сохранена&quot;)">Запомнить текущую раскладку</button>');const tabs=[['Стиль',0],['Профиль',1],['Боты',2],['Галерея',4],['Меню',5],['＋ Блок',10],['Слои',11],['CSS',9]]
-$('left').innerHTML=tabs.map(([n,i])=>'<button class="'+((treeOpen?11:t===3?2:t===6?5:t)===i?'on':'')+'" onclick="go('+i+')">'+n+'</button>').join('')
+$('choices').innerHTML=presets.map(([n,d],i)=>'<button class="tile '+(fields.every((k,j)=>P[k]===presets[i][j+2])?'on':'')+'" onclick="apply('+i+')">'+mini(i)+'<span><b>'+n+'</b><small>'+d+'</small></span></button>').join('')+(savedLayout?'<button class=restore onclick="restoreLayout()">↶ Моя раскладка</button>':'')+(P.mode?'':'<button class=restore onclick="pinLayout();ui();say(&quot;Текущая раскладка сохранена&quot;)">Запомнить текущую раскладку</button>');
+syncView()
 let f=input,A='area',C='color'
 $('right').innerHTML='<h3>'+names[t]+'</h3>'+[
 ()=>'<h3>Палитра</h3><div class=swatches>'+['base','surface','ink','accent'].map((k,i)=>f(k,['Фон','Карточки','Текст','Акцент'][i],C)).join('')+'</div>'+f('font','Шрифт')+'<details><summary>Размеры и расположение</summary>'+f('layout','Положение автора')+f('width','Ширина профиля, px')+f('side','Боковая колонка, px')+f('pad','Поля')+f('radius','Скругление')+'</details>',
@@ -388,7 +459,7 @@ function draw(){let prev=listEl(),sx=prev?.scrollLeft||0,sy=prev?.scrollTop||0;s
 function device(i){m=i;ui();zoom=0;fit()}
 function fit(){let w=m?390:Math.max(P.width,1080),box=$('work');factor=zoom||Math.min(1,(box.clientWidth-parseFloat(getComputedStyle(box).padding)*2-2)/w);frame.width=w;let h=Math.max(doc.body.firstElementChild.offsetHeight,doc.body.scrollHeight);frame.height=h;frame.style.transform='scale('+factor+')';stage.style.cssText='width:'+w*factor+'px;height:'+h*factor+'px;overflow:hidden';$('size').textContent=w+' px';$('scale').textContent=Math.round(factor*100)+'%';$('pc').classList.toggle('on',!m);$('phone').classList.toggle('on',!!m)}
 const watch=new ResizeObserver(fit);new ResizeObserver(fit).observe($('work'))
-function download(code){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code?result():pack()],{type:'text/plain;charset=utf-8'}));a.download=code?'JanitorAI.txt':'Studio-16.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function download(code){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code?result():pack()],{type:'text/plain;charset=utf-8'}));a.download=code?'JanitorAI.txt':'Studio-17.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 async function copyCode(only=0){
  const text=only?css():result(),old=document.activeElement,tmp=document.createElement('textarea')
  tmp.value=text;tmp.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';document.body.append(tmp);tmp.focus();tmp.select()
@@ -399,11 +470,11 @@ async function copyCode(only=0){
  if(ok)return say(only?'✓ CSS скопирован':'✓ Код для About Me скопирован')
  go(7);$('out').value=text;$('out').select();say('Браузер запретил копирование. Нажмите Ctrl+C или ⌘C')
 }
-$('file').onchange=async e=>{try{let loaded=clean(JSON.parse(await e.target.files[0].text()));savedLayout=null;try{localStorage.removeItem(key+".layout")}catch{}change(loaded);go(loaded.mode?9:0)}catch{alert('Нужен проект Studio 10–16 в формате JSON')}e.target.value=''}
+$('file').onchange=async e=>{try{let loaded=clean(JSON.parse(await e.target.files[0].text()));savedLayout=null;try{localStorage.removeItem(key+".layout")}catch{}change(loaded);go(loaded.mode?9:0)}catch{alert('Нужен проект Studio 10–17 в формате JSON')}e.target.value=''}
 onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&!e.target.matches('input,textarea')&&['KeyZ','KeyY'].includes(e.code)){e.preventDefault();step(e.shiftKey||e.code==='KeyY')}}
 function add(k){
 let i=layers.findIndex((_,i)=>!active(i));if(i<0)return alert('Все 16 мест заняты')
-let d={...fields11,alias:"",locked:0,flowBlock:1,kind:k,content:['','Новая надпись','','','Моя ссылка'][k],href:'',w:160,mw:140,z:2,size:18,fill:k===3?P.accent:'',round:k===3?100:0}
+let d={...fields11,order:Math.min(100,Math.max(0,...ordered().map(j=>val(j,'order')))+1),alias:"",locked:0,flowBlock:1,kind:k,content:['','Новая надпись','','','Моя ссылка'][k],href:'',w:160,mw:140,z:2,size:18,fill:k===3?P.accent:'',round:k===3?100:0}
 change(Object.fromEntries(Object.entries(d).map(([n,v])=>['L'+i+'_'+n,v])));focusLayer(i)}
 function pick(i){selected=i;t=layers[i][2];ui();panel('right');$('right').scrollTop=0;highlight();revealRow()}
 function highlight(){
@@ -411,15 +482,15 @@ doc.querySelectorAll('[data-picked]').forEach(el=>el.removeAttribute('data-picke
 if(selected>=0&&!document.body.classList.contains('full'))doc.querySelectorAll(layers[selected][1]).forEach(el=>el.dataset.picked='')}
 function more(){
 
-if(selected>=0&&!active(selected)){selected=-1;t=treeOpen?11:0;ui();return true}
-if(t===10)$('right').innerHTML='<h3>Добавить блок</h3><p>Новый блок появится в начале биографии. Перетащите его в нужное место.</p><div class=tiles>'+['Текст','Картинка','Фигура','Ссылка'].map((n,i)=>'<button onclick="add('+(i+1)+')">＋ '+n+'</button>').join('')+'</div>'
+if(selected>=0&&!active(selected)){selected=-1;t=0;ui();return true}
+if(t===10)$('right').innerHTML='<h3>Добавить блок</h3><p>Новый блок появится в начале биографии. Перетащите его в нужное место.</p><div class=tiles>'+['Текст','Картинка','Фигура','Ссылка'].map((n,i)=>'<button onclick="add('+(i+1)+')">＋ '+n+'</button>').join('')+'</div><h3>Разделы профиля</h3>'+[4,5,6].map(i=>'<button onclick="go('+i+')">'+names[i]+'</button>').join('')
 if(t===11)$('right').innerHTML='<h3>Слои</h3>'
 if(t===12)$('right').innerHTML='<h3>Проект</h3><p>Изменения сохраняются в этом браузере. Чтобы продолжить на другом устройстве, скачайте проект.</p><button onclick="download(0)">Скачать проект (.json)</button><button onclick="document.getElementById(&quot;file&quot;).click()">Открыть проект</button><button onclick="go(9)">Импорт CSS или HTML</button>'
 if(t===9)return editor();if(selected<0)return
 let i=selected,k='L'+i+'_',f=(n,l,a)=>input(k+n,l,a),v=n=>val(i,n),p=m?'m':'',pair=(a,b)=>'<div class=row>'+a+b+'</div>'
 $('right').innerHTML='<h3>'+layers[i][0]+'</h3><code>'+layers[i][1]+'</code>'+(i>=start?f('flowBlock','Размещение')+f('content',v('kind')===2?'URL картинки · HTTPS':v('kind')===3?'Текст внутри':'Текст','area')+(v('kind')===4?f('href','Адрес ссылки'):''):'')+'<details><summary>Положение и размер</summary><h3>'+(m?'Телефон · до 760 px':'Компьютер')+'</h3>'+pair(f(p+'x','X, px'),f(p+'y','Y, px'))+pair(f(p+'w','Ширина'),f('z','Слой Z'))+'<small>Ширина 0 — авто. Позиции ПК и телефона независимы.</small></details><details open><summary>Оформление</summary>'+pair(f('angle','Угол'),f('fade','Видимость %'))+pair(f('round','Радиус'),f('size','Кегль'))+f('face','Шрифт')+pair(f('tint','Текст · цвет'),f('fill','Фон'))+'<small>Цвет в формате #ffa5be или transparent</small>'+f('hidden','Отображение')+'</details><details><summary>Эффекты и CSS</summary>'+f('hover','При наведении')+f('anim','Анимация')+f('rules','Свойства без скобок','area')+'</details><button onclick="resetLayer()">Сбросить свойства</button>'+(i>=start?'<button onclick="removeLayer()">Удалить блок</button>':'')}
 function resetLayer(){change(Object.fromEntries(Object.entries(fields11).map(([n,v])=>['L'+selected+'_'+n,v])))}
-function removeLayer(){let i=selected;selected=-1;t=treeOpen?11:0;change({['L'+i+'_kind']:0})}
+function removeLayer(){let i=selected;selected=-1;t=0;change({['L'+i+'_kind']:0})}
 function locate(n){while(n&&n.matches){let i=layers.findIndex(([,s])=>n.matches(s));if(i>=0)return i;n=n.parentElement}return -1}
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#themes'))$('themes').open=false})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('themes').open=false})
@@ -427,7 +498,7 @@ function syncDrag(){doc.body.dataset.axis=P.flow?'x':P.scrollBox?'y':'page';doc.
 doc.addEventListener('dragstart',e=>{if(doc.body.classList.contains('editing'))e.preventDefault()})
 doc.addEventListener('pointerdown',e=>{
 $('themes').open=false;suppress=false
-if(!doc.body.classList.contains('editing')||e.button!==0||!e.isPrimary||e.target.closest('summary'))return
+if(e.target.isContentEditable||!doc.body.classList.contains('editing')||e.button!==0||!e.isPrimary||e.target.closest('summary'))return
 let i=locate(e.target);if(i<0)return
 if(val(i,'locked')){if(e.pointerType==='mouse')e.preventDefault();return}
 let el=e.target.closest(layers[i][1])
@@ -451,24 +522,25 @@ doc.addEventListener('pointerup',e=>{
 if(!drag||drag.id!==e.pointerId)return
 let {i,p,u,v}=drag;drag=null;if(u===undefined)return
 suppress=true;selected=i;t=layers[i][2]
-let k='L'+i+'_'+p;change({[k+'x']:u,[k+'y']:v})
+let k='L'+i+'_'+p;change({[k+'x']:u,[k+'y']:v});revealRow()
 })
 doc.addEventListener('pointercancel',()=>{if(drag){drag=null;draw()}})
 doc.addEventListener('click',e=>{
+if(e.target.isContentEditable)return
 if(suppress||P.mode){e.preventDefault();e.stopImmediatePropagation();suppress=false;return}
 if(document.body.classList.contains('full'))return
-let i=locate(e.target);if(i>=0&&!e.target.closest('summary')){e.stopImmediatePropagation();e.preventDefault();pick(i);if(i>=start&&e.detail===2)document.querySelector("[data-k=L"+i+"_content]")?.select()}
+let i=locate(e.target);if(i>=0&&!e.target.closest('summary')){e.stopImmediatePropagation();e.preventDefault();pick(i);if(i>=start&&e.detail===2)typeHere(i)}
 },true)
 doc.head.insertAdjacentHTML('beforeend','<style>[data-picked]{outline:2px dashed #86e9d3!important;outline-offset:2px}.editing :is('+layers.map(l=>l[1]).join(',')+'){cursor:move;user-select:none}.editing [data-over]{outline:2px solid #ffa7c4;outline-offset:-2px}.editing [data-picked]{touch-action:none}.editing[data-axis=x] .pp-cc-list-container [data-picked]{touch-action:pan-x}.editing[data-axis=y] .pp-cc-list-container [data-picked]{touch-action:pan-y}.editing [data-dragging]{cursor:move;outline:2px solid #86e9d3!important;z-index:999999!important}</style>')
 function resetXY(){let k='L'+selected+'_'+(m?'m':'');change({[k+'x']:0,[k+'y']:0})}
 let under=null
 doc.addEventListener('pointermove',e=>{
-if(!doc.body.classList.contains('editing')||drag||e.pointerType==='touch')return
+if(e.target.isContentEditable||!doc.body.classList.contains('editing')||drag||e.pointerType==='touch')return
 let i=locate(e.target),el=i<0?null:e.target.closest(layers[i][1])
 if(under===el)return
 under?.removeAttribute('data-over');under=el
 if(el)el.dataset.over=''
-$('hint').textContent=el?layers[i][0]+(layers[i][2]===3?' · Изменения применятся ко всем карточкам':'')+' · Нажмите для настройки или перетащите':'Наведите на элемент, чтобы увидеть его название'
+$('hint').textContent=el?layerLabel(i)+(i>=start&&val(i,'kind')!==2?' · Двойной клик для правки текста':layers[i][2]===3?' · Изменения применятся ко всем карточкам':'')+' · Нажмите для настройки или перетащите':'Наведите на элемент, чтобы увидеть его название'
 })
 doc.addEventListener('pointerleave',()=>{under?.removeAttribute('data-over');under=null})
 const groups=[['Мои блоки',Array.from({length:16},(_,j)=>20+j)],['Профиль',[0,1,2,3,4,5,6,18,7,8]],['Список ботов',[9,10,11,19]],['Карточка бота',[12,13,14,15,16,17]]]
@@ -485,8 +557,7 @@ let path=type==='hidden'?'<path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="1
 return '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none">'+path+'</svg>'
 }
 function toggleFlag(i,k){change({['L'+i+'_'+k]:1-val(i,k)})}
-function foldTree(){$('tree').classList.toggle('big');revealRow()}
-function closeTree(){treeOpen=false;if(selected<0){choose(0);panel('')}else ui()}
+function closeTree(){treeOpen=false;syncView();fit()}
 function revealRow(){
 if(!treeOpen||selected<0)return
 let n=$('node'+selected)
@@ -497,17 +568,17 @@ function markLayer(i,state){doc.querySelectorAll(layers[i][1]).forEach(el=>el.to
 function renderTree(){
 let tree=$('tree');tree.hidden=!treeOpen
 if(!treeOpen)return
-tree.classList.toggle('only',selected<0)
+
 let box=$('rows'),pos=box.scrollTop,q=$('findLayer').value.trim().toLowerCase()
 box.innerHTML=groups.map(([title,ids],g)=>{
-let rows=ids.filter(i=>active(i)&&(layerLabel(i)+' '+layers[i][0]).toLowerCase().includes(q)).map(i=>{
+let rows=(g===0?ordered():ids).filter(i=>active(i)&&(layerLabel(i)+' '+layers[i][0]).toLowerCase().includes(q)).map(i=>{
 let n=esc(layerLabel(i)),buttons=['hidden','locked'].map(k=>{
 let on=!!val(i,k),tip=k==='hidden'?(on?'Показать':'Скрыть'):(on?'Разрешить перемещение':'Запретить перемещение')
 return '<button title="'+tip+'" aria-label="'+tip+' · '+n+'" aria-pressed="'+on+'" data-flag="'+k+'">'+icon16(k,on)+'</button>'
 }).join('')
-return '<div id="node'+i+'" class="node '+(i===selected?'chosen ':'')+(val(i,'hidden')?'off':'')+'" data-id="'+i+'" onmouseenter="markLayer('+i+',true)" onmouseleave="markLayer('+i+',false)"><button class=label title="'+n+'">'+n+'</button>'+buttons+'</div>'
+return '<div '+(i>=start?'draggable="true" ':'')+'id="node'+i+'" class="node '+(i===selected?'chosen ':'')+(val(i,'hidden')?'off':'')+'" data-id="'+i+'" onmouseenter="markLayer('+i+',true)" onmouseleave="markLayer('+i+',false)"><button class=label title="'+n+'">'+n+'</button>'+buttons+'</div>'
 }).join('')
-return rows?'<details data-group="'+g+'" '+(q||!folded.has(g)?'open':'')+'><summary>'+title+'</summary>'+rows+'</details>':''
+return rows?'<details data-group="'+g+'" '+(q||!folded.has(g)?'open':'')+'><summary>'+title+'</summary><button class=groupEdit onclick="event.stopPropagation();go('+[10,1,2,3][g]+')">'+['＋ Добавить','Править шапку','Настроить список','Все карточки'][g]+'</button>'+rows+'</details>':''
 }).join('')||'<div class=empty>Таких слоёв нет</div>'
 box.scrollTop=pos
 }
@@ -516,7 +587,7 @@ let n=e.target.closest('.node')
 if(!n){let d=e.target.closest('details');if(d&&!$('findLayer').value){let id=+d.dataset.group;if(d.open)folded.add(id);else folded.delete(id)}return}
 let i=+n.dataset.id,k=e.target.closest('button')?.dataset.flag
 markLayer(i,false)
-if(k)toggleFlag(i,k);else focusLayer(i)
+if(k)toggleFlag(i,k);else if(i>=start&&e.target.closest('.grip'))return;else focusLayer(i)
 }
 $('findLayer').oninput=renderTree
 
@@ -535,38 +606,92 @@ function scrollTools(){
 let n=P.flow?1:P.scrollBox?2:0
 return '<div class=scrollTools><b>Прокрутка ботов</b><div class=ways>'+['Страница','Вбок','Внутри'].map((v,i)=>'<button aria-pressed="'+(i===n)+'" onclick="scrollType('+i+')"><span>'+['▦','↔','↕'][i]+'</span>'+v+'</button>').join('')+'</div><small>'+['Список растёт вместе со страницей.','Один ряд. Листайте вбок.','Список прокручивается по вертикали в заданной области.'][n]+'</small>'+(n?'<div class=row><button onclick="browse(-1)">'+(n===1?'← Назад':'↑ Выше')+'</button><button onclick="browse(1)">'+(n===1?'Дальше →':'Ниже ↓')+'</button></div>':'')+(n===1?input('strip','Ширина карточки, px'):(n===2?input('scrollHeight','Высота списка, px'):'')+input(m?'mcols':'cols',m?'Колонки на телефоне':'Колонки на ПК'))+'<details '+(selected===17?'open':'')+'><summary>Прокрутка описания</summary>'+input('fullDesc','Текст карточки')+input('desc','Высота с прокруткой, px')+'</details></div>'
 }
+let moving=-1
+function arrange(from,to){
+let ids=ordered(),i=ids.indexOf(from)
+if(i<0||to<0||to>=ids.length||to===i)return
+ids.splice(i,1);ids.splice(to,0,from)
+change(Object.fromEntries(ids.map((id,j)=>['L'+id+'_order',j])))
+}
+$('rows').ondragstart=e=>{let n=e.target.closest('.node');if(!n)return;moving=+n.dataset.id;e.dataTransfer.setData('text/plain',String(moving))}
+$('rows').ondragover=e=>{let n=e.target.closest('.node');if(moving>=start&&n&&+n.dataset.id>=start){e.preventDefault();n.classList.add('target')}}
+$('rows').ondragleave=e=>e.target.closest('.node')?.classList.remove('target')
+$('rows').ondrop=e=>{e.preventDefault();let n=e.target.closest('.node');if(n){n.classList.remove('target');arrange(moving,ordered().indexOf(+n.dataset.id))}moving=-1}
+$('rows').ondragend=()=>{moving=-1;document.querySelectorAll('.target').forEach(n=>n.classList.remove('target'))}
+function typeHere(i){
+if(val(i,'kind')===2){document.querySelector('[data-k=L'+i+'_content]')?.select();return}
+let el=doc.querySelector(layers[i][1]),k='L'+i+'_content'
+if(!el)return
+let cancel=false
+el.textContent=P[k];el.contentEditable='plaintext-only';el.style.cssText+=';user-select:text!important;cursor:text!important;min-width:32px;min-height:24px;outline:2px solid #ffa7c4!important'
+el.onkeydown=e=>{
+e.stopPropagation()
+if(e.key==='Escape'||(e.key==='Enter'&&!e.shiftKey)){e.preventDefault();cancel=e.key==='Escape';el.blur()}
+}
+el.onblur=()=>{let text=el.innerText;if(!cancel&&P[k]!==text)change({[k]:text});else draw()}
+el.focus();let range=doc.createRange();range.selectNodeContents(el);let selection=doc.getSelection();selection.removeAllRanges();selection.addRange(range)
+}
+function nudge(e){
+if(e.target.closest?.('input,textarea,select,[contenteditable]')||P.mode||document.body.classList.contains('full'))return
+if(e.key==='Escape'){$('pop').hidden=true;return}
+if(selected<0||val(selected,'locked')||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return
+e.preventDefault()
+let k='L'+selected+'_'+(m?'m':'')+(/Left|Right/.test(e.key)?'x':'y')
+change({[k]:Math.max(-4000,Math.min(4000,P[k]+(/Left|Up/.test(e.key)?-1:1)*(e.shiftKey?10:1)))})
+}
+document.addEventListener('keydown',nudge);doc.addEventListener('keydown',nudge)
+doc.addEventListener('contextmenu',e=>{
+if(P.mode||document.body.classList.contains('full'))return
+let ids=new Set()
+for(let n of doc.elementsFromPoint(e.clientX,e.clientY)){
+let i=locate(n);if(i>=0)ids.add(i)
+}
+if(!ids.size)return
+e.preventDefault()
+let box=frame.getBoundingClientRect(),pop=$('pop')
+pop.innerHTML='<small>Выбрать под курсором</small>'+[...ids].map(i=>'<button onclick="pick('+i+')">'+esc(layerLabel(i))+'</button>').join('')
+pop.hidden=false
+pop.style.left=Math.max(4,Math.min(innerWidth-pop.offsetWidth-8,box.left+e.clientX*factor))+'px'
+pop.style.top=Math.max(4,Math.min(innerHeight-pop.offsetHeight-8,box.top+e.clientY*factor))+'px'
+})
+for(let d of [doc,document])d.addEventListener('pointerdown',e=>{if(!$('pop').contains(e.target))$('pop').hidden=true})
 function depth(n){let k='L'+selected+'_z';change({[k]:Math.min(9999,Math.max(0,P[k]+n))})}
 function finishPanel(){
 let r=$('right'),h=r.querySelector('h3')
 if(!h)return
-if(selected<0&&t===0)h.textContent='Стиль профиля'
+if(selected<0&&t===0){
+h.textContent='Стиль профиля'
+}
 h.insertAdjacentHTML('beforeend','<button title="Свернуть панель" onclick="panel(&quot;&quot;)">×</button>')
 let btn=(n,i)=>'<button class=back onclick="go('+i+')">'+n+'</button>',a=''
 if(selected>=0){
 let k=selected
 a=btn('← '+(names[t]||'Все слои'),t===8?11:t)
+if(k>=start)a+='<div class=row><button onclick="arrange(selected,ordered().indexOf(selected)-1)">↑ Выше</button><button onclick="arrange(selected,ordered().indexOf(selected)+1)">↓ Ниже</button></div>'
 if(k===0)a+=input('photo','Размер аватара')+input('avatar','Аватар для примера · URL')+'<small>На JanitorAI останется ваш аватар.</small>'
 if(k===1)a+=input('title','Размер имени')+input('nick','Имя для примера')
-if(k===6)a+=input('bio','О себе','area')
-if(t===3)a+=input('card','Вид карточек')+input('heading','Размер имени бота')
+if(k===8)a+=input('links','Ссылки','area');if(k===7)a+=input('gallery','Галерея')+input('images','Адреса изображений','area');if(k===6)a+=input('bio','О себе','area')+btn('Галерея',4)+btn('Ссылки',5)+btn('Секции',6)
+if(t===3&&k===12)a+=input('card','Вид карточек')+input('cover','Высота фото');if(k===13)a+=input('heading','Размер имени бота')+input('place','Положение имени');if(k===17)a+=input('body','Размер текста')
 
 }else if(t===2||t===3)a='<div class=row><button class="'+(t===2?'on':'')+'" onclick="go(2)">Список</button><button class="'+(t===3?'on':'')+'" onclick="go(3)">Карточка</button></div>'
 else if(t===5||t===6)a=btn(t===5?'Настроить секции →':'← Настроить ссылки',t===5?6:5)
 if(t===2||t===3){
-a=scrollTools()+a
-if(selected>=0)a=a.replace(btn('← '+names[t],t),'<div class=row>'+btn('Весь список',2)+btn('Карточка',3)+'</div>')
+a=selected>=13?a+scrollTools():scrollTools()+a
+if(selected>=0)a=a.replace(btn('← '+names[t],t),'')
 if(savedLayout)a+='<button class=restore onclick="restoreLayout()">↶ Моя раскладка</button>'
 }
 if(selected>=0){
 let i=selected,p=m?'m':''
 if(val(i,p+'x')||val(i,p+'y'))a='<button onclick="resetXY()">↶ Вернуть на место</button>'+a
 }
-if(treeOpen&&selected>=0){
+if(selected>=0){
 let k='L'+selected+'_'
-a='<label class=quick>Название слоя<input data-k="'+k+'alias" placeholder="'+esc(layers[selected][0])+'" value="'+esc(val(selected,'alias'))+'"></label><div class=depth><button '+(val(selected,'z')<=0?'disabled':'')+' onclick="depth(-1)">− Ниже</button><b>Z '+val(selected,'z')+'</b><button onclick="depth(1)">Выше +</button></div>'+a.replace(btn('← '+(names[t]||'Все слои'),t===8?11:t),'')
+a=a.replace(btn('← '+(names[t]||'Все слои'),t===8?11:t),'')
+a+='<details><summary>Слой и наложение</summary><label>Имя в списке<input data-k="'+k+'alias" placeholder="'+esc(layers[selected][0])+'" value="'+esc(val(selected,'alias'))+'"></label><div class=depth><button '+(val(selected,'z')<=0?'disabled':'')+' onclick="depth(-1)">− Ниже</button><b>Z '+val(selected,'z')+'</b><button onclick="depth(1)">Выше +</button></div></details>'
 }
 h.insertAdjacentHTML('afterend',a)
 if(P.mode&&t!==9&&t!==7&&t!==12)r.innerHTML='<h3>Свой код</h3><p>Сейчас макет использует загруженный CSS. Чтобы менять шаблон, переключитесь в конструктор. Загруженный код сохранится отдельно.</p><button onclick="change({mode:0})">Включить конструктор</button><button onclick="go(9)">Вернуться в CSS</button>'
 }
-if(P.mode)t=9;ui();draw();if(innerWidth<=780)panel('')
+if(P.mode)t=9;ui();draw();if(narrow())panel('')
+matchMedia('(max-width:850px)').addEventListener('change',()=>{if(narrow()&&treeOpen)closeTree();fit()})
 </script></html>
