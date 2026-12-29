@@ -11,14 +11,46 @@ main{display:grid;grid-template-columns:200px minmax(0,1fr) 240px;min-height:cal
 .handle{position:absolute;right:-7px;bottom:-7px;width:15px;height:15px;background:#ff99b9;border:2px solid #21182f;cursor:nwse-resize}
 #tip{padding:0 20px}label{display:block;color:#c3bed3;margin:11px 0;font-size:13px}label>*{margin-top:5px;width:100%;color:white}input[type=color]{height:36px;padding:3px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair label{margin:5px 0}dialog{width:min(710px,94%);background:#1b1a27;color:white;border:1px solid #ff9cb4;border-radius:10px}dialog::backdrop{background:#080712cc}#result{width:100%;height:45vh;font:13px/1.4 monospace;margin:12px 0}#message{color:#ffb3c5}#props{overflow-wrap:anywhere}
 @media(max-width:950px){main{grid-template-columns:1fr 1fr}section{grid-column:1/-1;grid-row:1}#work{min-height:0}aside{padding:10px}header,nav{padding:10px}.pair{gap:4px}header strong{font-size:15px}}
+.bs-module,.bs-module *{box-sizing:border-box}
+.bs-module{width:100%;height:100%;display:flex;flex-direction:column;gap:.55em;padding:.65em;overflow:auto;white-space:pre-wrap;text-align:left;line-height:1.35}
+.bs-module strong:empty,.bs-strip:empty{display:none}
+.bs-strip{display:flex;gap:.7em;overflow:auto;min-height:0;flex:1;scrollbar-width:thin}
+.bs-module .bs-entry{color:inherit!important;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.36em;flex:none;min-width:4em;text-align:center}
+.bs-module a:hover{opacity:.75}
+.bs-module .bs-entry img,.bs-friends .bs-entry span:first-child,.bs-gallery .bs-entry span:first-child{height:calc(100% - 1.8em)!important;min-height:1.6em;width:auto!important;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;background:#ffffff20;border-radius:50%;margin:0!important}
+.bs-module.bs-gallery .bs-entry img,.bs-gallery .bs-entry span:first-child{aspect-ratio:1.45;border-radius:.45em}
+.bs-links .bs-entry{background:#ffffff18;border-radius:.4em;padding:0 1em}
+.bs-about strong{font-weight:400}
+.bs-faq .bs-strip{display:block}
+.bs-faq details{border-top:1px solid #ffffff40;padding:.55em 0}
+.bs-faq summary{cursor:pointer}
+.bs-credit{flex-direction:row;align-items:center;justify-content:center}
+.bs-credit .bs-strip{flex:0 1 auto}
+
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:20px 0}
+#cards button{text-align:left;padding:18px;background:linear-gradient(145deg,#373251,#252031)}
+#cards strong{color:#99efdd}
+#cards p{margin-bottom:0}
+#height{width:82px}
+#native label{display:flex;align-items:center;gap:8px}
+#native input{width:auto;margin:0;accent-color:#ff98bb}
+.item>.bs-module,.item>.bs-feed{pointer-events:none}
+.bs-feed{width:100%;height:100%;padding:1em;overflow:hidden;text-align:left}
+.bs-feed div{display:flex;gap:.5em;flex-wrap:wrap;margin:1em 0}
+.bs-feed div span{background:#ffffff10;padding:.45em}
+.bs-feed section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8em,100%),1fr));gap:.7em}
+.bs-feed section span{padding:2em 0;text-align:center;line-height:2;background:linear-gradient(135deg,#51456e,#302744);border-radius:.7em}
+@media(min-width:951px){aside{position:sticky;top:0;max-height:100vh;overflow:auto;align-self:start}nav{position:sticky;top:0;z-index:30;background:#13131d}}
+#work{align-content:start}
+#layers .muted{opacity:.55;text-decoration:line-through}
 </style>
-<header><a href="./">← DreadyBear</a><strong>Подсобка</strong><small>01 / ШАПКА</small><span class="push" id="state"></span><button id="undo">↶ Назад</button><button id="reset">Сброс</button><button class="primary" id="exportBtn">&lt;/&gt; Получить код</button></header>
-<main><aside><h3>ДОБАВИТЬ</h3><button id="addImage">＋ Картинка</button><button id="addText">＋ Текст</button><h3>СЛОИ ↑</h3><div id="layers"></div><p>Выбирай перекрытые элементы здесь. Верхние слои ближе к тебе.</p></aside>
-<section><nav><button id="pc">Компьютер</button><button id="phone">Телефон</button><small id="size"></small><select aria-label="Чей вид" id="role"><option>Гость</option><option>Владелец</option></select><button id="preview" class="push">Просмотр</button></nav>
+<header><a href="./">← DreadyBear</a><strong>Подсобка</strong><small>02 / ПРОФИЛЬ</small><span class="push" id="state"></span><button id="undo">↶ Назад</button><button id="reset">Сброс</button><button class="primary" id="exportBtn">&lt;/&gt; Получить код</button></header>
+<main><aside><button class="primary" id="browse">＋ Каталог блоков</button><button id="addImage">＋ Картинка</button><button id="addText">＋ Текст</button><details><summary>Элементы Janitor</summary><div id="native"></div></details><h3>СЛОИ ↑</h3><div id="layers"></div><p>Выбирай перекрытые элементы здесь. Верхние слои ближе к тебе.</p></aside>
+<section><nav><button id="pc">Компьютер</button><button id="phone">Телефон</button><small id="size"></small><span>Высота <input type="number" id="height" min="300" aria-label="Высота страницы"></span><select aria-label="Чей вид" id="role"><option>Гость</option><option>Владелец</option></select><button id="preview" class="push">Просмотр</button></nav>
 <div id="work"><div id="stage"></div></div>
 <p id="tip">Тяни элемент за середину, меняй размер за розовый угол. Стрелки сдвигают выбранный слой на 1 px. Shift — на 10.</p><p style="padding:0 20px" id="message"></p></section>
-<aside><h3 id="name"></h3><div id="props"></div><div class="pair"><button id="up">↑ Выше</button><button id="down">↓ Ниже</button></div><button id="del">Удалить слой</button><p>Положение, размер, радиус и кегль свои для каждого экрана. Текст, цвета и порядок слоёв общие.</p></aside></main>
-<dialog id="out"><div class="row"><strong>HTML + CSS</strong><button class="push" id="closeBtn">Закрыть</button></div><label><input style="width:auto" type="checkbox" id="slots"> Оставить IMAGE LINK для пустых слоёв</label><p id="instructions"></p><textarea id="result" readonly></textarea><div class="row"><button class="primary" id="copyBtn">Скопировать</button><button id="download">Скачать .txt</button></div></dialog>
+<aside><h3 id="name"></h3><button id="visible"></button><div id="extras"></div><div id="props"></div><div class="pair"><button id="up">↑ Выше</button><button id="down">↓ Ниже</button></div><button id="del">Удалить слой</button><p>Видимость, положение, размер, радиус и кегль свои для каждого экрана. Текст, цвета и порядок слоёв общие.</p></aside></main>
+<dialog id="catalog"><div class="row"><strong>Каталог блоков</strong><button class="push" id="exitCatalog">Закрыть</button></div><p>Новый блок встанет перед лентой на обоих экранах. Перетащи его в нужное место.</p><div id="cards"></div></dialog><dialog id="out"><div class="row"><strong>HTML + CSS</strong><button class="push" id="closeBtn">Закрыть</button></div><label><input style="width:auto" type="checkbox" id="slots"> Оставить IMAGE LINK для пустых слоёв</label><p id="instructions"></p><textarea id="result" readonly></textarea><div class="row"><button class="primary" id="copyBtn">Скопировать</button><button id="download">Скачать .txt</button></div></dialog>
 <script>
 'use strict'
 const $=id=>document.getElementById(id),stage=$('stage'),dims=[[1080,560],[390,630]],key='bear.studio.v1'
@@ -40,6 +72,106 @@ function initial(){return {bg:'#2a2143',list:[
  layer('since',[645,269,233,44,17,0],[176,388,202,42,15,0],'','#e3cadb'),
  layer('actions',[480,353,234,62,20,14],[80,463,230,58,18,14],'','#251e37','#91efdc'),
 ]}}
+const catalog={
+ friends:['Друзья','Круглые аватары и ссылки на профили','Друг'],
+ gallery:['Галерея','Лента изображений с прокруткой','Снимок'],
+ links:['Ссылки','Кнопки социальных сетей','Ссылка'],
+ about:['Обо мне','Текст с внутренней прокруткой'],
+ faq:['FAQ','Раскрывающиеся вопросы и ответы','Вопрос'],
+ credit:['Подпись','Автор оформления и ссылка','Автор']
+}
+for(const [k,v] of Object.entries(catalog))types[k]=[v[0]]
+types.badges=['Бейджи','.profile-badges','✦  ◆  ✹  ◈  ✦']
+types.feed=['Лента ботов','.profile-page-container-flex-box','Персонажи']
+const nativeOptions=[
+ ['tabs','Вкладки','.pp-tabs-wrapper'],['total','Счётчик ботов','.pp-pg-total'],
+ ['search','Поиск','.profile-character-search-input-group'],['filter','Фильтр','.pp-fl-filter-button'],
+ ['order','Сортировка','.profile-filters-flex-inner-onorderchanged'],['plus','Janitor Plus','.profile-janitor-plus-box']]
+function upgrade(){
+ if(!data.heights){
+ data.heights=[980,1050]
+ data.list.push(layer('badges',[770,488,260,46,24,8],[70,560,250,44,20,8]))
+ data.list.push(layer('feed',[32,586,1016,360,16,12],[10,660,370,360,15,10],'','#f9f6ff','#191726'))
+ }
+ data.hide??=[{},{}]
+ for(const l of data.list)l.off??=[false,false]
+ dims.forEach((d,m)=>d[1]=data.heights[m])
+}
+function rows(l){
+ const k=l.t
+ if(!catalog[k])return ''
+ const txt=escapeHTML
+ const name=txt(l.text)
+ const body=l.rows.map((row,j)=>{
+ const [title,url,img]=row.map(txt)
+ const link=valid(row[1])?url:''
+ const photo=valid(row[2])?img:$('slots').checked?'IMAGE LINK':''
+ const pic=photo?'<img src="'+photo+'" alt="'+title+'">':'<span>'+txt([...row[0]][0]||'✦')+'</span>'
+ const tag=link?'a':'div'
+ const start='<'+tag+' class="bs-entry"'+(link?' href="'+link+'"':'')+'>'
+ if(k==='faq')return '<details><summary>'+title+'</summary><div>'+url+'</div></details>'
+ return start+(['gallery','friends'].includes(k)?pic:'')+'<span>'+title+'</span></'+tag+'>'
+ }).join('')
+ return '<div class="bs-module bs-'+k+'"><strong>'+name+'</strong><div class="bs-strip">'+body+'</div></div>'
+}
+function moduleForm(l){
+ const box=$('extras'),k=l.t
+ const field=(label,value,apply,link=false,long=false)=>{
+ const labelNode=document.createElement('label'),input=document.createElement(long?'textarea':'input')
+ labelNode.textContent=label;input.value=value;input.onfocus=remember
+ if(long)input.rows=4
+ input.oninput=()=>{
+ if(link&&input.value&&!valid(input.value)){input.setCustomValidity('Нужна ссылка HTTPS');input.reportValidity();return}
+ input.setCustomValidity('');apply(input.value);save();draw()}
+ input.onchange=()=>{if(link&&!valid(input.value))input.value=''}
+ labelNode.append(input);box.append(labelNode)}
+ const button=(label,fn)=>{const n=document.createElement('button');n.textContent=label;n.onclick=()=>change(fn);box.append(n)}
+ field(k==='about'?'Текст':'Заголовок',l.text,v=>l.text=v,false,k==='about')
+ l.rows.forEach((row,i)=>{
+ const n=document.createElement('small');n.textContent=catalog[k][2]+' '+(i+1);box.append(n)
+ field(k==='faq'?'Вопрос':'Подпись',row[0],v=>row[0]=v)
+ field(k==='faq'?'Ответ':'Ссылка HTTPS',row[1],v=>row[1]=v,k!=='faq',k==='faq')
+ if(['gallery','friends'].includes(k))field('Изображение HTTPS',row[2],v=>row[2]=v,true)
+ if(i)button('↑ Переместить выше',()=>l.rows.splice(i-1,0,l.rows.splice(i,1)[0]))
+ button('− Удалить запись',()=>l.rows.splice(i,1))})
+ if(k!=='about')button('＋ Добавить запись',()=>l.rows.push([catalog[k][2]+' '+(l.rows.length+1),'','']))
+}
+function openBlock(k){
+ change(()=>{
+ const rowCount={friends:5,gallery:3,about:0,faq:2,links:2,credit:1}[k]
+ const a=layer(k,...dims.map(([w],m)=>{
+ const height=({friends:155,gallery:255,links:116,about:178,faq:210,credit:92})[k]
+ const gap=m?12:28,feed=data.list.find(n=>n.t==='feed'),start=feed.g[m][1]
+ const y=feed.off[m]?data.heights[m]+gap:start
+ for(const n of data.list)if(n.g[m][1]>=y)n.g[m][1]+=height+gap
+ data.heights[m]+=height+gap
+ return [gap,y,w-gap*2,height,m?15:19,16]
+ }),k==='about'?'Здесь можно рассказать о себе.':catalog[k][0],'#fff0de','#393057')
+ a.rows=Array.from({length:rowCount},(_,j)=>[catalog[k][2]+' '+(j+1),k==='faq'?'Ответ':'',''])
+ data.list.push(a);id=a.id})
+ $('catalog').close();reveal()
+}
+function reveal(){const n=stage.querySelector('.sel');if(n)n.scrollIntoView({block:'nearest'})}
+function setup(){
+ for(const [k,[name,desc]] of Object.entries(catalog)){
+ const n=document.createElement('button');n.innerHTML='<strong>'+name+'</strong><p>'+desc+'</p>';n.onclick=()=>openBlock(k);$('cards').append(n)}
+ $('browse').onclick=()=>$('catalog').showModal()
+ $('exitCatalog').onclick=()=>$('catalog').close()
+ $('visible').onclick=()=>change(()=>{current().off[mode]=!current().off[mode]})
+ $('height').onchange=e=>change(()=>{
+ const min=Math.max(300,...data.list.filter(l=>!l.off[mode]).map(l=>l.g[mode][1]+l.g[mode][3]))
+ data.heights[mode]=Math.max(min,Math.min(20000,Math.round(+e.target.value)))
+ for(const l of data.list)if(l.off[mode]){const g=l.g[mode];g[3]=Math.min(g[3],data.heights[mode]);g[1]=Math.min(g[1],data.heights[mode]-g[3])}})
+}
+function feedMarkup(m){
+ const hide=data.hide[m]
+ return '<div class="bs-feed">'+(hide.tabs?'':'<b>Персонажи</b>')+'<div>'+['total','search','filter','order'].map((k,i)=>hide[k]?'':'<span>'+['6 ботов','Поиск…','Фильтр','Новые'][i]+'</span>').join('')+'</div><section>'+Array.from({length:6},(_,i)=>'<span>✦<br>Bot 0'+(i+1)+'</span>').join('')+'</section></div>'
+}
+function checkOverlap(){
+ const f=data.list.find(a=>a.t==='feed'),[x,y,w]=f.g[mode]
+ return !f.off[mode]&&data.list.some(a=>{const [u,v,b,h]=a.g[mode];return a!==f&&!a.off[mode]&&a.t!=='image'&&u<x+w&&u+b>x&&v+h>y})?'Лента растёт вниз и может перекрыть другие блоки. Сдвинь их выше или в сторону.':''
+}
+
 const actionRow=types.actions[1]
 const actionSelector=':is('+actionRow+',[class*="_actionsRow_"],.chakra-stack:has(> .pp-uc-follow-button)):has(.pp-uc-follow-button,.pp-uc-options-menu,.Btn)'
 const demo=l=>l.t==='text'&&['✦   OPEN 24 / 7   ✦','Я устал, босс. Даже в превью.'].includes(l.text)
@@ -50,6 +182,7 @@ const current=()=>data.list.find(l=>l.id===id),clamp=(x,a,b)=>Math.max(a,Math.mi
 function remember(){historyStack.push(JSON.stringify(data));if(historyStack.length>60)historyStack.shift();$('undo').disabled=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(data));$('state').textContent='Сохранено локально'}catch{$('state').textContent='Нет автосохранения'}}
 function draw(){
+ upgrade()
  const [w,h]=dims[mode]
  stage.style.cssText='max-width:'+w+'px;aspect-ratio:'+w+'/'+h+';background:'+data.bg
  stage.replaceChildren()
@@ -59,9 +192,12 @@ function draw(){
  n.className='item'+(l.id===id&&!view?' sel':'')
  n.dataset.id=l.id
  n.style.cssText='left:'+x/w*100+'%;top:'+y/h*100+'%;width:'+a/w*100+'%;height:'+b/h*100+'%;font-size:'+f/w*100+'cqw;border-radius:'+r/w*100+'cqw;color:'+l.color+';background:'+(l.bg||'transparent')+';z-index:'+(i+1)
- if(demo(l)&&view)n.style.display='none'
+ if(l.off[mode])n.style.display='none'
+ if(demo(l))n.style.opacity='.45'
  if(l.t==='actions'&&$('role').selectedIndex===1)n.style.display='none'
- if(l.t==='image'){
+ if(catalog[l.t])n.innerHTML=rows(l)
+ else if(l.t==='feed'){n.innerHTML=feedMarkup(mode);n.style.zIndex=500}
+ else if(l.t==='image'){
  if(l.text){const im=new Image();im.alt='Проверь ссылку';im.src=l.text;n.append(im)}
  else if(!view){n.style.outline=l.id===id?'2px solid #ff99b9':'1px dashed #ffffff44'}
  else n.style.display='none'
@@ -72,19 +208,28 @@ function draw(){
  })
  if($('role').selectedIndex===1){
  const edit=document.createElement('span');edit.style.cssText='position:absolute;top:4px;right:4px;background:#f197dc;color:#241a31;font:600 12px Arial;padding:6px;z-index:10000;pointer-events:none';edit.textContent='Редактировать профиль';stage.append(edit)}
- $('message').textContent=[...stage.children].some(n=>n.scrollWidth>n.clientWidth+10||n.scrollHeight>n.clientHeight+10)?'Текст выходит за рамку. Увеличь блок или уменьши кегль.':''
+ $('message').textContent=checkOverlap()||([...stage.children].some(n=>n.scrollWidth>n.clientWidth+10||n.scrollHeight>n.clientHeight+10)?'Текст выходит за рамку. Увеличь блок или уменьши кегль.':'')
 }
 function controls(){
  const l=current(),g=l.g[mode],[w,h]=dims[mode]
  $('layers').replaceChildren()
  for(const a of [...data.list].reverse()){
- const btn=document.createElement('button');btn.textContent=types[a.t][0]+(a.t==='text'?' · '+a.text:a.t==='image'?' '+(data.list.filter(i=>i.t==='image').indexOf(a)+1):'')
- btn.className=a===l?'on':'';btn.onclick=()=>{if(a.t==='actions')$('role').selectedIndex=0;id=a.id;view=false;render()};$('layers').append(btn)}
+ const btn=document.createElement('button');btn.textContent=(a.off[mode]?'○ ':'')+types[a.t][0]+(a.t==='text'||catalog[a.t]?' · '+a.text:a.t==='image'?' '+(data.list.filter(i=>i.t==='image').indexOf(a)+1):'')
+ btn.className=(a===l?'on':'')+(a.off[mode]?' muted':'');btn.onclick=()=>{if(a.t==='actions')$('role').selectedIndex=0;id=a.id;view=false;render();reveal()};$('layers').append(btn)}
  $('name').textContent=types[l.t][0]
- const custom=!types[l.t][1]
- $('del').hidden=!custom
- $('up').disabled=l===data.list.at(-1);$('down').disabled=l===data.list[0]
- $('props').innerHTML=(custom?(l.t==='text'?'<label>Содержимое<textarea id="value" rows="3"></textarea></label>':'<label>Ссылка HTTPS<input id="value" placeholder="IMAGE LINK"></label><p>Без ссылки слой пропускается. При экспорте можно оставить IMAGE LINK.</p>'):'<details><summary>Селектор Janitor</summary><small>'+types[l.t][1]+'</small></details>')+'<div class="pair">'+['X','Y','Ширина','Высота','Кегль','Радиус'].map((s,i)=>'<label>'+s+'<input type="number" id="v'+i+'" value="'+g[i]+'"></label>').join('')+'</div><label>Цвет текста<input type="color" id="fg" value="'+l.color+'"></label><label>Подложка<input type="color" id="bg" value="'+(l.bg||data.bg)+'"></label><button id="clear">Убрать подложку</button><label>Фон шапки<input type="color" id="base" value="'+data.bg+'"></label>'
+ $('extras').replaceChildren()
+ $('visible').textContent=(l.off[mode]?'Показать':'Скрыть')+(mode?' на телефоне':' на ПК')
+ $('native').replaceChildren()
+ for(const [k,title] of nativeOptions){
+ const v=document.createElement('label'),b=document.createElement('input')
+ b.type='checkbox';b.checked=!data.hide[mode][k];b.onchange=()=>change(()=>{data.hide[mode][k]=!b.checked})
+ v.append(b,title);$('native').append(v)}
+ if(catalog[l.t])moduleForm(l)
+ if(l.t==='feed')$('extras').textContent='Лента всегда поверх макета. Высота задаёт минимум, карточки продолжаются вниз.'
+ const custom=!types[l.t][1]&&!catalog[l.t]
+ $('del').hidden=!!types[l.t][1]
+ $('up').disabled=l.t==='feed'||l===data.list.at(-1);$('down').disabled=l.t==='feed'||l===data.list[0]
+ $('props').innerHTML=(custom?(l.t==='text'?'<label>Содержимое<textarea id="value" rows="3"></textarea></label>':'<label>Ссылка HTTPS<input id="value" placeholder="IMAGE LINK"></label><p>Без ссылки слой пропускается. При экспорте можно оставить IMAGE LINK.</p>'):catalog[l.t]?'':'<details><summary>Селектор Janitor</summary><small>'+types[l.t][1]+'</small></details>')+'<div class="pair">'+['X','Y','Ширина','Высота','Кегль','Радиус'].map((s,i)=>'<label>'+s+'<input type="number" id="v'+i+'" value="'+g[i]+'"></label>').join('')+'</div><label>Цвет текста<input type="color" id="fg" value="'+l.color+'"></label><label>Подложка<input type="color" id="bg" value="'+(l.bg||data.bg)+'"></label><button id="clear">Убрать подложку</button><label>Фон шапки<input type="color" id="base" value="'+data.bg+'"></label>'
  if(['title','count','since'].includes(l.t)){
  const label=document.createElement('label'),sample=document.createElement('input')
  label.textContent='Пример для макета · в код не попадёт';sample.value=l.sample||types[l.t][2]
@@ -103,6 +248,7 @@ function controls(){
 }
 function valid(v){try{return new URL(v).protocol==='https:'}catch{return false}}
 function render(){
+ upgrade();$('height').value=dims[mode][1]
  $('pc').className=mode?'':'on';$('phone').className=mode?'on':''
  $('size').textContent=dims[mode].join(' × ');$('preview').textContent=view?'В редактор':'Просмотр'
  $('undo').disabled=!historyStack.length;draw();controls()
@@ -127,7 +273,7 @@ stage.onpointermove=e=>{
 }
 stage.onlostpointercapture=()=>{drag=null;save()}
 document.onkeydown=e=>{
- if(view||drag||$('out').open||/INPUT|TEXTAREA/.test(e.target.tagName)||!e.key.startsWith('Arrow'))return
+ if(view||drag||$('catalog').open||$('out').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!e.key.startsWith('Arrow'))return
  e.preventDefault();remember();const g=current().g[mode],s=e.shiftKey?10:1
  move(g,g,({ArrowLeft:-s,ArrowRight:s})[e.key]||0,({ArrowUp:-s,ArrowDown:s})[e.key]||0,false);save();render()
 }
@@ -144,17 +290,19 @@ for(const k of ['image','text'])$('add'+(k==='text'?'Text':'Image')).onclick=()=
  data.list.push(a);id=a.id})
 function escapeHTML(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
 function generate(){
+ upgrade()
  let count=0
  const html=data.list.map(l=>{
  if(demo(l)||l.t==='image'&&!l.text&&!$('slots').checked)return ''
  if(l.t==='image'){count++;return '<img class="'+l.id+'" src="'+escapeHTML(l.text||'IMAGE LINK')+'" alt="Слой '+count+'">'}
+ if(catalog[l.t])return '<div class="'+l.id+'">'+rows(l)+'</div>'
  if(l.t==='text')return '<div class="'+l.id+'">'+escapeHTML(l.text)+'</div>'
  return ''}).filter(Boolean).join('\n')
  const root='.profile-page-flex .pp-uc-background'
- let css=`/* DreadyBear Studio — шапка */
-.profile-page-flex { display:flex!important; flex-direction:column!important; align-items:center!important; width:100%; min-width:0; }
-.profile-page-container-flex-box { width:100%; min-width:0; }
-${root} { display:block!important; position:relative!important; isolation:isolate; container-type:inline-size; width:100%!important; min-width:0!important; max-width:1080px!important; height:auto!important; min-height:0!important; aspect-ratio:1080/560; padding:0!important; margin:0!important; border:none!important; border-radius:0!important; box-shadow:none!important; background:${data.bg}!important; overflow:visible!important; }
+ let css=`/* DreadyBear Studio — профиль */
+.profile-page-flex { container-type:inline-size;display:grid!important; grid-template-columns:minmax(0,1fr); align-items:start!important; width:100%!important; min-width:0; max-width:1080px!important; margin-inline:auto!important; gap:0!important; }
+.profile-page-flex > :is(.profile-page-container-flex-box,.pp-uc-background) {grid-area:1/1; align-self:start!important;justify-self:start!important; min-width:0!important;}
+${root} { display:block!important; position:relative!important; isolation:isolate; container-type:inline-size; width:100%!important; min-width:0!important; max-width:1080px!important; height:auto!important; min-height:0!important; aspect-ratio:1080/${dims[0][1]}!important; padding:0!important; margin:0!important; border:none!important; border-radius:0!important; box-shadow:none!important; background:${data.bg}!important; overflow:visible!important; }
 ${root} :is(.profile-background-box-1,.profile-background-box-2,.profile-background-box-3) {display:none!important}
 ${root} :is(.profile-info-wrapper-box,.profile-info-stack,.profile-info-hstack,.profile-info-stack-inner,.profile-info-stack-inner-flex,.pp-uc-about-me,.css-3nlpdq,[class*="_actions_"]:has(> [class*="_actionsRow_"])) {display:contents!important; overflow:visible!important}
 ${root} .pp-uc-avatar :is(.chakra-avatar__initials,img) {width:100%;height:100%;object-fit:cover;border-radius:inherit;display:grid;place-items:center}\n${root} .pp-uc-avatar {width:100%!important; height:100%!important; object-fit:cover; border-radius:inherit!important}
@@ -165,19 +313,44 @@ ${root} ${actionSelector} :is(.pp-uc-follow-button,.pp-uc-options-menu,.pp-uc-fo
 ${root} ${actionSelector}:focus-within {z-index:9999!important}
 ${root} .profile-info-stack > :has(> button[aria-label="Customize profile page"]) {position:absolute!important;right:4px;top:44px;z-index:10001}\n${root} button._btn_1fl1d_2 {position:absolute; top:4px; right:4px; z-index:10000}
 ${root} .profile-janitor-plus-box {position:absolute; top:4px; left:4px; z-index:1000}
-${root} .profile-badges {position:absolute; bottom:0; right:0; z-index:1000}
+.bs-module,.bs-module *{box-sizing:border-box}
+.bs-module{width:100%;height:100%;display:flex;flex-direction:column;gap:.55em;padding:.65em;overflow:auto;white-space:pre-wrap;text-align:left;line-height:1.35}
+.bs-module strong:empty,.bs-strip:empty{display:none}
+.bs-strip{display:flex;gap:.7em;overflow:auto;min-height:0;flex:1;scrollbar-width:thin}
+.bs-module .bs-entry{color:inherit!important;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.36em;flex:none;min-width:4em;text-align:center}
+.bs-module a:hover{opacity:.75}
+.bs-module .bs-entry img,.bs-friends .bs-entry span:first-child,.bs-gallery .bs-entry span:first-child{height:calc(100% - 1.8em)!important;min-height:1.6em;width:auto!important;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;background:#ffffff20;border-radius:50%;margin:0!important}
+.bs-module.bs-gallery .bs-entry img,.bs-gallery .bs-entry span:first-child{aspect-ratio:1.45;border-radius:.45em}
+.bs-links .bs-entry{background:#ffffff18;border-radius:.4em;padding:0 1em}
+.bs-about strong{font-weight:400}
+.bs-faq .bs-strip{display:block}
+.bs-faq details{border-top:1px solid #ffffff40;padding:.55em 0}
+.bs-faq summary{cursor:pointer}
+.bs-credit{flex-direction:row;align-items:center;justify-content:center}
+.bs-credit .bs-strip{flex:0 1 auto}
+
+${root} .profile-badges:not(:has(.profile-badge,img)) {display:none!important}
+${root} .profile-badges {gap:.3em;flex-wrap:wrap}
+${root} .profile-badge-img {height:1em!important;width:1em!important}
 `
  for(let m=0;m<2;m++){
  const [w,h]=dims[m],unit=n=>+(n/w*100).toFixed(4)+'cqw'
- if(m)css+='@media (max-width: 700px) {\n'+root+' {aspect-ratio:390/630; max-width:480px!important}\n'
+ if(m)css+='@media (max-width: 700px) {\n .profile-page-flex{max-width:480px!important} '+root+' {aspect-ratio:390/'+h+'!important; max-width:480px!important}\n'
  data.list.forEach((l,i)=>{
  const [x,y,a,b,f,r]=l.g[m]
  if(demo(l)||l.t==='image'&&!l.text&&!$('slots').checked)return
+ if(l.t==='feed'){
+ const pct=v=>+(v/w*100).toFixed(4)+'%'
+ css+='.profile-page-flex > .profile-page-container-flex-box {display:'+(l.off[m]?'none':'flex')+'!important;flex-direction:column;position:relative;z-index:2;width:'+pct(a)+'!important;max-width:none!important;margin:'+pct(y)+' 0 0 '+pct(x)+'!important;box-sizing:border-box;min-height:'+unit(b)+';background:'+(l.bg||'transparent')+';color:'+l.color+';border-radius:'+unit(r)+';font-size:'+unit(f)+'}\n'
+ return}
  const sel=l.t==='actions'?actionSelector:types[l.t][1]||'.'+l.id
  const base=m?'':`position:absolute!important; display:flex!important; align-items:center; justify-content:center; box-sizing:border-box; margin:0!important; padding:0!important; min-width:0!important; min-height:0!important; max-width:none!important; max-height:none!important; inset:auto!important; transform:none!important; z-index:${i+1}; background:${l.bg||'transparent'}!important; color:${l.color}!important; text-align:center; font-family:Arial,sans-serif; font-weight:${['actions','title'].includes(l.t)?700:400}; line-height:1.1; white-space:${l.t==="text"?"pre-wrap":"normal"}!important; overflow:visible!important; overflow-wrap:anywhere; text-overflow:clip!important; ${l.t==='image'?'object-fit:cover; pointer-events:none;':''}`
- css+=`${root} ${sel} { ${base} left:${unit(x)}!important; top:${unit(y)}!important; width:${unit(a)}!important; height:${unit(b)}!important; font-size:${unit(f)}!important; border-radius:${unit(r)}!important; }\n`
+ css+=`${root} ${sel} { ${base} display:${l.off[m]?'none':'flex'}!important; left:${unit(x)}!important; top:${unit(y)}!important; width:${unit(a)}!important; height:${unit(b)}!important; font-size:${unit(f)}!important; border-radius:${unit(r)}!important; }\n`
  })
+ const start=m?'@media (max-width:700px) {':'@media (min-width:700.01px) {'
  if(m)css+='}\n'
+ const hidden=nativeOptions.filter(([k])=>data.hide[m][k]).map(a=>'.profile-page-flex '+a[2])
+ if(hidden.length)css+=start+hidden.join(',')+' {display:none!important}}\n'
  }
  return html+'\n<style>\n'+css+'</style>'
 }
@@ -194,7 +367,7 @@ function nativePreview(w,h){
  const frame=document.createElement('iframe')
  frame.title='Проверка экспорта на модели Janitor'
  frame.setAttribute('sandbox','')
- frame.style.cssText='position:absolute;inset:0;border:0;transform-origin:0 0;width:'+w+'px;height:'+(h+146)+'px'
+ frame.style.cssText='position:absolute;inset:0;border:0;transform-origin:0 0;width:'+w+'px;height:'+(h)+'px'
  const code=generate()
  frame.srcdoc=`<!doctype html><meta charset="utf-8"><style>
  *{box-sizing:border-box}body{margin:0;background:#16141f;color:#eee;font:16px Arial;overflow:hidden}
@@ -219,21 +392,21 @@ function nativePreview(w,h){
  <div class="chakra-stack profile-info-stack-inner"><div class="profile-info-stack-inner-flex">
  <h2 class="pp-uc-title profile-title-heading">@${name}</h2><div class="profile-janitor-plus-box"></div></div>
  <div class="pp-uc-followers-count"><span>${number}</span><span>${words.join(' ')}</span></div>
- <div class="pp-uc-member-since">${sample('since')}</div>
+ <div class="profile-badges"><span class="profile-badge">✦ ◆ ✹ ◈ ✦</span></div><div class="pp-uc-member-since">${sample('since')}</div>
  ${owner?'<button class="_btn_1fl1d_2">Редактировать профиль</button>':''}</div></div>
  <div class="pp-uc-about-me profile-about-me">${code}</div>
  <div class="_actions_4wbmy_227 css-3nlpdq"><div class="chakra-stack _actionsRow_4wbmy_232 css-1aq5geu">${owner?'':'<button class="pp-uc-follow-button"><span class="pp-uc-follow-text">Follow</span></button><button class="pp-uc-options-menu">···</button>'}</div></div>
  </div></div></div>
  <div class="profile-page-container-flex-box"><div class="chakra-tabs profile-tabs-chakra-tabs"><div class="pp-tabs-wrapper"><button class="pp-tabs-button">Персонажи</button></div>
  <div class="pp-tabs-panels"><div class="profile-tab-panel"><div class="_characters_1t3jl_1"><div class="characters-list-container-flex">
- <div class="character-list-pagination-flex"><div class="character-list-pagination-box"></div><input class="pp-fl-search-input" placeholder="Поиск персонажей"><button class="pp-fl-filter-button">Фильтр</button><button>Новые</button></div>
+ <div class="character-list-pagination-flex"><div class="character-list-pagination-box"></div><div class="profile-character-search-input-group"><input style="width:100%" class="pp-fl-search-input" placeholder="Поиск персонажей"></div><button class="pp-fl-filter-button">Фильтр</button><button class="profile-filters-flex-inner-onorderchanged">Новые</button></div>
  <div><p class="pp-cc-list-empty">Нет персонажей</p></div></div></div></div></div></div></div></div>`
- stage.style.aspectRatio=w+'/'+(h+146)
+ stage.style.aspectRatio=w+'/'+h
  stage.append(frame);fitFrame()
- $('message').textContent='Макет пустого профиля с экспортированным CSS. '+(owner?'Вид владельца по дампу.':'Кнопки гостя смоделированы.')+' Стили интерфейса приблизительные.'
+ $('message').textContent='Макет пустого профиля с экспортированным CSS. '+(owner?'Вид владельца по дампу.':'Кнопки гостя смоделированы.')+' Бейджи и оформление интерфейса условные.'
 }
 function refreshExport(){
- const missing=data.list.filter(l=>l.t==='image'&&!l.text).length
+ const missing=data.list.reduce((n,l)=>n+(l.t==='image'&&!l.text?1:0)+(['friends','gallery'].includes(l.t)?l.rows.filter(r=>!r[2]).length:0),0)
  $('instructions').textContent='Сохрани копию старого био. Вставь блок в пустое HTML-описание профиля. '+(missing&&!$('slots').checked?'Пропущено пустых картинок — '+missing+'. ':missing?'Замени IMAGE LINK на ссылки по порядку сверху вниз в коде. Осталось картинок — '+missing+'.':'Все ссылки заполнены.')+' В профиле появятся твои реальные данные.'+(data.list.some(demo)?' Стартовые реплики исключены. Измени их текст, чтобы добавить свои.':'')
  $('result').value=generate();$('copyBtn').textContent='Скопировать'
 }
@@ -242,5 +415,6 @@ $('exportBtn').onclick=()=>{refreshExport();$('out').showModal()}
 $('closeBtn').onclick=()=>$('out').close()
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('result').value);$('copyBtn').textContent='Скопировано ✓'}catch{$('result').select();$('copyBtn').textContent='Нажми Ctrl+C'}}
 $('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('result').value],{type:'text/plain;charset=utf-8'}));a.download='DreadyBear-profile.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
-render()
+setup();render()
 </script></html>
+
