@@ -52,14 +52,22 @@ main{display:grid;grid-template-columns:200px minmax(0,1fr) 240px;min-height:cal
 @media(min-width:951px){aside{position:sticky;top:0;max-height:100vh;overflow:auto;align-self:start}nav{position:sticky;top:0;z-index:30;background:#13131d}}
 #work{align-content:start}
 #layers .muted{opacity:.55;text-decoration:line-through}
+
+.wire{min-width:0;align-self:stretch;min-height:74px;white-space:normal;overflow-wrap:anywhere;background:#252531;border:1px dashed #717181;cursor:grab;margin:0 3px}
+.wire span{display:block;margin:8px 0;color:#dddce6}
+.wire.sel{border:2px solid #ffadbe}
+.wire[data-edge=left]{box-shadow:inset 5px 0 #87f6db}.wire[data-edge=right]{box-shadow:inset -5px 0 #87f6db}
+.wire[data-edge=above]{box-shadow:inset 0 5px #87f6db}.wire[data-edge=below]{box-shadow:inset 0 -5px #87f6db}
+.flow #props .pair,.flow #props label:has(input[type=color]),.flow #clear,.flow #props details,.flow #heightBox,.flow #stackOrder,.flow #oldHelp,.flow #oldCatalog,.flow #size{display:none}
+#nativeList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 </style>
-<header><a href="./">← DreadyBear</a><strong>Подсобка</strong><small>03 / ВАРИАНТЫ</small><span class="push" id="state"></span><button id="undo">↶ Назад</button><button id="reset">Сброс</button><button class="primary" id="exportBtn">&lt;/&gt; Получить код</button></header>
-<main><aside><button class="primary" id="browse">＋ Каталог блоков</button><button id="addImage">＋ Картинка</button><button id="addText">＋ Текст</button><details><summary>Элементы Janitor</summary><div id="native"></div></details><h3>СЛОИ ↑</h3><div id="layers"></div><p>Выбирай перекрытые элементы здесь. Верхние слои ближе к тебе.</p></aside>
-<section><nav><button id="pc">Компьютер</button><button id="phone">Телефон</button><small id="size"></small><span>Высота <input type="number" id="height" min="300" aria-label="Высота страницы"></span><select aria-label="Чей вид" id="role"><option>Гость</option><option>Владелец</option></select><button id="preview" class="push">Просмотр</button></nav>
+<header><a href="./">← DreadyBear</a><strong>Подсобка</strong><small>04 / КАРКАС</small><span class="push" id="state"></span><button id="undo">↶ Назад</button><button id="reset">Сброс</button><button class="primary" id="exportBtn">&lt;/&gt; Получить код</button></header>
+<main><aside><select aria-label="Способ компоновки" id="method"><option value="flow">Архитектура</option><option value="free">Свободный холст</option></select><p id="methodNote"></p><button class="primary" id="browse">＋ Каталог блоков</button><button id="addImage">＋ Картинка</button><button id="addText">＋ Текст</button><details><summary>Элементы Janitor</summary><div id="native"></div></details><h3>СЛОИ ↑</h3><div id="layers"></div><p>Зачёркнутые элементы скрыты на выбранном экране.</p></aside>
+<section><nav><button id="pc">Компьютер</button><button id="phone">Телефон</button><small id="size"></small><span id="heightBox">Высота <input type="number" id="height" min="300" aria-label="Высота страницы"></span><select aria-label="Чей вид" id="role"><option>Гость</option><option>Владелец</option></select><button id="preview" class="push">Просмотр</button></nav>
 <div id="work"><div id="stage"></div></div>
 <p id="tip">Тяни элемент за середину, меняй размер за розовый угол. Стрелки сдвигают выбранный слой на 1 px. Shift — на 10.</p><p style="padding:0 20px" id="message"></p></section>
-<aside><h3 id="name"></h3><button id="visible"></button><div id="extras"></div><div id="props"></div><div class="pair"><button id="up">↑ Выше</button><button id="down">↓ Ниже</button></div><button id="del">Удалить слой</button><p>Видимость, положение, размер, радиус и кегль свои для каждого экрана. Текст, цвета и порядок слоёв общие.</p></aside></main>
-<dialog id="catalog"><div class="row"><strong>Каталог блоков</strong><button class="push" id="exitCatalog">Закрыть</button></div><h3>Раскладка текущего экрана</h3><div id="presets"></div><p>Вариант переместит элементы профиля, а добавленные секции выстроит ниже. Отмена — «Назад».</p><h3>Только лента · сохранить позиции</h3><div id="feedVariants" class="row"></div><h3>Добавить секцию</h3><p>Новый блок встанет после ленты и других секций на обоих экранах. Перетащи его в нужное место.</p><div id="cards"></div></dialog><dialog id="out"><div class="row"><strong>HTML + CSS</strong><button class="push" id="closeBtn">Закрыть</button></div><label><input style="width:auto" type="checkbox" id="slots"> Оставить IMAGE LINK для пустых слоёв</label><p id="instructions"></p><textarea id="result" readonly></textarea><div class="row"><button class="primary" id="copyBtn">Скопировать</button><button id="download">Скачать .txt</button></div></dialog>
+<aside><h3 id="name"></h3><button id="visible"></button><div id="planProps"></div><div id="extras"></div><div id="props"></div><div id="stackOrder" class="pair"><button id="up">↑ Выше</button><button id="down">↓ Ниже</button></div><button id="del">Удалить слой</button><p id="oldHelp">Видимость, положение, размер, радиус и кегль свои для каждого экрана. Текст, цвета и порядок слоёв общие.</p></aside></main>
+<dialog id="catalog"><div class="row"><strong>Каталог блоков</strong><button class="push" id="exitCatalog">Закрыть</button></div><div id="nativeCatalog"><h3>Нативные элементы</h3><div id="nativeList"></div></div><div id="oldCatalog"><h3>Раскладка текущего экрана</h3><div id="presets"></div><p>Вариант переместит элементы профиля, а добавленные секции выстроит ниже. Отмена — «Назад».</p><h3>Только лента · сохранить позиции</h3><div id="feedVariants" class="row"></div></div><h3>Добавить секцию</h3><p>Новая секция появится на обоих экранах.</p><div id="cards"></div></dialog><dialog id="out"><div class="row"><strong>HTML + CSS</strong><button class="push" id="closeBtn">Закрыть</button></div><label><input style="width:auto" type="checkbox" id="slots"> Оставить IMAGE LINK для пустых слоёв</label><p id="instructions"></p><textarea id="result" readonly></textarea><div class="row"><button class="primary" id="copyBtn">Скопировать</button><button id="download">Скачать .txt</button></div></dialog>
 <script>
 'use strict'
 const $=id=>document.getElementById(id),stage=$('stage'),dims=[[1080,560],[390,630]],key='bear.studio.v1'
@@ -73,7 +81,7 @@ const types={
 function layer(t,d,m,text='',color='#fff0dc',bg=''){
  return {id:'db'+Math.random().toString(36).slice(2),t,g:[d,m],text,color,bg}
 }
-function initial(){return {bg:'#2a2143',list:[
+function initial(){return {flow:true,bg:'#2a2143',list:[
  layer('image',[0,0,1080,560,18,0],[0,0,390,630,15,0]),
  layer('avatar',[95,115,300,320,62,150],[102,58,186,186,42,93],'','#2a2143','#ffafbd'),
  layer('title',[400,155,580,95,72,0],[15,311,360,64,44,0]),
@@ -93,6 +101,7 @@ for(const [k,v] of Object.entries(catalog))types[k]=[v[0]]
 types.badges=['Бейджи','.profile-badges','✦  ◆  ✹  ◈  ✦']
 types.feed=['Лента ботов','.profile-page-container-flex-box','Персонажи']
 const nativeOptions=[
+ ['follow','Подписка','.pp-uc-follow-button'],['options','Меню Options','.pp-uc-options-menu'],['pages','Пагинация','.pp-pg-container'], 
  ['tabs','Вкладки','.pp-tabs-wrapper'],['total','Счётчик ботов','.pp-pg-total'],
  ['search','Поиск','.profile-character-search-input-group'],['filter','Фильтр','.pp-fl-filter-button'],
  ['order','Сортировка','.profile-filters-flex-inner-onorderchanged'],['plus','Janitor Plus','.profile-janitor-plus-box']]
@@ -150,7 +159,7 @@ function variantControls(l){
  l.variant[mode]=v
  if(k==='avatar'){const g=l.g[mode];g[5]=v==='square'?0:Math.max(g[2],g[3]);if(v==='round')g[2]=g[3]=Math.min(g[2],g[3])}
  })
- if(k==='feed')choose('Портрет бота',{top:'Сверху',right:'Справа',left:'Слева'},l.side[mode],v=>l.side[mode]=v)
+ if(k==='feed'&&!data.flow)choose('Портрет бота',{top:'Сверху',right:'Справа',left:'Слева'},l.side[mode],v=>l.side[mode]=v)
 }
 function cardSamples(){
  return '<div class="pp-cc-list-container">'+Array.from({length:8},(_,i)=>'<div class="pp-cc-wrapper"><div class="profile-character-card-stack"><a class="profile-character-card-stack-link-component"><div class="profile-character-card-stack-link-component-box">Bot 0'+(i+1)+'</div><div class="profile-character-card-avatar-aspect-ratio">✦</div></a><div class="pp-cc-description">Описание персонажа</div><div class="pp-cc-tags">#AU　#Story</div></div></div>').join('')+'</div>'
@@ -172,9 +181,193 @@ ${scope} .profile-character-card-avatar-aspect-ratio{width:${side==='top'?'100%'
 `
 }
 
+const moduleBase=`.bs-module,.bs-module *{box-sizing:border-box}
+.bs-module{width:100%;height:100%;display:flex;flex-direction:column;gap:.55em;padding:.65em;overflow:auto;white-space:pre-wrap;text-align:left;line-height:1.35}
+.bs-module strong:empty,.bs-strip:empty{display:none}
+.bs-strip{display:flex;gap:.7em;overflow:auto;min-height:0;flex:1;scrollbar-width:thin}
+.bs-module .bs-entry{color:inherit!important;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.36em;flex:none;min-width:4em;text-align:center}
+.bs-module a:hover{opacity:.75}
+.bs-module .bs-entry img,.bs-friends .bs-entry span:first-child,.bs-gallery .bs-entry span:first-child{height:calc(100% - 1.8em)!important;min-height:1.6em;width:auto!important;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;background:#ffffff20;border-radius:50%;margin:0!important}
+.bs-module.bs-gallery .bs-entry img,.bs-gallery .bs-entry span:first-child{aspect-ratio:1.45;border-radius:.45em}
+.bs-links .bs-entry{background:#ffffff18;border-radius:.4em;padding:0 1em}
+.bs-about strong{font-weight:400}
+.bs-faq .bs-strip{display:block}
+.bs-faq details{border-top:1px solid #ffffff40;padding:.55em 0}
+.bs-faq summary{cursor:pointer}
+.bs-credit{flex-direction:row;align-items:center;justify-content:center}
+.bs-credit .bs-strip{flex:0 1 auto}
+
+`
+function initPlan(){
+ data.plan??=[0,1].map(m=>{
+ const groups=m?[['avatar'],['title'],['count','since'],['badges'],['actions'],['feed']]:[['avatar','title'],['count','since','badges'],['actions'],['feed']]
+ return groups.map(g=>g.map(t=>data.list.find(l=>l.t===t).id))
+ })
+ data.gap??=[18,12]
+ for(const l of data.list){
+ l.weight??=[l.t==='title'?2:1,1]
+ l.align??=['center','center']
+ }
+ for(let m=0;m<2;m++){
+ const groups=data.plan[m].map(g=>g.filter(k=>byId(k))).filter(g=>g.length)
+ const set=new Set(groups.flat())
+ for(const l of data.list)if(!set.has(l.id))groups.push([l.id])
+ data.plan[m]=groups
+ }
+}
+function byId(k){return data.list.find(l=>l.id===k)}
+function groupsFor(m,editing=false){
+ return data.plan[m].map(g=>g.map(byId).filter(l=>!l.off[m]&&!l.cover&&!demo(l)&&(editing||!(l.t==='image'&&!l.text&&!$('slots').checked)))).filter(g=>g.length)
+}
+function areaMap(m,editing=false){
+ return groupsFor(m,editing).map(g=>{
+ const sum=g.reduce((n,l)=>n+l.weight[m],0)
+ let used=0
+ const cells=g.flatMap((l,i)=>{
+ const n=1+Math.floor((12-g.length)*l.weight[m]/sum)
+ const width=i===g.length-1?12-used:n
+ used+=width;return Array(width).fill(l.id)})
+ return '"'+cells.join(' ')+'"'
+ }).join(' ')||'none'
+}
+function put(k,target,where){
+ if(k===target)return
+ const plan=data.plan[mode],old=plan.find(g=>g.includes(k)),next=plan.find(g=>g.includes(target))
+ if(!old||!next)return
+ const horizontal=['left','right'].includes(where)
+ if(horizontal&&old!==next&&next.length>=6){$('message').textContent='В строке уже шесть элементов.';return}
+ old.splice(old.indexOf(k),1)
+ if(!old.length)plan.splice(plan.indexOf(old),1)
+ if(horizontal)next.splice(next.indexOf(target)+(where==='right'?1:0),0,k)
+ else plan.splice(plan.indexOf(next)+(where==='below'?1:0),0,[k])
+}
+function planControls(l){
+ const box=$('planProps');box.replaceChildren()
+ const groups=data.plan[mode],g=groups.find(r=>r.includes(id)),i=groups.indexOf(g)
+ function select(text,options,val,fn){
+ const lab=document.createElement('label'),s=document.createElement('select')
+ lab.textContent=text
+ for(const [v,t] of options){const o=document.createElement('option');o.value=v;o.textContent=t;s.append(o)}
+ s.value=val;s.onchange=()=>change(()=>fn(s.value));lab.append(s);box.append(lab)}
+ function field(title,key,url=false){
+ const lab=document.createElement('label'),n=document.createElement('input')
+ lab.textContent=title;n.value=l[key]||'';n.placeholder=url?'https://…':types[l.t][0]
+ n.onfocus=remember;n.oninput=()=>{
+ if(url&&n.value&&!valid(n.value)){n.setCustomValidity('Используй ссылку HTTPS');n.reportValidity();return}
+ n.setCustomValidity('');l[key]=n.value;save();draw()}
+ n.onchange=()=>n.value=l[key]||'';lab.append(n);box.append(lab)}
+ function btn(t,fn,disabled=false){const b=document.createElement('button');b.textContent=t;b.disabled=disabled;b.onclick=()=>change(fn);box.append(b)}
+ if(l.t==='image'){
+ select('Размещение · оба экрана',[['cell','В ячейке'],['cover','Обложка под сеткой']],l.cover?'cover':'cell',v=>{l.cover=v==='cover'})
+ if(l.cover){box.append('Обложка видна в просмотре. Клики проходят сквозь неё.');return}
+ }
+ if(['avatar','title','since','badges','count'].includes(l.t)){
+ select('Источник · оба экрана',[['native','Из профиля'],['img','Своя картинка'],['text','Свой текст']],l.source||'native',v=>l.source=v)
+ if(l.source&&l.source!=='native'){
+ if(l.source==='img')field('Картинка HTTPS','photo',true)
+ field(l.source==='img'?'Описание':'Текст','caption');field('Переход по клику','href',true)
+ if(['count','since'].includes(l.t))box.append('При замене данные не обновляются автоматически.')
+ }}
+ if(l.t==='actions'){box.append('Подписка и меню остаются нативными. Видимость каждой кнопки — в «Элементах Janitor».')}
+ select('Строка',groups.map((row,j)=>[String(j),'№ '+(j+1)+' · '+row.map(k=>types[byId(k).t][0]).join(', ')]).concat([['new','Отдельная строка ниже']]),String(i),v=>{
+ if(v==='new'){if(g.length>1)put(id,g.find(k=>k!==id),'below')}
+ else if(+v!==i)put(id,groups[+v].at(-1),'right')})
+ select('Доля ширины',[1,2,3,4].map(n=>[String(n),n+' ×']),String(l.weight[mode]),v=>l.weight[mode]=+v)
+ select('Внутри ячейки',[['start','Слева'],['center','По центру'],['end','Справа']],l.align[mode],v=>l.align[mode]=v)
+ const j=g.indexOf(id)
+ btn('← Влево',()=>put(id,g[j-1],'left'),!j)
+ btn('Вправо →',()=>put(id,g[j+1],'right'),j===g.length-1)
+ btn('↑ Строку выше',()=>groups.splice(i-1,0,...groups.splice(i,1)),!i)
+ btn('↓ Строку ниже',()=>groups.splice(i+1,0,...groups.splice(i,1)),i===groups.length-1)
+ select('Отступы всей сетки',[0,6,12,18,24,32].map(n=>[String(n),n+' px']),String(data.gap[mode]),v=>data.gap[mode]=+v)
+}
+function wire(){
+ stage.style.cssText='max-width:'+dims[mode][0]+'px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:'+areaMap(mode,true)+';row-gap:'+data.gap[mode]+'px'
+ stage.replaceChildren()
+ if(view){nativePreview(dims[mode][0],Math.max(1100,groupsFor(mode).length*170+500));return}
+ for(const l of groupsFor(mode,true).flat()){
+ const n=document.createElement('button');n.className='wire'+(id===l.id?' sel':'')
+ n.style.gridArea=l.id;n.style.textAlign={start:'left',center:'center',end:'right'}[l.align[mode]]
+ const label=document.createElement('small');label.textContent=types[l.t][0];n.append(label)
+ const text=document.createElement('span')
+ text.textContent=l.source&&l.source!=='native'?l.caption||'Замена':l.t==='actions'&&$('role').selectedIndex===1?'Только для гостей':l.t==='feed'?'▥   Персонажи':l.t==='image'?'▧':types[l.t][2]||l.text||types[l.t][0]
+ if(l.t==='feed'){n.style.minHeight='120px';text.textContent=['tabs','total','search','filter','order'].filter(k=>!data.hide[mode][k]).map(k=>nativeOptions.find(a=>a[0]===k)[1]).join(' · ')+'  ▥'}
+ if(l.t==='actions'&&!$('role').selectedIndex)text.textContent=[data.hide[mode].follow?'':'Follow',data.hide[mode].options?'':'···'].join(' ')
+ n.append(text);n.draggable=true;n.onclick=()=>{id=l.id;render()}
+ n.ondragstart=e=>e.dataTransfer.setData('text/plain',l.id)
+ n.ondragover=e=>{e.preventDefault();const r=n.getBoundingClientRect(),y=(e.clientY-r.top)/r.height
+ n.dataset.edge=y<.25?'above':y>.75?'below':e.clientX<r.left+r.width/2?'left':'right'}
+ n.ondragleave=()=>delete n.dataset.edge
+ n.ondrop=e=>{e.preventDefault();const k=e.dataTransfer.getData('text/plain');if(byId(k))change(()=>{id=k;put(k,l.id,n.dataset.edge)})}
+ stage.append(n)
+ }
+ $('message').textContent=stage.children.length?'':'Включи элементы в каталоге слева.'
+}
+function flowExport(){
+ const page='.profile-page-flex',prefix=page+' ',esc=escapeHTML
+ let html='',layout='',base='',bots='',modules=''
+ const style=(n,s)=>s?'<style>\n/* '+n+' */\n'+s+'\n</style>':''
+ const selector=l=>l.t==='actions'?actionSelector:types[l.t][1]||'.'+l.id
+ const replacement=l=>['img','text'].includes(l.source)
+ base=`${page}{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;align-items:center!important;position:relative;max-width:1080px!important;width:100%!important;min-width:0!important;margin-inline:auto!important}
+${prefix}:is(.pp-uc-background,.profile-info-wrapper-box,.profile-info-stack,.profile-info-hstack,.profile-info-stack-inner,.profile-info-stack-inner-flex,.pp-uc-about-me,.css-3nlpdq,[class*="_actions_"]:has([class*="_actionsRow_"])){display:contents!important;overflow:visible!important}
+${prefix}:is(.profile-background-box-1,.profile-background-box-2,.profile-background-box-3,.css-1aq5geu:empty){display:none!important}
+${prefix}.pp-uc-title{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+${prefix}.pp-uc-followers-count{gap:.3em}
+${prefix}.pp-uc-avatar-container{position:relative!important;max-width:100%!important}
+${prefix}.pp-uc-avatar{max-width:100%!important;aspect-ratio:1;height:auto!important}
+${prefix}.profile-janitor-plus-box{position:absolute;right:0;top:0}
+${prefix}button._btn_1fl1d_2{grid-column:1/-1;justify-self:end;z-index:100}
+${prefix}.profile-info-stack :is(._root_o2nnw_1,[class*="_root_o2nnw_"]):has(button[aria-label="Customize profile page"]){position:absolute;right:0;top:36px;z-index:10001}
+${prefix}.pp-uc-options-menu-list,.react-select__menu{z-index:99999!important}
+${prefix}:is(.profile-filters-flex-outer,.profile-filters-flex-inner){position:relative;z-index:10000!important;flex-wrap:wrap}
+${prefix}.db-flow img{max-width:100%!important;height:auto;object-fit:contain}
+${prefix}.db-flow{overflow-wrap:anywhere;white-space:pre-wrap}
+${prefix}.profile-page-container-flex-box{width:100%!important;max-width:100%!important;min-width:0!important}
+`
+ for(const l of data.list){
+ if(demo(l))continue
+ const rep=replacement(l)
+ if(rep)base+=prefix+selector(l)+'{display:none!important}\n'
+ if(l.off.every(Boolean))continue
+ let content=''
+ if(rep||l.t==='image'){
+ const pic=rep?l.photo:l.text,alt=esc(l.caption||types[l.t][0])
+ if(l.source==='text')content=alt
+ else if(pic||$('slots').checked)content='<img src="'+esc(pic||'IMAGE LINK')+'" alt="'+alt+'">'
+ else if(rep)content=alt
+ if(content&&valid(l.href))content='<a href="'+esc(l.href)+'">'+content+'</a>'
+ }else if(l.t==='text')content=esc(l.text)
+ else if(catalog[l.t])content=rows(l)
+ if(content)html+='<div class="db-flow '+l.id+'">'+content+'</div>\n'
+ }
+ for(let m=0;m<2;m++){
+ const media=m?'@media(max-width:700px)':'@media(min-width:700.01px)'
+ let rules=page+'{grid-template-areas:'+areaMap(m)+'!important;gap:'+data.gap[m]+'px 0!important}\n',blocks=''
+ for(const l of data.list){
+ const q=prefix+(replacement(l)?'.'+l.id:selector(l))
+ if(l.off[m]){rules+=q+'{display:none!important}\n';continue}
+ if(l.cover){rules+=q+'{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:-1;pointer-events:none}'+q+' img{width:100%!important;height:100%!important;object-fit:cover!important}\n';continue}
+ const align=l.align[m]
+ rules+=q+'{grid-area:'+l.id+'!important;min-width:0!important;max-width:100%!important;justify-self:'+(catalog[l.t]||l.t==='feed'?'stretch':align)+'!important;overflow-wrap:anywhere;text-align:'+align+';margin:0!important;box-sizing:border-box}\n'
+ if(catalog[l.t])blocks+=q+(['about','faq'].includes(l.t)?' {height:auto} '+q+' .bs-module,'+q+' .bs-strip{height:auto;overflow:visible}':'{height:'+l.g[m][3]+'px}')+'\n'+moduleCSS(l,m)
+ if(l.t==='feed'){
+ const rail=l.variant[m]==='rail'
+ const row=q+' .pp-cc-list-container'
+ rules+=row+'{display:'+(rail?'flex':'grid')+'!important;grid-template-columns:'+(rail?'none':l.variant[m]==='list'?'minmax(0,1fr)':'repeat(auto-fit,minmax(min(100%,170px),1fr))')+'!important;gap:12px!important;flex-flow:row nowrap!important;justify-content:start!important;overflow-x:'+(rail?'auto':'visible')+'!important;max-width:100%}\n'+row+' .pp-cc-wrapper{min-width:0!important;flex:0 0 '+(m?164:210)+'px!important}\n'
+ }
+ }
+ for(const [k,,sel] of nativeOptions)if(data.hide[m][k])rules+=prefix+sel+'{display:none!important}\n'
+ layout+=media+'{\n'+rules+'}\n'
+ if(blocks)modules+=media+'{'+blocks+'}\n'
+ }
+ return html+style('1. Каркас',base)+style('2. Сетка и нативные элементы',layout)+style('3. Секции',data.list.some(l=>catalog[l.t])?moduleBase+modules:'')
+}
+
 function upgrade(){
  if(!data.heights){
  data.heights=[980,1050]
+ if(data.flow){const empty=data.list.find(l=>l.t==='image'&&!l.text);if(empty)empty.off=[true,true]}
  data.list.push(layer('badges',[770,488,260,46,24,8],[70,560,250,44,20,8]))
  data.list.push(layer('feed',[32,586,1016,360,16,12],[10,660,370,360,15,10],'','#f9f6ff','#191726'))
  }
@@ -184,7 +377,7 @@ function upgrade(){
  l.side??=['top','top']
  l.variant??=l.t==='feed'?['grid','grid']:l.t==='avatar'?['round','round']:['strip','strip']
  }
- dims.forEach((d,m)=>d[1]=data.heights[m])
+ initPlan();dims.forEach((d,m)=>d[1]=data.heights[m])
 }
 function moduleCSS(l,m){
  const q='.'+l.id+' .bs-strip',v=l.variant[m]
@@ -249,6 +442,9 @@ function openBlock(k){
 }
 function reveal(){const n=stage.querySelector('.sel');if(n)n.scrollIntoView({block:'nearest'})}
 function setup(){
+ $('method').onchange=()=>change(()=>{data.flow=$('method').value==='flow'})
+ const tip=$('tip').textContent
+ $('tip').dataset.original=tip
  for(const [v,label] of Object.entries(variants.feed)){
  const n=document.createElement('button');n.textContent=label
  n.onclick=()=>{change(()=>{const f=data.list.find(l=>l.t==='feed');f.variant[mode]=v;f.off[mode]=false;id=f.id});$('catalog').close();reveal()}
@@ -259,7 +455,14 @@ function setup(){
  n.onclick=()=>preset(k);$('presets').append(n)}
  for(const [k,[name,desc]] of Object.entries(catalog)){
  const n=document.createElement('button');n.innerHTML='<strong>'+name+'</strong><p>'+desc+'</p>';n.onclick=()=>openBlock(k);$('cards').append(n)}
- $('browse').onclick=()=>$('catalog').showModal()
+ $('browse').onclick=()=>{
+ $('nativeList').replaceChildren()
+ for(const l of data.list.filter(l=>types[l.t][1])){
+ const btn=document.createElement('button')
+ btn.textContent=(l.off[mode]?'＋ ':'✓ ')+types[l.t][0]
+ btn.onclick=()=>{change(()=>{id=l.id;l.off[mode]=false});$('catalog').close();reveal()}
+ $('nativeList').append(btn)}
+ $('catalog').showModal()}
  $('exitCatalog').onclick=()=>$('catalog').close()
  $('visible').onclick=()=>change(()=>{current().off[mode]=!current().off[mode]})
  $('height').onchange=e=>change(()=>{
@@ -286,7 +489,7 @@ const current=()=>data.list.find(l=>l.id===id),clamp=(x,a,b)=>Math.max(a,Math.mi
 function remember(){historyStack.push(JSON.stringify(data));if(historyStack.length>60)historyStack.shift();$('undo').disabled=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(data));$('state').textContent='Сохранено локально'}catch{$('state').textContent='Нет автосохранения'}}
 function draw(){
- upgrade()
+ upgrade();if(data.flow){wire();return}
  const [w,h]=dims[mode]
  stage.style.cssText='max-width:'+w+'px;aspect-ratio:'+w+'/'+h+';background:'+data.bg
  stage.replaceChildren()
@@ -317,7 +520,7 @@ function draw(){
 function controls(){
  const l=current(),g=l.g[mode],[w,h]=dims[mode]
  $('layers').replaceChildren()
- for(const a of [...data.list].reverse()){
+ for(const a of data.flow?data.plan[mode].flat().map(byId):[...data.list].reverse()){
  const btn=document.createElement('button');btn.textContent=(a.off[mode]?'○ ':'')+types[a.t][0]+(a.t==='text'||catalog[a.t]?' · '+a.text:a.t==='image'?' '+(data.list.filter(i=>i.t==='image').indexOf(a)+1):'')
  btn.className=(a===l?'on':'')+(a.off[mode]?' muted':'');btn.onclick=()=>{if(a.t==='actions')$('role').selectedIndex=0;id=a.id;view=false;render();reveal()};$('layers').append(btn)}
  $('name').textContent=types[l.t][0]
@@ -328,7 +531,10 @@ function controls(){
  const v=document.createElement('label'),b=document.createElement('input')
  b.type='checkbox';b.checked=!data.hide[mode][k];b.onchange=()=>change(()=>{data.hide[mode][k]=!b.checked})
  v.append(b,title);$('native').append(v)}
- variantControls(l);if(catalog[l.t])moduleForm(l)
+ $('planProps').replaceChildren()
+ if(data.flow)planControls(l)
+ if(!data.flow||l.t==='feed'||catalog[l.t])variantControls(l)
+ if(catalog[l.t])moduleForm(l)
  if(l.t==='feed')$('extras').append('Прокрутку можно проверить в режиме «Просмотр».')
  const custom=!types[l.t][1]&&!catalog[l.t]
  $('del').hidden=!!types[l.t][1]
@@ -352,12 +558,19 @@ function controls(){
 }
 function valid(v){try{return new URL(v).protocol==='https:'}catch{return false}}
 function render(){
- upgrade();$('height').value=dims[mode][1]
+ upgrade()
+ document.body.classList.toggle('flow',!!data.flow)
+ $('nativeCatalog').hidden=!data.flow
+ $('method').value=data.flow?'flow':'free'
+ $('methodNote').textContent=data.flow?'Сетка · строки растут по содержимому.':'Отдельная раскладка с координатами.'
+ $('tip').textContent=data.flow?'Перетащи блок к левому или правому краю другого блока, чтобы поставить их рядом. Верх и низ создают новую строку.':$('tip').dataset.original
+ $('height').value=dims[mode][1]
  $('pc').className=mode?'':'on';$('phone').className=mode?'on':''
  $('size').textContent=dims[mode].join(' × ');$('preview').textContent=view?'В редактор':'Просмотр'
  $('undo').disabled=!historyStack.length;draw();controls()
 }
 stage.onpointerdown=e=>{
+ if(data.flow)return
  const n=e.target.closest('.item');if(!n||view||drag||e.button!==0)return
  e.preventDefault();id=n.dataset.id;stage.setPointerCapture(e.pointerId)
  drag={p:e.pointerId,x:e.clientX,y:e.clientY,g:[...current().g[mode]],resize:e.target.classList.contains('handle'),scale:dims[mode][0]/stage.clientWidth}
@@ -377,11 +590,11 @@ stage.onpointermove=e=>{
 }
 stage.onlostpointercapture=()=>{drag=null;save()}
 document.onkeydown=e=>{
- if(view||drag||$('catalog').open||$('out').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!e.key.startsWith('Arrow'))return
+ if(data.flow||view||drag||$('catalog').open||$('out').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!e.key.startsWith('Arrow'))return
  e.preventDefault();remember();const g=current().g[mode],s=e.shiftKey?10:1
  move(g,g,({ArrowLeft:-s,ArrowRight:s})[e.key]||0,({ArrowUp:-s,ArrowDown:s})[e.key]||0,false);save();render()
 }
-function change(fn){remember();fn();view=false;save();render()}
+function change(fn){remember();fn();view=false;upgrade();save();render()}
 $('undo').onclick=()=>{if(historyStack.length){data=JSON.parse(historyStack.pop());if(!current())id=data.list.at(-1).id;save();render()}}
 $('reset').onclick=()=>{if(confirm('Вернуть исходный шаблон?'))change(()=>{data=initial();id=data.list.find(l=>l.t==="title").id})}
 $('role').onchange=()=>{if(current().t==='actions')id=data.list.find(l=>l.t==='title').id;render()}
@@ -394,7 +607,7 @@ for(const k of ['image','text'])$('add'+(k==='text'?'Text':'Image')).onclick=()=
  data.list.push(a);id=a.id})
 function escapeHTML(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
 function generate(){
- upgrade()
+ upgrade();if(data.flow)return flowExport()
  let count=0,shared=[],feedRules=['',''],moduleRules=['','']
  const html=data.list.map(l=>{
  if(demo(l)||l.t==='image'&&!l.text&&!$('slots').checked)return ''
@@ -479,7 +692,7 @@ function nativePreview(w,h){
  frame.style.cssText='position:absolute;inset:0;border:0;transform-origin:0 0;width:'+w+'px;height:'+(h)+'px'
  const code=generate()
  frame.srcdoc=`<!doctype html><meta charset="utf-8"><style>
- *{box-sizing:border-box}body{margin:0;background:#16141f;color:#eee;font:16px Arial;overflow:hidden}
+ *{box-sizing:border-box}body{margin:0;background:#16141f;color:#eee;font:16px Arial;overflow:${data.flow?'auto':'hidden'}}
  .chakra-stack,.profile-page-flex,.profile-info-hstack,.profile-info-stack-inner-flex,.pp-uc-followers-count{display:flex}
  .profile-info-stack,.profile-info-stack-inner{flex-direction:column}
  .profile-info-stack-inner,.profile-info-stack-inner-flex,.pp-uc-title{overflow:hidden}
@@ -518,8 +731,9 @@ function nativePreview(w,h){
  $('message').textContent='Макет с примерами карточек с экспортированным CSS. '+(owner?'Вид владельца по дампу.':'Кнопки гостя смоделированы.')+' Бейджи и оформление интерфейса условные.'
 }
 function refreshExport(){
- const missing=data.list.reduce((n,l)=>n+(l.t==='image'&&!l.text?1:0)+(['friends','gallery'].includes(l.t)?l.rows.filter(r=>!r[2]).length:0),0)
+ const missing=(data.flow?data.list.filter(l=>l.source==="img"&&!l.photo).length:0)+data.list.filter(l=>!data.flow||!l.off.every(Boolean)).reduce((n,l)=>n+(l.t==='image'&&!l.text?1:0)+(['friends','gallery'].includes(l.t)?l.rows.filter(r=>!r[2]).length:0),0)
  $('instructions').textContent='Сохрани копию старого био. Вставь блок в пустое HTML-описание профиля. '+(missing&&!$('slots').checked?'Пропущено пустых картинок — '+missing+'. ':missing?'Замени IMAGE LINK на ссылки по порядку сверху вниз в коде. Осталось картинок — '+missing+'.':'Все ссылки заполнены.')+' В профиле появятся твои реальные данные.'+(data.list.some(demo)?' Стартовые реплики исключены. Измени их текст, чтобы добавить свои.':'')
+ if(data.flow)$('instructions').textContent='Сохрани старое био и вставь код в пустое HTML-описание. '+(missing?($('slots').checked?'Замени IMAGE LINK.':'Фото без ссылок пропущены или заменены подписью.'):'')+' У заменённых полей статичное содержимое.'
  $('result').value=generate();$('copyBtn').textContent='Скопировать'
 }
 $('slots').onchange=refreshExport
