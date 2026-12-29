@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 14 · JanitorAI</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 15 · JanitorAI</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#111019;color:#f1edf8;font:14px/1.45 system-ui;display:flex;flex-direction:column;height:100dvh}header,nav,.row{display:flex;align-items:center;gap:6px}header,nav{padding:10px 14px;border-bottom:1px solid #383447;background:#201e2c}header strong{font-size:18px}#logo{width:32px}i{flex:1}button,select,input,textarea{font:inherit;color:inherit;background:#302d40;border:1px solid #454058;border-radius:7px;padding:8px;min-width:0}button,select{cursor:pointer}button:hover,.on{background:#463852;border-color:#fc98ba}button:disabled{opacity:.45}.pink{background:#ffa7c4;color:#241629;font-weight:bold}main{display:grid;grid-template-columns:216px minmax(0,1fr) 266px;min-height:0;flex:1}aside{background:#1d1b29;padding:14px;overflow:auto}aside button{width:100%;text-align:left;margin-bottom:5px}h3{color:#90e3d2;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 9px}aside h3:first-child{margin-top:0}small,p,label,output{color:#c6bfd6;font-size:13px}label{display:block;margin:12px 0}input,textarea,select{display:block;width:100%;margin-top:4px;color:white}textarea{resize:vertical;min-height:86px}input[type=color]{height:36px;padding:3px}section{min-height:0;display:flex;flex-direction:column}#work{overflow:auto;flex:1;padding:16px;background:radial-gradient(#383346 1px,transparent 1px) 0 0/18px 18px}#stage{margin:auto}iframe{border:none;transform-origin:0 0;display:block}nav{flex-wrap:wrap;padding:8px}nav button{padding:6px 9px}small{display:block}#status{color:#91e7d6}body.full main{grid-template-columns:1fr}.full aside{display:none}#out{font:12px monospace;height:45vh;white-space:pre}code{overflow-wrap:anywhere;color:#ffa7c4}#left b{font-size:16px}button small{margin-top:4px}#mobile{display:none}
 @media(max-width:960px){main{grid-template-columns:178px minmax(0,1fr) 220px}header small,output{display:none}}
@@ -78,6 +78,16 @@ header{flex-wrap:wrap}
 header button,#themes summary{padding:6px 3px}
 #right,body.edit #right{max-height:36dvh}
 }
+#right .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:9px 0 0}
+#right .ways button{font-size:12px;text-align:center;padding:6px 0}
+.ways span{display:block;font-size:21px}
+.ways [aria-pressed=true]{color:#241528;background:#ffa7c4;font-weight:700}
+.scrollTools{padding:10px 0;border-bottom:1px solid #524960;margin-bottom:10px}
+.scrollTools small{margin:3px 0 10px}
+#right .restore,#choices .restore{color:#a2edde;width:100%;font-size:13px}
+#right .scrollTools details{margin:4px 0;border-bottom:none}
+#hint{color:#d9cfe8}
+@media(max-width:780px){.ways span{display:inline;margin-right:6px}.scrollTools{padding:0}#right .scrollTools label{margin:5px 0}}
 </style>
 <div id=toast role=status></div><input hidden type=file id=cssFile accept=".css,.txt,.html,.htm">
 <header><div id=logo></div><strong>Подсобка</strong><details id=themes><summary>Шаблоны</summary><div id=choices></div></details><button onclick="go(12)">Проект</button><output id=status></output><i></i><button title="Отменить" id=undo onclick="step(0)">↶</button><button title="Повторить" id=redo onclick="step(1)">↷</button><button id=view onclick="preview()">Просмотр</button><button class=pink onclick="go(7)">Получить код</button></header>
@@ -101,7 +111,7 @@ const names=['Композиция','Автор','Список ботов','Ка
 const opts={layout:['Сверху','Слева','Справа'],author:['Портрет слева','Колонка','По центру'],card:['Постер','Досье','Обложка с именем'],flow:['Сетка','Горизонтальная лента'],gallery:['Выключена','Альбом','Фотолента'],nav:['Строка','Список','Раскрывающаяся'],extra:['Раскрывающиеся','Открытые','Выключены'],font:['Arial, sans-serif','Georgia, serif','Consolas, monospace'],place:['До изображения','После изображения','Внизу'],align:['Слева','По центру','Справа']}
 const fields=['layout','author','card','flow','gallery','nav','extra','cols'],key='podsobka12'
 const D={layout:0,author:0,card:0,flow:0,gallery:0,nav:0,extra:0,cols:3,mcols:1,gap:16,width:1080,side:285,pad:20,radius:14,photo:120,title:40,count:6,cover:190,desc:82,body:15,heading:22,font:0,place:1,align:1,accent:'#ffa5be',ink:'#fff0e7',base:'#17152a',surface:'#2a2441',bio:'OPEN 24 / 7\nStories from the night shift.',tg:'',discord:'',images:'',links:'Requests | #requests\nFriends | #friends',sections:'Requests | Tell me your idea.\nFriends | Meet the authors.',slug:'',series:'#92e4d6',avatar:'',nick:'@DreadyBear',banner:'',hero:180,strip:270,offset:0,listWidth:100}
-const limits={cols:[1,6],mcols:[1,2],gap:[0,40],width:[640,1800],side:[220,440],pad:[0,48],radius:[0,64],photo:[60,240],title:[18,78],count:[1,500],cover:[100,440],desc:[48,300],body:[13,22],heading:[16,36],hero:[60,500],strip:[180,500],listWidth:[60,100],offset:[0,150]}
+D.scrollHeight=460;D.scrollBox=0;D.fullDesc=0;opts.scrollBox=["Страница","Внутри списка"];opts.fullDesc=["С прокруткой","Целиком"];const limits={scrollHeight:[180,1200],cols:[1,6],mcols:[1,2],gap:[0,40],width:[640,1800],side:[220,440],pad:[0,48],radius:[0,64],photo:[60,240],title:[18,78],count:[1,500],cover:[100,440],desc:[48,300],body:[13,22],heading:[16,36],hero:[60,500],strip:[180,500],listWidth:[60,100],offset:[0,150]}
 const layers=[
 ['Аватар','.pp-uc-avatar-container',1],['Имя','.pp-uc-title',1],['Подписчики','.pp-uc-followers-count',1],['Дата регистрации','.pp-uc-member-since',1],['Подписка','.pp-uc-follow-button',1],['Опции','.pp-uc-options-menu',1],['О себе','.ps10',1],['Галерея','.ps-pics',4],['Ссылки','.ps-nav',5],['Вкладки','.pp-tabs-wrapper',2],['Поиск и фильтры','.profile-filters-flex-outer',2],['Список ботов','.pp-cc-list-container',2],['Карточки','.pp-cc-wrapper',3],['Имя бота','.pp-cc-name',3],['Теги','.pp-cc-tags',3],['Чаты','.profile-character-card-stats-box',3],['Токены','.profile-character-card-box',3],['Описание','.profile-character-card-description-box',3],['Контакты','.ps-contact',1],['Номера страниц','.pp-pg-container',2]]
 const start=layers.length
@@ -147,13 +157,30 @@ if(rules||v('rules'))a+=q+'{'+rules+v('rules')+'}\n'
 })
 return ('\n.ps10{position:relative}\n@keyframes db1{50%{transform:translateY(-6px)}}@keyframes db2{50%{filter:brightness(1.35)}}\n'+a+(b?'@media(max-width:760px){'+b+'}\n':''))}
 let P={...D},m=innerWidth<=780?1:0,zoom=0,factor=1,t=0,past=[],future=[],last='',stamp=0
-function clean(x){if(![10,11,12,13].includes(x?.version)||!x.data)throw Error();let q={...D};for(let k in D){if(x.version<13&&!(k in x.data))continue;let v=x.data[k];if(typeof v!==typeof D[k])throw Error();if(typeof v==='number'){let [a,b]=limits[k]||[0,opts[k].length-1];if(!Number.isInteger(v)||v<a||v>b)throw Error()}if(D[k][0]==='#'&&!/^#[a-f0-9]{6}$/i.test(v))throw Error();q[k]=v}return q}
+function clean(x){if(![10,11,12,13,15].includes(x?.version)||!x.data)throw Error();let q={...D};for(let k in D){if(x.version<15&&!(k in x.data))continue;let v=x.data[k];if(typeof v!==typeof D[k])throw Error();if(typeof v==='number'){let [a,b]=limits[k]||[0,opts[k].length-1];if(!Number.isInteger(v)||v<a||v>b)throw Error()}if(D[k][0]==='#'&&!/^#[a-f0-9]{6}$/i.test(v))throw Error();q[k]=v}return q}
 try{P=clean(JSON.parse(localStorage.getItem(key)))}catch{}
-const pack=()=>JSON.stringify({version:13,data:P})
+const pack=()=>JSON.stringify({version:15,data:P})
 function save(){try{localStorage.setItem(key,pack());$('status').textContent='✓ Сохранено'}catch{$('status').textContent='Сохраните JSON'}}
 function change(values,k=''){if(!k||last!==k||Date.now()-stamp>800){past.push(P);if(past.length>80)past.shift()}stamp=Date.now();last=k;future=[];P={...P,...values};save();draw();if(!k)ui()}
 function step(r){let a=r?future:past;if(a.length){(r?past:future).push(P);P=a.pop();last='';save();draw();ui()}}
-function apply(i){$('themes').open=false;if(P.mode){say('Сначала включите конструктор в CSS');return}let v=Object.fromEntries(fields.map((k,j)=>[k,presets[i][j+2]]));v.place=v.card===1?0:1;change(v);choose(0)}
+let savedLayout=null
+try{savedLayout=clean(JSON.parse(localStorage.getItem(key+'.layout')))}catch{}
+const positionKeys=Object.keys(D).filter(k=>/^L[0-9]+_(x|y|mx|my)$/.test(k))
+const layoutKeys=[...fields,...positionKeys,'place','scrollBox','scrollHeight','strip','mcols','offset','gap','listWidth','align','desc','fullDesc','side','width']
+function pinLayout(){
+savedLayout={...P}
+try{localStorage.setItem(key+'.layout',pack())}catch{say('Раскладка сохранена только до перезагрузки')}
+}
+function restoreLayout(){
+if(!savedLayout)return
+$('themes').open=false
+change(Object.fromEntries(layoutKeys.map(k=>[k,savedLayout[k]])))
+choose(2);say('Раскладка восстановлена')
+}
+function apply(i){$('themes').open=false;if(P.mode){say('Сначала включите конструктор в CSS');return}let v=Object.fromEntries(fields.map((k,j)=>[k,presets[i][j+2]]));if(!savedLayout)pinLayout()
+for(let k of positionKeys)if(+k.split('_')[0].slice(1)<start)v[k]=0
+Object.assign(v,{place:v.card===1?0:1,offset:0,scrollBox:0,listWidth:100,align:1})
+change(v);choose(2);$('work').scrollTop=0}
 function panel(id){document.body.classList.toggle('closed',!id);fit()}
 function preview(){$('themes').open=false;document.body.classList.toggle('full');$('view').textContent=document.body.classList.contains('full')?'К правке':'Просмотр';highlight();syncDrag();fit()}
 function go(i){$('themes').open=false;if(document.body.classList.contains('full'))preview();choose(i)}
@@ -167,14 +194,14 @@ function input(k,l,type='text'){let v=P[k],a=limits[k],s=opts[k];return '<label>
 $('right').oninput=e=>{let el=e.target,k=el.dataset.k;if(k==='mode'){change({mode:+el.value});return}if(!k||!el.validity.valid||el.type==='number'&&!el.value)return;change({[k]:typeof D[k]==='number'?+el.value:el.value},k)}
 $('right').onchange=e=>{if(e.target.dataset.k&&(!e.target.validity.valid||e.target.type==='number'&&!e.target.value))ui()}
 function ui(){document.body.classList.toggle('edit',t===9);
-$('choices').innerHTML=presets.map(([n,d],i)=>'<button class="tile '+(fields.every((k,j)=>P[k]===presets[i][j+2])?'on':'')+'" onclick="apply('+i+')">'+mini(i)+'<span><b>'+n+'</b><small>'+d+'</small></span></button>').join('');const tabs=[['Стиль',0],['Профиль',1],['Боты',2],['Галерея',4],['Меню',5],['＋ Блок',10],['Слои',11],['CSS',9]]
+$('choices').innerHTML=presets.map(([n,d],i)=>'<button class="tile '+(fields.every((k,j)=>P[k]===presets[i][j+2])?'on':'')+'" onclick="apply('+i+')">'+mini(i)+'<span><b>'+n+'</b><small>'+d+'</small></span></button>').join('')+(savedLayout?'<button class=restore onclick="restoreLayout()">↶ Моя раскладка</button>':'')+(P.mode?'':'<button class=restore onclick="pinLayout();ui();say(&quot;Текущая раскладка сохранена&quot;)">Запомнить текущую раскладку</button>');const tabs=[['Стиль',0],['Профиль',1],['Боты',2],['Галерея',4],['Меню',5],['＋ Блок',10],['Слои',11],['CSS',9]]
 $('left').innerHTML=tabs.map(([n,i])=>'<button class="'+((selected>=start?11:t===3?2:t===6?5:t)===i?'on':'')+'" onclick="go('+i+')">'+n+'</button>').join('')
 let f=input,A='area',C='color'
 $('right').innerHTML='<h3>'+names[t]+'</h3>'+[
 ()=>'<h3>Палитра</h3><div class=swatches>'+['base','surface','ink','accent'].map((k,i)=>f(k,['Фон','Карточки','Текст','Акцент'][i],C)).join('')+'</div>'+f('font','Шрифт')+'<details><summary>Размеры и расположение</summary>'+f('layout','Положение автора')+f('width','Ширина профиля, px')+f('side','Боковая колонка, px')+f('pad','Поля')+f('radius','Скругление')+'</details>',
 ()=>f('author','Шапка')+f('photo','Размер аватара')+f('title','Кегль имени')+f('bio','Биография',A)+f('banner','Обложка · URL')+f('hero','Высота обложки')+f('tg','Telegram · URL')+f('discord','Discord · URL')+'<h3>Только в макете</h3>'+f('nick','Имя')+f('avatar','Аватар · URL')+'<p>На сайте имя, аватар, подписчики и действия берутся из профиля.</p>',
-()=>'<code>.pp-cc-list-container</code>'+f('flow','Режим')+f('cols','Максимум колонок · ПК')+f('mcols','Максимум · телефон')+f('strip','Ширина в ленте')+f('gap','Интервал')+f('offset','Отступ сверху')+f('listWidth','Ширина списка, %')+f('align','Выравнивание')+f('count','Ботов в макете · 1–500'),
-()=>'<code>.profile-character-card-stack</code>'+f('card','Шаблон')+f('place','Имя в постере / досье')+f('cover','Высота фото')+f('heading','Размер имени')+f('body','Текст')+f('desc','Высота описания')+f('slug','Тег серии без #')+f('series','Акцент серии',C)+'<small>В макете выбранный тег получает каждая вторая карточка. На сайте применяется :has() по реальному тегу.</small>',
+()=>'<code>.pp-cc-list-container</code>'+f('gap','Интервал')+f('offset','Отступ сверху')+f('listWidth','Ширина списка, %')+f('align','Выравнивание')+f('count','Ботов в макете · 1–500'),
+()=>'<code>.profile-character-card-stack</code>'+f('card','Шаблон')+f('place','Имя в постере / досье')+f('cover','Высота фото')+f('heading','Размер имени')+f('body','Текст')+f('slug','Тег серии без #')+f('series','Акцент серии',C)+'<small>В макете выбранный тег получает каждая вторая карточка. На сайте применяется :has() по реальному тегу.</small>',
 ()=>f('gallery','Шаблон')+f('images','URL изображений по одному в строке',A)+'<p>В макете пустой альбом показывает примеры. Для экспорта добавьте ссылки HTTPS.</p>',
 ()=>f('nav','Шаблон ссылок')+f('links','Название | URL или #секция',A)+'<p>Для #friends создайте секцию Friends. Она раскроется прямо в меню. Telegram и Discord остаются в шапке.</p>',
 ()=>f('extra','Дополнительные блоки')+f('sections','Заголовок | Текст | URL (по желанию)',A)+'<small>Каждая секция с новой строки.</small>',
@@ -238,7 +265,7 @@ return `/* 01 · Top bar */
 .pp-fl-search-input {width:100%;min-width:0;box-sizing:border-box}
 .pp-tabs-wrapper,.profile-filters-flex-inner,.pp-pg-container {display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .pp-tabs-indicator {display:none}
-.pp-cc-list-container {width:${p.listWidth}%;margin-inline:${['0 auto','auto','auto 0'][p.align]};display:grid;gap:${g}px;justify-content:safe ${['start','center','end'][p.align]};${p.flow?'grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(100%,'+p.strip+'px);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px':'grid-template-columns:'+grid(p.cols)}}
+.pp-cc-list-container {width:${p.listWidth}%;margin-inline:${['0 auto','auto','auto 0'][p.align]};display:grid;gap:${g}px;justify-content:safe ${['start','center','end'][p.align]};${p.flow?'grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(100%,'+p.strip+'px);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px':'grid-template-columns:'+grid(p.cols)+(p.scrollBox?';max-height:'+p.scrollHeight+'px;overflow-y:auto;scrollbar-gutter:stable;align-content:start':'')}}
 /* 04 · Shared card */
 .pp-cc-list-container .pp-cc-wrapper {min-width:0;width:100%;background:${s};border-radius:${r}px;scroll-snap-align:start;container-type:inline-size;position:relative}
 .pp-cc-wrapper:hover,.pp-cc-wrapper:focus-within {outline:1px solid ${a};outline-offset:-1px}
@@ -256,7 +283,7 @@ ${slug()?'.pp-cc-wrapper:has(.pp-tag-'+slug()+') {box-shadow:inset 0 -4px '+p.se
 .profile-character-card-stats-box {grid-area:chats}
 .profile-character-card-box {grid-area:tokens}
 .profile-character-card-stack .profile-character-card-stats-box,.profile-character-card-stack .profile-character-card-box {position:static;width:auto}
-.profile-character-card-description-box {grid-area:description;max-height:${p.desc}px;overflow:auto;scrollbar-width:thin}
+.profile-character-card-description-box {grid-area:description;${p.fullDesc?'max-height:none;overflow:visible':'max-height:'+p.desc+'px;overflow:auto;scrollbar-width:thin'}}
 .pp-cc-description {color:${c};font-size:${p.body}px;max-height:none;white-space:normal}
 .pp-cc-star-line {grid-area:star;color:${a}}
 .pp-cc-tags {grid-area:tags}
@@ -306,11 +333,12 @@ doc.head.innerHTML='<style>*{box-sizing:border-box}body{margin:0}a{text-decorati
 doc.addEventListener('click',e=>{let n=e.target;if(n.closest('a'))e.preventDefault();if(n.closest('details summary'))return
 let b=n.closest('.pp-uc-follow-button');if(b){b.dataset.following=b.dataset.following==='true'?'false':'true';b.firstChild.textContent=b.dataset.following==='true'?'Following':'Follow ＋'}
 if(!document.body.classList.contains('full'))choose(n.closest('.pp-cc-wrapper')?3:n.closest('.profile-page-container-flex-box')?2:n.closest('.ps-pics')?4:n.closest('.ps-nav')?5:n.closest('.ps10 details')?6:1)})
-function draw(){syncDrag();doc.getElementById('baseMock').media=P.mode?'all':'not all';doc.getElementById('theme').textContent=css();doc.body.innerHTML=mock();highlight();watch.disconnect();watch.observe(doc.body.firstElementChild);$('undo').disabled=!past.length;$('redo').disabled=!future.length;fit()}
+function listEl(){return doc.querySelector('.pp-cc-list-container')}
+function draw(){let prev=listEl(),sx=prev?.scrollLeft||0,sy=prev?.scrollTop||0;syncDrag();doc.getElementById('baseMock').media=P.mode?'all':'not all';doc.getElementById('theme').textContent=css();doc.body.innerHTML=mock();highlight();if(listEl()){listEl().scrollLeft=sx;listEl().scrollTop=sy}watch.disconnect();watch.observe(doc.body.firstElementChild);$('undo').disabled=!past.length;$('redo').disabled=!future.length;fit()}
 function device(i){m=i;ui();zoom=0;fit()}
 function fit(){let w=m?390:Math.max(P.width,1080),box=$('work');factor=zoom||Math.min(1,(box.clientWidth-parseFloat(getComputedStyle(box).padding)*2-2)/w);frame.width=w;let h=Math.max(doc.body.firstElementChild.offsetHeight,doc.body.scrollHeight);frame.height=h;frame.style.transform='scale('+factor+')';stage.style.cssText='width:'+w*factor+'px;height:'+h*factor+'px;overflow:hidden';$('size').textContent=w+' px';$('scale').textContent=Math.round(factor*100)+'%';$('pc').classList.toggle('on',!m);$('phone').classList.toggle('on',!!m)}
 const watch=new ResizeObserver(fit);new ResizeObserver(fit).observe($('work'))
-function download(code){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code?result():pack()],{type:'text/plain;charset=utf-8'}));a.download=code?'JanitorAI.txt':'Studio-13.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function download(code){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code?result():pack()],{type:'text/plain;charset=utf-8'}));a.download=code?'JanitorAI.txt':'Studio-15.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 async function copyCode(only=0){
  const text=only?css():result(),old=document.activeElement,tmp=document.createElement('textarea')
  tmp.value=text;tmp.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';document.body.append(tmp);tmp.focus();tmp.select()
@@ -321,7 +349,7 @@ async function copyCode(only=0){
  if(ok)return say(only?'✓ CSS скопирован':'✓ Код для About Me скопирован')
  go(7);$('out').value=text;$('out').select();say('Браузер запретил копирование. Нажмите Ctrl+C или ⌘C')
 }
-$('file').onchange=async e=>{try{change(clean(JSON.parse(await e.target.files[0].text())))}catch{alert('Нужен проект Studio 10–13 в формате JSON')}e.target.value=''}
+$('file').onchange=async e=>{try{let loaded=clean(JSON.parse(await e.target.files[0].text()));savedLayout=null;try{localStorage.removeItem(key+".layout")}catch{}change(loaded);go(loaded.mode?9:0)}catch{alert('Нужен проект Studio 10–15 в формате JSON')}e.target.value=''}
 onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&!e.target.matches('input,textarea')&&['KeyZ','KeyY'].includes(e.code)){e.preventDefault();step(e.shiftKey||e.code==='KeyY')}}
 function add(k){
 let i=layers.findIndex((_,i)=>!active(i));if(i<0)return alert('Все 16 мест заняты')
@@ -345,7 +373,7 @@ function removeLayer(){let i=selected;selected=-1;t=0;change({['L'+i+'_kind']:0}
 function locate(n){while(n&&n.matches){let i=layers.findIndex(([,s])=>n.matches(s));if(i>=0)return i;n=n.parentElement}return -1}
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#themes'))$('themes').open=false})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('themes').open=false})
-function syncDrag(){doc.body.classList.toggle('editing',!P.mode&&!document.body.classList.contains('full'))}
+function syncDrag(){doc.body.dataset.axis=P.flow?'x':P.scrollBox?'y':'page';doc.body.classList.toggle('editing',!P.mode&&!document.body.classList.contains('full'))}
 doc.addEventListener('dragstart',e=>{if(doc.body.classList.contains('editing'))e.preventDefault()})
 doc.addEventListener('pointerdown',e=>{
 $('themes').open=false;suppress=false
@@ -353,6 +381,8 @@ if(!doc.body.classList.contains('editing')||e.button!==0||!e.isPrimary||e.target
 let i=locate(e.target);if(i<0)return
 let el=e.target.closest(layers[i][1])
 if(e.pointerType==='touch'&&!el.hasAttribute('data-picked'))return
+if(e.pointerType==='mouse'&&e.target.offsetWidth>e.target.clientWidth&&e.offsetX>=e.target.clientWidth)return
+if(e.pointerType==='mouse'&&e.target.offsetHeight>e.target.clientHeight&&e.offsetY>=e.target.clientHeight)return
 if(e.pointerType==="mouse")e.preventDefault();el.setPointerCapture(e.pointerId);let p=m?'m':''
 drag={el,i,p,id:e.pointerId,x:e.clientX,y:e.clientY,a:val(i,p+'x'),b:val(i,p+'y')}
 })
@@ -361,6 +391,7 @@ if(!drag||drag.id!==e.pointerId)return
 let d=drag,dx=e.clientX-d.x,dy=e.clientY-d.y,c=x=>Math.max(-4000,Math.min(4000,Math.round(x)))
 if(d.u===undefined){
 if(Math.hypot(dx,dy)*factor<4)return
+if(e.pointerType==='touch'&&d.el.closest('.pp-cc-list-container')&&(P.flow&&Math.abs(dx)>Math.abs(dy)||P.scrollBox&&Math.abs(dy)>Math.abs(dx))){drag=null;return}
 d.el.dataset.dragging=''
 }
 d.u=c(d.a+dx);d.v=c(d.b+dy);d.el.style.translate=d.u+'px '+d.v+'px'
@@ -377,8 +408,34 @@ if(suppress||P.mode){e.preventDefault();e.stopImmediatePropagation();suppress=fa
 if(document.body.classList.contains('full'))return
 let i=locate(e.target);if(i>=0&&!e.target.closest('summary')){e.stopImmediatePropagation();e.preventDefault();pick(i);if(i>=start&&e.detail===2)document.querySelector("[data-k=L"+i+"_content]")?.select()}
 },true)
-doc.head.insertAdjacentHTML('beforeend','<style>[data-picked]{outline:2px dashed #86e9d3!important;outline-offset:2px}.editing :is('+layers.map(l=>l[1]).join(',')+'){cursor:move;user-select:none}.editing [data-picked]{touch-action:none}.editing [data-dragging]{cursor:move;outline:2px solid #86e9d3!important;z-index:999999!important}</style>')
+doc.head.insertAdjacentHTML('beforeend','<style>[data-picked]{outline:2px dashed #86e9d3!important;outline-offset:2px}.editing :is('+layers.map(l=>l[1]).join(',')+'){cursor:move;user-select:none}.editing [data-over]{outline:2px solid #ffa7c4;outline-offset:-2px}.editing [data-picked]{touch-action:none}.editing[data-axis=x] .pp-cc-list-container [data-picked]{touch-action:pan-x}.editing[data-axis=y] .pp-cc-list-container [data-picked]{touch-action:pan-y}.editing [data-dragging]{cursor:move;outline:2px solid #86e9d3!important;z-index:999999!important}</style>')
+function resetXY(){let k='L'+selected+'_'+(m?'m':'');change({[k+'x']:0,[k+'y']:0})}
+let under=null
+doc.addEventListener('pointermove',e=>{
+if(!doc.body.classList.contains('editing')||drag||e.pointerType==='touch')return
+let i=locate(e.target),el=i<0?null:e.target.closest(layers[i][1])
+if(under===el)return
+under?.removeAttribute('data-over');under=el
+if(el)el.dataset.over=''
+$('hint').textContent=el?layers[i][0]+(layers[i][2]===3?' · Изменения применятся ко всем карточкам':'')+' · Нажмите для настройки или перетащите':'Наведите на элемент, чтобы увидеть его название'
+})
+doc.addEventListener('pointerleave',()=>{under?.removeAttribute('data-over');under=null})
 function filterLayers(q){document.querySelectorAll('.layer').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q.toLowerCase()))}
+function scrollType(n){
+let y=$('right').scrollTop
+change({flow:+(n===1),scrollBox:+(n===2)})
+$('right').scrollTop=y
+let el=listEl();if(el){el.scrollLeft=0;el.scrollTop=0;let work=$('work'),top=el.getBoundingClientRect().top*factor;if(top<work.scrollTop||top>work.scrollTop+work.clientHeight-120)work.scrollTop=Math.max(0,top-28)}
+}
+function browse(d){
+let el=listEl();if(!el)return
+let amount=(P.flow?el.firstElementChild.offsetWidth+P.gap:el.clientHeight*.8)*d
+el.scrollBy({left:P.flow?amount:0,top:P.flow?0:amount,behavior:'smooth'})
+}
+function scrollTools(){
+let n=P.flow?1:P.scrollBox?2:0
+return '<div class=scrollTools><b>Прокрутка ботов</b><div class=ways>'+['Страница','Вбок','Внутри'].map((v,i)=>'<button aria-pressed="'+(i===n)+'" onclick="scrollType('+i+')"><span>'+['▦','↔','↕'][i]+'</span>'+v+'</button>').join('')+'</div><small>'+['Список растёт вместе со страницей.','Один ряд. Листайте вбок.','Список прокручивается по вертикали в заданной области.'][n]+'</small>'+(n?'<div class=row><button onclick="browse(-1)">'+(n===1?'← Назад':'↑ Выше')+'</button><button onclick="browse(1)">'+(n===1?'Дальше →':'Ниже ↓')+'</button></div>':'')+(n===1?input('strip','Ширина карточки, px'):(n===2?input('scrollHeight','Высота списка, px'):'')+input(m?'mcols':'cols',m?'Колонки на телефоне':'Колонки на ПК'))+'<details '+(selected===17?'open':'')+'><summary>Прокрутка описания</summary>'+input('fullDesc','Текст карточки')+input('desc','Высота с прокруткой, px')+'</details></div>'
+}
 function finishPanel(){
 let r=$('right'),h=r.querySelector('h3')
 if(!h)return
@@ -392,9 +449,18 @@ if(k===0)a+=input('photo','Размер аватара')+input('avatar','Ава�
 if(k===1)a+=input('title','Размер имени')+input('nick','Имя для примера')
 if(k===6)a+=input('bio','О себе','area')
 if(t===3)a+=input('card','Вид карточек')+input('heading','Размер имени бота')
-if(k===11)a+=input('flow','Вид списка')+input(m?'mcols':'cols','Колонки')
+
 }else if(t===2||t===3)a='<div class=row><button class="'+(t===2?'on':'')+'" onclick="go(2)">Список</button><button class="'+(t===3?'on':'')+'" onclick="go(3)">Карточка</button></div>'
 else if(t===5||t===6)a=btn(t===5?'Настроить секции →':'← Настроить ссылки',t===5?6:5)
+if(t===2||t===3){
+a=scrollTools()+a
+if(selected>=0)a=a.replace(btn('← '+names[t],t),'<div class=row>'+btn('Весь список',2)+btn('Карточка',3)+'</div>')
+if(savedLayout)a+='<button class=restore onclick="restoreLayout()">↶ Моя раскладка</button>'
+}
+if(selected>=0){
+let i=selected,p=m?'m':''
+if(val(i,p+'x')||val(i,p+'y'))a='<button onclick="resetXY()">↶ Вернуть на место</button>'+a
+}
 h.insertAdjacentHTML('afterend',a)
 if(P.mode&&t!==9&&t!==7&&t!==12)r.innerHTML='<h3>Свой код</h3><p>Сейчас макет использует загруженный CSS. Чтобы менять шаблон, переключитесь в конструктор. Загруженный код сохранится отдельно.</p><button onclick="change({mode:0})">Включить конструктор</button><button onclick="go(9)">Вернуться в CSS</button>'
 }
