@@ -81,13 +81,72 @@ aside summary{cursor:pointer;padding:10px 0}
 #height{width:67px}
 @media(min-width:951px){main{grid-template-columns:212px minmax(0,1fr) 229px}section nav{position:static}#tools{position:sticky;top:0;z-index:99}}
 @media(pointer:coarse){.grip{width:16px;height:16px}}
+[hidden]{display:none!important}
+@media(min-width:951px){
+ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+ main{flex:1;min-height:0;grid-template-columns:238px minmax(0,1fr) 255px}
+ main>aside{height:100%;overflow:auto;scrollbar-width:thin;padding:13px}
+ main>section{display:flex;flex-direction:column;min-height:0}
+ #work{flex:1;min-height:0;overflow:auto;grid-template-columns:minmax(0,1fr)}
+}
+.tabs button{text-align:center;font-weight:bold}
+#find{width:100%;margin:9px 0}
+#shelf h3,#built h3{margin-top:20px}
+.tile{display:grid;grid-template-columns:1fr 32px;gap:2px}
+.tile button{font-size:13px;padding:8px 6px}
+.tile b{display:inline-block;width:26px;text-align:center;color:#91eddc;font-size:16px}
+.tile button+button{text-align:center;color:#ffafc5}
+#layers .tile button+button{padding:4px}
+#layers button:hover{background:#383447}
+#addGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#addGrid .tile{position:relative;display:block}
+#addGrid .tile button:first-child{height:74px;text-align:center;margin:0}
+#addGrid b{display:block;margin:0 auto 5px;font:23px monospace}
+#addGrid button+button{position:absolute;right:0;top:0;width:26px;padding:4px;background:transparent;border:none}
+#hint{padding:10px;text-align:center;background:#88eddb;color:#161524;cursor:pointer}
+#ghost{position:absolute;pointer-events:none;z-index:30000;border:2px dashed #91f4db;background:#67ebcb40;display:grid;place-items:center}
+#stage.placing,#stage.placing *{cursor:crosshair;touch-action:none}
+#tip,#message,#shelf p,#built p,aside p{font-size:12px;margin:8px 0}
+#extras details{border-bottom:1px solid #413a53}
+#extras summary{overflow-wrap:anywhere}
+#variants .bs-check{display:flex;align-items:center;gap:6px}
+#variants .bs-check input{width:auto;margin:0;accent-color:#ffa2b6}
+#variants,#sizing{margin-bottom:14px}
+#layers .tile{grid-template-columns:minmax(0,1fr) 32px}
+@media(max-width:950px){
+ #addGrid{grid-template-columns:1fr}
+ #inspect .tabs{grid-template-columns:1fr}
+ #hint{position:sticky;top:0;z-index:101}
+}
+.look #props label:has(input[type=color]),.look #props #clear{display:block}
+.look #props .pair label:nth-child(6){display:block}
+.look #props>label:not(:has(input[type=color])),.look #props>details{display:none}
+#props .pair,#props label:has(input[type=color]),#props #clear{display:none}
+.look #props .pair{display:grid}
+#props details{display:block}
+.look #props>label:has(#value),.look #props>label:has(input:not([type=color])){display:none}
+#inspect{min-width:0}
+#inspect .tabs{grid-template-columns:repeat(3,1fr);gap:3px}
+#inspect .tabs button{font-size:12px;padding:9px 1px}
+#inspect h3{font-size:15px}
 </style>
-<header><a href="./">← DreadyBear</a><strong>Подсобка</strong><small>07 / ПРОФИЛЬ</small><span class="push" id="state"></span><button id="undo">↶ Назад</button><button id="reset">Сброс</button><button class="primary" id="exportBtn">&lt;/&gt; Получить код</button></header>
-<main><aside><h3>ДОБАВИТЬ</h3><p>Перетащи на холст или нажми.</p><div class="pair" id="insert"><button id="addImage">＋ Фото</button><button id="addText">＋ Текст</button></div><div id="cards"></div><details><summary>Элементы Janitor</summary><div id="native"></div></details><h3>СЛОИ</h3><div id="stackOrder" class="pair"><button id="up">↑ Выше</button><button id="down">↓ Ниже</button></div><div id="layers"></div><p>Порядок общий для ПК и телефона. Чтобы вернуть скрытый слой, нажми на него.</p></aside>
+<header><a href="./">← DreadyBear</a><strong>Подсобка</strong><small>08 / СБОРКА</small><span class="push" id="state"></span><button id="undo">↶ Отмена</button><button id="redo">↷ Повтор</button><button id="reset">Сброс</button><button class="primary" id="exportBtn">&lt;/&gt; Получить код</button></header>
+<main><aside>
+<div class="pair tabs"><button id="shop" class="on">Каталог</button><button id="stack">Слои</button></div>
+<div id="shelf"><input id="find" type="search" placeholder="Найти объект…" aria-label="Поиск в каталоге">
+<button id="stars">☆ Избранное</button>
+<p>Перетащи объект или нажми и укажи место на холсте.</p>
+<div id="addGrid"></div><div id="built"></div><div id="native"></div></div>
+<div id="pile" hidden><div id="stackOrder" class="pair"><button id="up">↑ Выше</button><button id="down">↓ Ниже</button></div><div id="layers"></div><p>Сверху — передний план. Порядок общий, видимость своя для каждого экрана.</p></div></aside>
 <section><nav><button id="pc">Компьютер</button><button id="phone">Телефон</button><small id="size"></small><span id="heightBox">Высота <input type="number" id="height" min="300" aria-label="Высота страницы"></span><select aria-label="Чей вид" id="role"><option>Гость</option><option>Владелец</option></select><button id="preview" class="push">Просмотр</button></nav>
-<div id="tools"><small id="selected"></small><button id="turn" title="Поменять ширину и высоту">↻ Развернуть</button><span id="direction"></span><button id="centerX">По центру</button><label><input id="snap" type="checkbox" checked> Привязка</label></div><div id="work"><div id="stage"></div></div>
-<p id="tip">Перекрытый слой можно тянуть за метку размера. Тяни элемент за середину, меняй размер за края и углы. Alt временно отключает привязку. R — поменять ширину и высоту. Ctrl + Z — отменить.</p><p style="padding:0 20px" id="message"></p></section>
-<aside><h3 id="name"></h3><button id="visible"></button><div id="sizing"></div><div id="planProps"></div><div id="extras"></div><div id="props"></div><button id="del">Удалить слой</button><p>Размер и положение на ПК и телефоне настраиваются отдельно.</p></aside></main>
+<div id="tools"><small id="selected"></small><button id="turn" title="Поменять ширину и высоту">↻ Развернуть</button><span id="direction"></span><button id="centerX">По центру</button><button id="clone" title="Ctrl + D">Копия</button><button id="pin">Закрепить</button><label><input id="snap" type="checkbox" checked> Привязка</label></div><button id="hint" hidden></button><div id="work"><div id="stage"></div></div>
+<p id="tip">Тяни за метку размера, если слой перекрыт. Края меняют размер. Alt отключает привязку. Ctrl + D создаёт копию.</p><p style="padding:0 20px" id="message"></p></section>
+<aside id="inspect"><h3 id="name"></h3>
+<div class="pair tabs"><button id="layout">Макет</button><button id="contentTab">Данные</button><button id="styleTab">Стиль</button></div>
+<div id="geometry"><div id="sizing"></div><div id="variants"></div></div>
+<div id="contentBox"><div id="planProps"></div><div id="extras"></div></div>
+<div id="fields"><div id="props"></div></div>
+<button id="visible"></button><button id="del">Удалить слой</button><p id="scope"></p></aside></main>
 <dialog id="out"><div class="row"><strong>HTML + CSS</strong><button class="push" id="closeBtn">Закрыть</button></div><label><input style="width:auto" type="checkbox" id="slots"> Оставить IMAGE LINK для пустых слоёв</label><p id="instructions"></p><textarea id="result" readonly></textarea><div class="row"><button class="primary" id="copyBtn">Скопировать</button><button id="download">Скачать .txt</button></div></dialog>
 <script>
 'use strict'
@@ -142,7 +201,7 @@ function variantControls(l){
  for(const [key,name] of Object.entries(opts)){
  const option=document.createElement('option');option.value=key;option.textContent=name;select.append(option)}
  select.value=value;select.onchange=()=>change(()=>fn(select.value))
- lab.append(select);$('extras').append(lab)}
+ lab.append(select);$('variants').append(lab)}
  choose(k==='avatar'?'Форма':'Вариант',['gallery','friends','links'].includes(k)?{...variants[k],column:'В столбец'}:variants[k],l.variant[mode],v=>{
  l.variant[mode]=v
  if(k==='avatar'){const g=l.g[mode];g[5]=['png','square'].includes(v)?0:Math.max(g[2],g[3]);if(v==='round')g[2]=g[3]=Math.min(g[2],g[3])}
@@ -209,7 +268,7 @@ function planControls(l){
  field(l.source==='img'?'Описание':'Текст','caption');field('Переход по клику','href',true)
  if(['count','since'].includes(l.t))box.append('При замене данные не обновляются автоматически.')
  }}
- if(l.t==='actions'){box.append('Подписка и меню остаются нативными. Видимость каждой кнопки — в «Элементах Janitor».')}
+ if(l.t==='actions'){box.append('Подписка и меню остаются нативными. Видимость кнопок меняется во вкладке «Макет».')}
 }
 function upgrade(){
  if(!data.heights){
@@ -254,7 +313,7 @@ function rows(l){
  return '<div class="bs-module bs-'+k+'"><strong>'+name+'</strong><div class="bs-strip">'+body+'</div></div>'
 }
 function moduleForm(l){
- const box=$('extras'),k=l.t
+ let box=$('extras');const k=l.t
  const field=(label,value,apply,link=false,long=false)=>{
  const labelNode=document.createElement('label'),input=document.createElement(long?'textarea':'input')
  labelNode.textContent=label;input.value=value;input.onfocus=remember
@@ -267,12 +326,15 @@ function moduleForm(l){
  const button=(label,fn)=>{const n=document.createElement('button');n.textContent=label;n.onclick=()=>change(fn);box.append(n)}
  field(k==='about'?'Текст':'Заголовок',l.text,v=>l.text=v,false,k==='about')
  l.rows.forEach((row,i)=>{
- const n=document.createElement('small');n.textContent=catalog[k][2]+' '+(i+1);box.append(n)
- field(k==='faq'?'Вопрос':'Подпись',row[0],v=>row[0]=v)
+ box=document.createElement('details')
+ const summary=document.createElement('summary');summary.textContent=row[0]||catalog[k][2]+' '+(i+1)
+ box.append(summary);$('extras').append(box)
+ field(k==='faq'?'Вопрос':'Подпись',row[0],v=>{row[0]=v;summary.textContent=v||catalog[k][2]})
  field(k==='faq'?'Ответ':'Ссылка HTTPS',row[1],v=>row[1]=v,k!=='faq',k==='faq')
  if(['gallery','friends'].includes(k))field('Изображение HTTPS',row[2],v=>row[2]=v,true)
  if(i)button('↑ Переместить выше',()=>l.rows.splice(i-1,0,l.rows.splice(i,1)[0]))
  button('− Удалить запись',()=>l.rows.splice(i,1))})
+ box=$('extras')
  if(k!=='about')button('＋ Добавить запись',()=>l.rows.push([catalog[k][2]+' '+(l.rows.length+1),'','']))
 }
 function placeNew(l,point){
@@ -285,7 +347,7 @@ function openBlock(k,point){
  change(()=>{
  const rowCount={friends:5,gallery:3,about:0,faq:2,links:2,credit:1}[k]
  const a=layer(k,...dims.map(([w],m)=>{
- const height=({friends:155,gallery:255,links:116,about:178,faq:210,credit:92})[k]
+ const height=blockHeight[k]
  const gap=m?12:28,feed=data.list.find(n=>n.t==='feed'),start=feed.g[m][1]
  if(point&&m===mode)return [gap,0,w-gap*2,height,m?15:19,16]
  const y=feed.off[m]?data.heights[m]+gap:Math.max(start+feed.g[m][3]+gap,...data.list.filter(n=>catalog[n.t]&&!n.off[m]).map(n=>n.g[m][1]+n.g[m][3]+gap))
@@ -298,11 +360,76 @@ function openBlock(k,point){
  reveal()
 }
 function reveal(){const n=stage.querySelector('.sel');if(n)n.scrollIntoView({block:'nearest'})}
-function palette(node,k){
- node.draggable=true;node.ondragstart=e=>{e.dataTransfer.setData('application/x-studio-block',k);e.dataTransfer.effectAllowed='copy'}
+const blockHeight={friends:155,gallery:255,links:116,about:178,faq:210,credit:92}
+const icons={image:'▧',text:'T',friends:'◎',gallery:'▥',links:'↗',about:'¶',faq:'?',credit:'✎'}
+let pending='',favorites=[],starred=false,tab='layout',lastId='',future=[]
+try{favorites=JSON.parse(localStorage.getItem('bear.favorites'))||[]}catch{}
+function panel(layers){
+ $('shelf').hidden=layers;$('pile').hidden=!layers
+ $('stack').className=layers?'on':'';$('shop').className=layers?'':'on'
+ cancelPlace()
 }
-stage.ondragover=e=>{if(!view&&e.dataTransfer.types.includes('application/x-studio-block')){e.preventDefault();e.dataTransfer.dropEffect='copy'}}
+$('shop').onclick=()=>panel(false)
+$('stack').onclick=()=>panel(true)
+$('find').oninput=library
+$('stars').onclick=()=>{starred=!starred;library()}
+function tile(box,title,action,aux,tip,second){
+ const row=document.createElement('div'),b=document.createElement('button'),a=document.createElement('button')
+ row.className='tile';b.textContent=title;b.title=title;b.onclick=action
+ a.textContent=aux;a.title=tip;a.setAttribute('aria-label',tip);a.onclick=second
+ row.append(b,a);box.append(row);return b
+}
+function locate(a){
+ cancelPlace();if(a.t==='actions')$('role').selectedIndex=0
+ id=a.id;view=false;render();if(!a.off[mode])reveal()
+}
+function library(){
+ const add=$('addGrid'),built=$('built'),q=$('find').value.trim().toLowerCase()
+ add.replaceChildren();built.replaceChildren()
+ $('stars').className=starred?'on':''
+ for(const k of [...Object.keys(icons),...Object.keys(types).filter(t=>types[t][1])]){
+ const native=!!types[k][1],a=native&&data.list.find(o=>o.t===k),fav=favorites.includes(k)
+ if((native&&!a)||(starred&&!fav)||!(types[k][0]+' '+(catalog[k]?.[1]||'')+(k==='image'?' фото':'')).toLowerCase().includes(q))continue
+ if(native&&!built.children.length)built.innerHTML='<h3>УЖЕ В ПРОФИЛЕ</h3><p>Выбери для настройки. ○ — скрыто.</p>'
+ const b=tile(native?built:add,types[k][0],()=>native?locate(a):begin(k),fav?'★':'☆',(fav?'Из избранного · ':'В избранное · ')+types[k][0],()=>{
+ favorites=fav?favorites.filter(t=>t!==k):[...favorites,k]
+ try{localStorage.setItem('bear.favorites',JSON.stringify(favorites))}catch{}library()})
+ const icon=document.createElement('b');icon.textContent=native?(a.off[mode]?'○':'●'):icons[k];b.prepend(icon)
+ if(native){if(id===a.id)b.className='on'}else palette(b,k)
+ }
+ if(!add.children.length&&!built.children.length)built.textContent=starred?'Добавь объекты звёздочкой ☆':'Ничего не найдено'
+}
+function cancelPlace(){pending='';$('hint').hidden=true;stage.classList.remove('placing');stage.querySelector('#ghost')?.remove()}
+function begin(k){
+ if(pending===k)return cancelPlace()
+ cancelPlace()
+ if(view){view=false;render()}
+ pending=k;stage.classList.add('placing');$('hint').hidden=false
+ $('hint').textContent=types[k][0]+' · нажми на холст для размещения · Отмена (Esc)'
+ $('hint').scrollIntoView({block:'nearest'})
+}
+$('hint').onclick=cancelPlace
+function pointAt(e){
+ const r=stage.getBoundingClientRect(),[w,h]=dims[mode]
+ return [(e.clientX-r.left)*w/r.width,(e.clientY-r.top)*h/r.height]
+}
+function ghost(e,k=pending){
+ const [w,h]=dims[mode],[x,y]=pointAt(e)
+ const [a,b]=k==='text'?(mode?[250,60]:[360,80]):k==='image'?(mode?[170,170]:[200,200]):[w-(mode?24:56),blockHeight[k]]
+ const n=stage.querySelector('#ghost')||document.createElement('div')
+ n.id='ghost';n.textContent=types[k][0]
+ n.style.cssText='left:'+clamp(x-a/2,0,w-a)/w*100+'%;top:'+clamp(y-b/2,0,h-b)/h*100+'%;width:'+a/w*100+'%;height:'+b/h*100+'%'
+ stage.append(n)
+}
+stage.onpointerleave=()=>stage.querySelector('#ghost')?.remove()
+let carrying=''
+function palette(node,k){
+ node.ondragend=()=>{carrying='';cancelPlace()}
+ node.draggable=true;node.ondragstart=e=>{cancelPlace();carrying=k;e.dataTransfer.setData('application/x-studio-block',k);e.dataTransfer.effectAllowed='copy'}
+}
+stage.ondragover=e=>{if(!view&&e.dataTransfer.types.includes('application/x-studio-block')){e.preventDefault();e.dataTransfer.dropEffect='copy';if(carrying)ghost(e,carrying)}}
 stage.ondrop=e=>{
+ carrying=''
  if(view)return
  e.preventDefault()
  const k=e.dataTransfer.getData('application/x-studio-block'),r=stage.getBoundingClientRect()
@@ -311,11 +438,8 @@ stage.ondrop=e=>{
  else if(['image','text'].includes(k))addBasic(k,point)
 }
 function setup(){
- palette($('addImage'),'image');palette($('addText'),'text')
  $('turn').onclick=()=>change(()=>turn(current()))
  $('centerX').onclick=()=>change(()=>{const g=current().g[mode];g[0]=Math.round((dims[mode][0]-g[2])/2)})
- for(const [k,[name,desc]] of Object.entries(catalog)){
- const n=document.createElement('button');n.textContent='＋ '+name;n.title=desc;palette(n,k);n.onclick=()=>openBlock(k);$('cards').append(n)}
  $('visible').onclick=()=>change(()=>{current().off[mode]=!current().off[mode]})
  $('height').onchange=e=>change(()=>{
  const min=Math.max(300,...data.list.filter(l=>!l.off[mode]).map(l=>l.g[mode][1]+l.g[mode][3]))
@@ -369,7 +493,7 @@ try{
 
 let id=data.list.find(l=>l.t==='title').id
 const current=()=>data.list.find(l=>l.id===id),clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
-function remember(){historyStack.push(JSON.stringify(data));if(historyStack.length>60)historyStack.shift();$('undo').disabled=false}
+function remember(){future=[];$('redo').disabled=true;historyStack.push(JSON.stringify(data));if(historyStack.length>60)historyStack.shift();$('undo').disabled=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(data));$('state').textContent='Сохранено локально'}catch{$('state').textContent='Нет автосохранения'}}
 function draw(){
  upgrade()
@@ -470,26 +594,48 @@ function sizePanel(l,g,w,h){
  }
 }
 
+const tabs=['layout','contentTab','styleTab']
+for(const k of tabs)$(k).onclick=()=>{tab=k;showTab()}
+function showTab(){
+ const l=current(),style=tab==='styleTab'
+ for(const k of tabs)$(k).className=k===tab?'on':''
+ $('geometry').hidden=tab!=='layout'||!!l.cover
+ $('contentBox').hidden=tab!=='contentTab'
+ $('fields').hidden=tab==='layout'
+ $('fields').className=style?'look':''
+ $('scope').textContent=tab==='layout'?'Размер и видимость отдельно для ПК и телефона.':style?'Цвета общие. Кегль и радиус свои для каждого экрана.':'Содержимое общее для ПК и телефона.'
+}
 function controls(){
  const l=current(),g=l.g[mode],[w,h]=dims[mode]
  $('layers').replaceChildren()
  for(const a of [...data.list].reverse().sort((a,b)=>Number(!!a.cover)-Number(!!b.cover)).filter(a=>!demo(a))){
- const btn=document.createElement('button');btn.textContent=(a.off[mode]?'○ ':'')+types[a.t][0]+(a.t==='text'||catalog[a.t]?' · '+a.text:a.t==='image'?' '+(data.list.filter(i=>i.t==='image').indexOf(a)+1):'')
- btn.className=(a===l?'on':'')+(a.off[mode]?' muted':'');btn.onclick=()=>{if(a.t==='actions')$('role').selectedIndex=0;id=a.id;if(a.off[mode])change(()=>a.off[mode]=false);else{view=false;render()}reveal()};$('layers').append(btn)}
+ const label=types[a.t][0]+(a.t==='text'||catalog[a.t]?' · '+a.text:a.t==='image'?' '+(data.list.filter(i=>i.t==='image').indexOf(a)+1):'')
+ const btn=tile($('layers'),(a.pinned?'⚿ ':'')+label,()=>locate(a),a.off[mode]?'○':'●',(a.off[mode]?'Показать ':'Скрыть ')+label,()=>change(()=>a.off[mode]=!a.off[mode]))
+ btn.className=(a===l?'on':'')+(a.off[mode]?' muted':'')}
+ library();$('variants').replaceChildren()
  $('name').textContent=types[l.t][0]
  $('extras').replaceChildren()
  $('visible').textContent=(l.off[mode]?'Показать':'Скрыть')+(mode?' на телефоне':' на ПК')
  $('native').replaceChildren()
  for(const [k,title] of nativeOptions){
+ if(k!=='plus')continue
  const v=document.createElement('label'),b=document.createElement('input')
  b.type='checkbox';b.checked=!data.hide[mode][k];b.onchange=()=>change(()=>{data.hide[mode][k]=!b.checked})
  v.append(b,title);$('native').append(v)}
  $('planProps').replaceChildren()
  sizePanel(l,g,w,h);planControls(l);variantControls(l)
- $('tools').hidden=view||!!l.cover
+ $('tip').hidden=view; $('tools').hidden=view||!!l.cover
  $('selected').textContent=types[l.t][0];$('direction').replaceChildren();directions(l,$('direction'))
  if(catalog[l.t])moduleForm(l)
- if(l.t==='feed')$('extras').append('Прокрутка в «Просмотре». Shift + колесо — по горизонтали.')
+ if(['feed','actions'].includes(l.t)){
+ const group=document.createElement('div')
+ nativeOptions.forEach(([k,title],i)=>{
+ if(k==='plus'||(i<2)!==(l.t==='actions'))return
+ const b=document.createElement('input'),lab=document.createElement('label')
+ b.type='checkbox';b.checked=!data.hide[mode][k];b.onchange=()=>change(()=>data.hide[mode][k]=!b.checked)
+ lab.className='bs-check';lab.append(b,title);group.append(lab)})
+ $('variants').append(group)}
+ if(l.t==='feed'&&l.variant[mode]==='rail')$('variants').append('В просмотре листай с Shift + колесо.')
  const custom=!types[l.t][1]&&!catalog[l.t]
  $('del').hidden=!!types[l.t][1]
  $('up').disabled=!neighbor(l,1);$('down').disabled=!neighbor(l,-1)
@@ -509,9 +655,21 @@ function controls(){
  remember();g[i]=clamp(Math.round(+e.target.value),[0,0,20,20,8,0][i],[w-g[2],h-g[3],w-g[0],h-g[1],150,600][i]);save();render()})
  for(const k of ['fg','bg','base']){$(k).onfocus=remember;$(k).oninput=e=>{if(k==='base')data.bg=e.target.value;else l[k==='fg'?'color':'bg']=e.target.value;draw();save()}}
  $('clear').onclick=()=>{remember();l.bg='';save();render()}
+ if(lastId!==id){lastId=id;tab=l.cover||['text','image'].includes(l.t)?'contentTab':'layout';$('inspect').scrollTop=0}
+ if(l.cover&&tab==='layout')tab='contentTab'
+ $('layout').disabled=!!l.cover
+ $('pin').textContent=l.pinned?'Открепить':'Закрепить'
+ $('pin').title='Запретить случайное перемещение на холсте'
+ $('clone').hidden=!!types[l.t][1]
+ $('clone').disabled=!!types[l.t][1]||!!l.cover
+ for(const b of [$('turn'),$('centerX'),...$('direction').children])b.disabled=!!l.pinned||l.off[mode]
+ $('del').disabled=!!types[l.t][1]
+ $('name').textContent+=l.off[mode]?' · скрыто':l.pinned?' · закреплено':''
+ showTab()
 }
 function valid(v){try{return new URL(v).protocol==='https:'}catch{return false}}
 function render(){
+ cancelPlace();$('redo').disabled=!future.length
  upgrade()
  $('height').value=dims[mode][1]
  $('pc').className=mode?'':'on';$('phone').className=mode?'on':''
@@ -541,7 +699,7 @@ function decorate(n,l){
  const [x,y,a,b]=l.g[mode]
  if(l.cover){n.style.inset='0';n.style.width=n.style.height='100%';n.style.zIndex=0;n.style.pointerEvents='none';return}
  if(l.variant[mode]==='column'&&['actions','badges'].includes(l.t))n.textContent=n.textContent.trim().split(/\s+/).join('\n')
- if(l.id!==id||l.off[mode]||n.style.display==='none')return
+ if(l.pinned||l.id!==id||l.off[mode]||n.style.display==='none')return
  const frame=document.createElement('div')
  frame.className='item selectionFrame'
  frame.dataset.id=l.id
@@ -581,13 +739,15 @@ function move(g,start,dx,dy,edge){
  else if(edge.includes(i?'s':'e'))g[i+2]=clamp(a+d,20,total-s)
  }}
 stage.onpointerdown=e=>{
+ if(pending&&e.button===0){e.preventDefault();const k=pending,p=pointAt(e);cancelPlace();if(catalog[k])openBlock(k,p);else addBasic(k,p);return}
  const n=e.target.closest('.item')
  if(!n||view||drag||e.button!==0)return
- e.preventDefault();id=n.dataset.id;stage.setPointerCapture(e.pointerId)
+ e.preventDefault();id=n.dataset.id;if(current().pinned){render();return}stage.setPointerCapture(e.pointerId)
  drag={p:e.pointerId,x:e.clientX,y:e.clientY,g:[...current().g[mode],current().card?.[mode]],edge:e.target.dataset.edge||'',scale:dims[mode][0]/stage.getBoundingClientRect().width}
  render()
 }
 stage.onpointermove=e=>{
+ if(pending)return ghost(e)
  if(!drag||drag.p!==e.pointerId)return
  const dx=Math.round((e.clientX-drag.x)*drag.scale),dy=Math.round((e.clientY-drag.y)*drag.scale)
  if(!drag.started){if(!dx&&!dy)return;remember();drag.started=true}
@@ -606,16 +766,37 @@ stage.onpointermove=e=>{
 }
 stage.onlostpointercapture=()=>{drag=null;save();render()}
 document.onkeydown=e=>{
+ if(e.key==='Escape'&&pending){cancelPlace();return}
  if(!view&&!drag&&!$('out').open&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){
- if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();$('undo').onclick();return}
+ if((e.ctrlKey||e.metaKey)&&['KeyZ','KeyY','KeyD'].includes(e.code)){
+ e.preventDefault();$(e.code==='KeyD'?'clone':e.shiftKey||e.code==='KeyY'?'redo':'undo').click();return}
+ if(e.key==='Delete'&&!current().off[mode]&&!current().pinned){e.preventDefault();$(types[current().t][1]?'visible':'del').click();return}
+ if(current().pinned||current().off[mode]||current().cover)return
  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.code==='KeyR'&&!current().cover){e.preventDefault();$('turn').onclick();return}
  }
- if(view||drag||$('out').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!e.key.startsWith('Arrow'))return
+ if(view||drag||current().cover||current().pinned||current().off[mode]||$('out').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!e.key.startsWith('Arrow'))return
  e.preventDefault();remember();const g=current().g[mode],s=e.shiftKey?10:1
  move(g,g,({ArrowLeft:-s,ArrowRight:s})[e.key]||0,({ArrowUp:-s,ArrowDown:s})[e.key]||0,false);save();render()
 }
 function change(fn){remember();fn();view=false;upgrade();save();render()}
-$('undo').onclick=()=>{if(historyStack.length){data=JSON.parse(historyStack.pop());if(!current())id=data.list.at(-1).id;save();render()}}
+function restore(from,to){
+ if(!from.length)return
+ to.push(JSON.stringify(data));data=JSON.parse(from.pop())
+ if(!current())id=data.list.at(-1).id
+ save();render()
+}
+$('undo').onclick=()=>restore(historyStack,future)
+$('redo').onclick=()=>restore(future,historyStack)
+$('pin').onclick=()=>change(()=>current().pinned=!current().pinned)
+$('clone').onclick=()=>{
+ if(types[current().t][1]||current().cover)return
+ change(()=>{
+ const a=JSON.parse(JSON.stringify(current()))
+ a.id=layer(a.t).id;a.pinned=false;a.off[mode]=false
+ a.g.forEach((g,m)=>{for(const i of [0,1])g[i]=clamp(g[i]+24,0,dims[m][i]-g[i+2])})
+ data.list.push(a);id=a.id})
+ reveal()
+}
 $('reset').onclick=()=>{if(confirm('Вернуть исходный шаблон?'))change(()=>{data=initial();id=data.list.find(l=>l.t==="title").id})}
 $('role').onchange=()=>{if(current().t==='actions')id=data.list.find(l=>l.t==='title').id;render()}
 $('pc').onclick=()=>{mode=0;render()};$('phone').onclick=()=>{mode=1;render()}
@@ -633,7 +814,6 @@ for(const k of ['up','down'])$(k).onclick=()=>{
  const l=current(),next=neighbor(l,k==='up'?1:-1)
  if(next)change(()=>{const i=data.list.indexOf(next);data.list.splice(data.list.indexOf(l),1);data.list.splice(i,0,l)})
 }
-for(const k of ['image','text'])$('add'+(k==='text'?'Text':'Image')).onclick=()=>addBasic(k)
 function addBasic(k,point){change(()=>{
  const a=k==='text'?layer(k,[360,240,360,80,28,0],[70,300,250,60,20,0],'Новый текст'):layer(k,[440,180,200,200,18,0],[110,220,170,170,14,0])
  const r=stage.getBoundingClientRect()
