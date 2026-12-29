@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 13 · JanitorAI</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 14 · JanitorAI</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#111019;color:#f1edf8;font:14px/1.45 system-ui;display:flex;flex-direction:column;height:100dvh}header,nav,.row{display:flex;align-items:center;gap:6px}header,nav{padding:10px 14px;border-bottom:1px solid #383447;background:#201e2c}header strong{font-size:18px}#logo{width:32px}i{flex:1}button,select,input,textarea{font:inherit;color:inherit;background:#302d40;border:1px solid #454058;border-radius:7px;padding:8px;min-width:0}button,select{cursor:pointer}button:hover,.on{background:#463852;border-color:#fc98ba}button:disabled{opacity:.45}.pink{background:#ffa7c4;color:#241629;font-weight:bold}main{display:grid;grid-template-columns:216px minmax(0,1fr) 266px;min-height:0;flex:1}aside{background:#1d1b29;padding:14px;overflow:auto}aside button{width:100%;text-align:left;margin-bottom:5px}h3{color:#90e3d2;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:18px 0 9px}aside h3:first-child{margin-top:0}small,p,label,output{color:#c6bfd6;font-size:13px}label{display:block;margin:12px 0}input,textarea,select{display:block;width:100%;margin-top:4px;color:white}textarea{resize:vertical;min-height:86px}input[type=color]{height:36px;padding:3px}section{min-height:0;display:flex;flex-direction:column}#work{overflow:auto;flex:1;padding:16px;background:radial-gradient(#383346 1px,transparent 1px) 0 0/18px 18px}#stage{margin:auto}iframe{border:none;transform-origin:0 0;display:block}nav{flex-wrap:wrap;padding:8px}nav button{padding:6px 9px}small{display:block}#status{color:#91e7d6}body.full main{grid-template-columns:1fr}.full aside{display:none}#out{font:12px monospace;height:45vh;white-space:pre}code{overflow-wrap:anywhere;color:#ffa7c4}#left b{font-size:16px}button small{margin-top:4px}#mobile{display:none}
 @media(max-width:960px){main{grid-template-columns:178px minmax(0,1fr) 220px}header small,output{display:none}}
@@ -27,8 +27,8 @@ body.closed #right{display:none}
 #right input[type=color]{padding:3px;height:38px;cursor:pointer}
 #right label{font-size:14px}
 #right p{line-height:1.55;margin:8px 0 16px}
-#right .tile{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center;margin:7px 0;background:#2b293b}
-#right .tile.on{border-color:#ffa7c4;background:#392a40}
+#choices .tile{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center;margin:7px 0;background:#2b293b}
+#choices .tile.on{border-color:#ffa7c4;background:#392a40}
 .tile svg{display:block;width:100%}
 .tile small{font-size:12px}
 #right .swatches{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
@@ -39,8 +39,8 @@ nav{background:#191824;padding:7px 16px;gap:7px}
 .full #hint{display:none}
 #right .back{background:none;border:none;color:#93e1d1;padding-left:0}
 #right code{display:none}
-#right .tiles button{font-size:14px;text-align:center;padding:16px 4px}
-#right .tile:hover{border-color:#99e9dc}
+#choices .tiles button{font-size:14px;text-align:center;padding:16px 4px}
+#choices .tile:hover{border-color:#99e9dc}
 @media(max-width:780px){
 header{padding:6px;gap:3px;flex-wrap:nowrap}
 header strong,#size,#hint{display:none}
@@ -55,10 +55,33 @@ nav button{padding:6px 5px}
 #toast{width:90%;text-align:center}
 }
 @media(max-width:365px){#logo{display:none}nav i{display:none}}
+#themes{margin:0;border:0;position:relative}
+#themes summary{color:#ffbad1;padding:7px}
+#choices{position:absolute;top:100%;left:0;background:#211f2f;padding:8px 14px;border:1px solid #514661;border-radius:14px;box-shadow:0 16px 40px #0009;width:min(296px,93vw);max-height:78dvh;overflow:auto;z-index:9}
+#choices .tile{width:100%;text-align:left}
+#left{flex-direction:column;padding:12px 4px;gap:6px;flex-wrap:nowrap;background:#191824;border-right:1px solid #363344}
+#left button{width:100%;padding:12px 0;font-size:13px;flex:none}
+#left button:last-child{margin:0}
+#left button:nth-child(6){color:#ffb8d0;border:1px dashed #866078}
+body:not(.full) main,body.edit:not(.full) main{grid-template-columns:82px 262px minmax(0,1fr)}
+body.closed:not(.full) main{grid-template-columns:82px minmax(0,1fr)!important}
+#right{padding-inline:13px}
+section{min-width:0}
+.full #themes{display:none}
+@media(max-width:780px){
+#left{order:3;display:grid;grid-template-columns:repeat(4,1fr);padding:3px;gap:1px}
+#left button{padding:7px 0;font-size:12px}
+#themes{position:static;font-size:12px}
+#choices{position:fixed;top:43px;left:5px}
+#logo,header small{display:none}
+header{flex-wrap:wrap}
+header button,#themes summary{padding:6px 3px}
+#right,body.edit #right{max-height:36dvh}
+}
 </style>
 <div id=toast role=status></div><input hidden type=file id=cssFile accept=".css,.txt,.html,.htm">
-<header><div id=logo></div><strong>Подсобка</strong><small>13</small><button onclick="go(12)">Проект</button><output id=status></output><i></i><button title="Отменить" id=undo onclick="step(0)">↶</button><button title="Повторить" id=redo onclick="step(1)">↷</button><button id=view onclick="preview()">Просмотр</button><button class=pink onclick="go(7)">Получить код</button></header>
-<div id=left></div><main><aside id=right></aside><section><section><nav><button id=pc onclick="device(0)">ПК</button><button id=phone onclick="device(1)">Телефон</button><button id=move onclick="toggleMove()">✥ Двигать</button><span id=size></span><i></i><button onclick="zoom=Math.max(.2,factor-.1);fit()">−</button><span id=scale></span><button onclick="zoom=factor+.1;fit()">＋</button><button onclick="zoom=0;fit()">Вписать</button></nav><div id=hint>Нажмите на аватар, текст или карточку в макете, чтобы изменить их.</div><div id=work><div id=stage><iframe id=frame title="Макет JanitorAI" sandbox="allow-same-origin"></iframe></div></div></section></main><input id=file type=file accept=".json" hidden>
+<header><div id=logo></div><strong>Подсобка</strong><details id=themes><summary>Шаблоны</summary><div id=choices></div></details><button onclick="go(12)">Проект</button><output id=status></output><i></i><button title="Отменить" id=undo onclick="step(0)">↶</button><button title="Повторить" id=redo onclick="step(1)">↷</button><button id=view onclick="preview()">Просмотр</button><button class=pink onclick="go(7)">Получить код</button></header>
+<main><div id=left></div><aside id=right></aside><section><nav><button id=pc onclick="device(0)">ПК</button><button id=phone onclick="device(1)">Телефон</button><span id=size></span><i></i><button onclick="zoom=Math.max(.2,factor-.1);fit()">−</button><span id=scale></span><button onclick="zoom=factor+.1;fit()">＋</button><button onclick="zoom=0;fit()">Вписать</button></nav><div id=hint>Тяните элемент мышью или нажмите для настройки. На телефоне сначала коснитесь элемента.</div><div id=work><div id=stage><iframe id=frame title="Макет JanitorAI" sandbox="allow-same-origin"></iframe></div></div></section></main><input id=file type=file accept=".json" hidden>
 <script>
 const $=id=>document.getElementById(id),W=[1080,390],stage=$('stage'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const bear='<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#351d38" d="M2 3h9v3h10V3h9v11h2v12h-4v4H4v-4H0V14h2z"/><path fill="#cd795d" d="M4 5h5v6H4zm19 0h5v6h-5zM5 11h22v4h3v10h-4v3H6v-3H2V15h3z"/><path fill="#ff91ac" d="M7 5h4V2h10v3h4v5H7zM4 11h24v2H4z"/><path fill="#ffdfae" d="M10 20h12v6H10zM15 4h2v5h-2zm-2 2h6v1h-6z"/><path fill="#301b37" d="M6 16h6v2H6zm14 0h6v2h-6zm-6 5h4v2h-4zm1 2h2v2h-2z"/></svg>';
@@ -83,7 +106,7 @@ const layers=[
 ['Аватар','.pp-uc-avatar-container',1],['Имя','.pp-uc-title',1],['Подписчики','.pp-uc-followers-count',1],['Дата регистрации','.pp-uc-member-since',1],['Подписка','.pp-uc-follow-button',1],['Опции','.pp-uc-options-menu',1],['О себе','.ps10',1],['Галерея','.ps-pics',4],['Ссылки','.ps-nav',5],['Вкладки','.pp-tabs-wrapper',2],['Поиск и фильтры','.profile-filters-flex-outer',2],['Список ботов','.pp-cc-list-container',2],['Карточки','.pp-cc-wrapper',3],['Имя бота','.pp-cc-name',3],['Теги','.pp-cc-tags',3],['Чаты','.profile-character-card-stats-box',3],['Токены','.profile-character-card-box',3],['Описание','.profile-character-card-description-box',3],['Контакты','.ps-contact',1],['Номера страниц','.pp-pg-container',2]]
 const start=layers.length
 for(let i=0;i<16;i++)layers.push(['Блок '+(i+1),'.db-item-'+i,8])
-let selected=-1,drag=null,move=false
+let selected=-1,drag=null,suppress=false
 opts.font.push('Verdana, sans-serif','Trebuchet MS, sans-serif','Garamond, serif','Courier New, monospace','system-ui, sans-serif')
 const fields11={x:0,y:0,mx:0,my:0,z:0,w:0,mw:0,size:0,round:0,angle:0,fade:100,hover:0,anim:0,face:0,tint:'',fill:'',rules:'',hidden:0}
 for(let i=0;i<layers.length;i++){
@@ -130,10 +153,10 @@ const pack=()=>JSON.stringify({version:13,data:P})
 function save(){try{localStorage.setItem(key,pack());$('status').textContent='✓ Сохранено'}catch{$('status').textContent='Сохраните JSON'}}
 function change(values,k=''){if(!k||last!==k||Date.now()-stamp>800){past.push(P);if(past.length>80)past.shift()}stamp=Date.now();last=k;future=[];P={...P,...values};save();draw();if(!k)ui()}
 function step(r){let a=r?future:past;if(a.length){(r?past:future).push(P);P=a.pop();last='';save();draw();ui()}}
-function apply(i){let v=Object.fromEntries(fields.map((k,j)=>[k,presets[i][j+2]]));v.place=v.card===1?0:1;change(v);choose(0)}
+function apply(i){$('themes').open=false;if(P.mode){say('Сначала включите конструктор в CSS');return}let v=Object.fromEntries(fields.map((k,j)=>[k,presets[i][j+2]]));v.place=v.card===1?0:1;change(v);choose(0)}
 function panel(id){document.body.classList.toggle('closed',!id);fit()}
-function preview(){if(move)toggleMove();document.body.classList.toggle('full');$('view').textContent=document.body.classList.contains('full')?'К правке':'Просмотр';highlight();fit()}
-function go(i){if(move)toggleMove();if(document.body.classList.contains('full'))preview();choose(i)}
+function preview(){$('themes').open=false;document.body.classList.toggle('full');$('view').textContent=document.body.classList.contains('full')?'К правке':'Просмотр';highlight();syncDrag();fit()}
+function go(i){$('themes').open=false;if(document.body.classList.contains('full'))preview();choose(i)}
 function focusLayer(i){pick(i);let el=doc.querySelector(layers[i][1]);if(el)$('work').scrollTop=Math.max(0,el.getBoundingClientRect().top*factor-55)}
 function mini(i){
 let side=i===1||i===3,x=i===1?31:5,w=side?52:78,y=side?5:24
@@ -144,11 +167,11 @@ function input(k,l,type='text'){let v=P[k],a=limits[k],s=opts[k];return '<label>
 $('right').oninput=e=>{let el=e.target,k=el.dataset.k;if(k==='mode'){change({mode:+el.value});return}if(!k||!el.validity.valid||el.type==='number'&&!el.value)return;change({[k]:typeof D[k]==='number'?+el.value:el.value},k)}
 $('right').onchange=e=>{if(e.target.dataset.k&&(!e.target.validity.valid||e.target.type==='number'&&!e.target.value))ui()}
 function ui(){document.body.classList.toggle('edit',t===9);
-const tabs=[['Шаблоны',0],['Профиль',1],['Боты',2],['Галерея',4],['Меню',5],['＋ Блок',10],['Слои',11],['CSS',9]]
+$('choices').innerHTML=presets.map(([n,d],i)=>'<button class="tile '+(fields.every((k,j)=>P[k]===presets[i][j+2])?'on':'')+'" onclick="apply('+i+')">'+mini(i)+'<span><b>'+n+'</b><small>'+d+'</small></span></button>').join('');const tabs=[['Стиль',0],['Профиль',1],['Боты',2],['Галерея',4],['Меню',5],['＋ Блок',10],['Слои',11],['CSS',9]]
 $('left').innerHTML=tabs.map(([n,i])=>'<button class="'+((selected>=start?11:t===3?2:t===6?5:t)===i?'on':'')+'" onclick="go('+i+')">'+n+'</button>').join('')
 let f=input,A='area',C='color'
 $('right').innerHTML='<h3>'+names[t]+'</h3>'+[
-()=>'<p>Выберите расположение блоков. Текст и цвета сохранятся.</p>'+presets.map(([n,d],i)=>'<button class="tile '+(fields.every((k,j)=>P[k]===presets[i][j+2])?'on':'')+'" onclick="apply('+i+')">'+mini(i)+'<span><b>'+n+'</b><small>'+d+'</small></span></button>').join('')+'<h3>Палитра</h3><div class=swatches>'+['base','surface','ink','accent'].map((k,i)=>f(k,['Фон','Карточки','Текст','Акцент'][i],C)).join('')+'</div>'+f('font','Шрифт')+'<details><summary>Размеры и расположение</summary>'+f('layout','Положение автора')+f('width','Ширина профиля, px')+f('side','Боковая колонка, px')+f('pad','Поля')+f('radius','Скругление')+'</details>',
+()=>'<h3>Палитра</h3><div class=swatches>'+['base','surface','ink','accent'].map((k,i)=>f(k,['Фон','Карточки','Текст','Акцент'][i],C)).join('')+'</div>'+f('font','Шрифт')+'<details><summary>Размеры и расположение</summary>'+f('layout','Положение автора')+f('width','Ширина профиля, px')+f('side','Боковая колонка, px')+f('pad','Поля')+f('radius','Скругление')+'</details>',
 ()=>f('author','Шапка')+f('photo','Размер аватара')+f('title','Кегль имени')+f('bio','Биография',A)+f('banner','Обложка · URL')+f('hero','Высота обложки')+f('tg','Telegram · URL')+f('discord','Discord · URL')+'<h3>Только в макете</h3>'+f('nick','Имя')+f('avatar','Аватар · URL')+'<p>На сайте имя, аватар, подписчики и действия берутся из профиля.</p>',
 ()=>'<code>.pp-cc-list-container</code>'+f('flow','Режим')+f('cols','Максимум колонок · ПК')+f('mcols','Максимум · телефон')+f('strip','Ширина в ленте')+f('gap','Интервал')+f('offset','Отступ сверху')+f('listWidth','Ширина списка, %')+f('align','Выравнивание')+f('count','Ботов в макете · 1–500'),
 ()=>'<code>.profile-character-card-stack</code>'+f('card','Шаблон')+f('place','Имя в постере / досье')+f('cover','Высота фото')+f('heading','Размер имени')+f('body','Текст')+f('desc','Высота описания')+f('slug','Тег серии без #')+f('series','Акцент серии',C)+'<small>В макете выбранный тег получает каждая вторая карточка. На сайте применяется :has() по реальному тегу.</small>',
@@ -283,7 +306,7 @@ doc.head.innerHTML='<style>*{box-sizing:border-box}body{margin:0}a{text-decorati
 doc.addEventListener('click',e=>{let n=e.target;if(n.closest('a'))e.preventDefault();if(n.closest('details summary'))return
 let b=n.closest('.pp-uc-follow-button');if(b){b.dataset.following=b.dataset.following==='true'?'false':'true';b.firstChild.textContent=b.dataset.following==='true'?'Following':'Follow ＋'}
 if(!document.body.classList.contains('full'))choose(n.closest('.pp-cc-wrapper')?3:n.closest('.profile-page-container-flex-box')?2:n.closest('.ps-pics')?4:n.closest('.ps-nav')?5:n.closest('.ps10 details')?6:1)})
-function draw(){doc.getElementById('baseMock').media=P.mode?'all':'not all';doc.getElementById('theme').textContent=css();doc.body.innerHTML=mock();highlight();watch.disconnect();watch.observe(doc.body.firstElementChild);$('undo').disabled=!past.length;$('redo').disabled=!future.length;fit()}
+function draw(){syncDrag();doc.getElementById('baseMock').media=P.mode?'all':'not all';doc.getElementById('theme').textContent=css();doc.body.innerHTML=mock();highlight();watch.disconnect();watch.observe(doc.body.firstElementChild);$('undo').disabled=!past.length;$('redo').disabled=!future.length;fit()}
 function device(i){m=i;ui();zoom=0;fit()}
 function fit(){let w=m?390:Math.max(P.width,1080),box=$('work');factor=zoom||Math.min(1,(box.clientWidth-parseFloat(getComputedStyle(box).padding)*2-2)/w);frame.width=w;let h=Math.max(doc.body.firstElementChild.offsetHeight,doc.body.scrollHeight);frame.height=h;frame.style.transform='scale('+factor+')';stage.style.cssText='width:'+w*factor+'px;height:'+h*factor+'px;overflow:hidden';$('size').textContent=w+' px';$('scale').textContent=Math.round(factor*100)+'%';$('pc').classList.toggle('on',!m);$('phone').classList.toggle('on',!!m)}
 const watch=new ResizeObserver(fit);new ResizeObserver(fit).observe($('work'))
@@ -311,7 +334,7 @@ if(selected>=0&&!document.body.classList.contains('full'))doc.querySelectorAll(l
 function more(){
 
 if(selected>=0&&!active(selected)){selected=-1;t=0;ui();return true}
-if(t===10)$('right').innerHTML='<h3>Добавить блок</h3><p>Новый блок появится в начале биографии. Включите «Двигать», чтобы перенести его.</p><div class=tiles>'+['Текст','Картинка','Фигура','Ссылка'].map((n,i)=>'<button onclick="add('+(i+1)+')">＋ '+n+'</button>').join('')+'</div>'
+if(t===10)$('right').innerHTML='<h3>Добавить блок</h3><p>Новый блок появится в начале биографии. Перетащите его в нужное место.</p><div class=tiles>'+['Текст','Картинка','Фигура','Ссылка'].map((n,i)=>'<button onclick="add('+(i+1)+')">＋ '+n+'</button>').join('')+'</div>'
 if(t===11)$('right').innerHTML='<h3>Слои</h3><input type=search placeholder="Найти слой" oninput="filterLayers(this.value)"><p>Выберите элемент для настройки.</p>'+layers.map(([n],i)=>active(i)?'<button class=layer onclick="focusLayer('+i+')">'+(val(i,'hidden')?'○ ':'')+n+(i>=start?' · '+opts['L'+i+'_kind'][val(i,'kind')]:'')+'</button>':'').reverse().join('')
 if(t===12)$('right').innerHTML='<h3>Проект</h3><p>Изменения сохраняются в этом браузере. Чтобы продолжить на другом устройстве, скачайте проект.</p><button onclick="download(0)">Скачать проект (.json)</button><button onclick="document.getElementById(&quot;file&quot;).click()">Открыть проект</button><button onclick="go(9)">Импорт CSS или HTML</button>'
 if(t===9)return editor();if(selected<0)return
@@ -320,30 +343,46 @@ $('right').innerHTML='<h3>'+layers[i][0]+'</h3><code>'+layers[i][1]+'</code>'+(i
 function resetLayer(){change(Object.fromEntries(Object.entries(fields11).map(([n,v])=>['L'+selected+'_'+n,v])))}
 function removeLayer(){let i=selected;selected=-1;t=0;change({['L'+i+'_kind']:0})}
 function locate(n){while(n&&n.matches){let i=layers.findIndex(([,s])=>n.matches(s));if(i>=0)return i;n=n.parentElement}return -1}
-function toggleMove(){if(P.mode)return say('Перемещение доступно в конструкторе');move=!move;$('move').textContent=move?'✓ Готово':'✥ Двигать';$('hint').textContent=move?'Перетащите элемент в макете и нажмите «Готово».':'Нажмите на элемент в макете, чтобы изменить его.';$('move').classList.toggle('on',move);doc.body.classList.toggle('move',move)}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#themes'))$('themes').open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('themes').open=false})
+function syncDrag(){doc.body.classList.toggle('editing',!P.mode&&!document.body.classList.contains('full'))}
+doc.addEventListener('dragstart',e=>{if(doc.body.classList.contains('editing'))e.preventDefault()})
 doc.addEventListener('pointerdown',e=>{
-if(P.mode||!move||document.body.classList.contains('full')||e.button!==0)return
+$('themes').open=false;suppress=false
+if(!doc.body.classList.contains('editing')||e.button!==0||!e.isPrimary||e.target.closest('summary'))return
 let i=locate(e.target);if(i<0)return
-e.preventDefault();let el=e.target.closest(layers[i][1]);el.setPointerCapture(e.pointerId)
-let p=m?'m':''
-drag={el,i,p,x:e.clientX,y:e.clientY,a:val(i,p+'x'),b:val(i,p+'y')}
+let el=e.target.closest(layers[i][1])
+if(e.pointerType==='touch'&&!el.hasAttribute('data-picked'))return
+if(e.pointerType==="mouse")e.preventDefault();el.setPointerCapture(e.pointerId);let p=m?'m':''
+drag={el,i,p,id:e.pointerId,x:e.clientX,y:e.clientY,a:val(i,p+'x'),b:val(i,p+'y')}
 })
-doc.addEventListener('pointermove',e=>{if(!drag)return
-let d=drag,c=x=>Math.max(-4000,Math.min(4000,Math.round(x)))
-d.u=c(d.a+e.clientX-d.x);d.v=c(d.b+e.clientY-d.y);d.el.style.translate=d.u+'px '+d.v+'px'})
-doc.addEventListener('pointerup',()=>{if(!drag)return
-let {i,p,u,v}=drag;drag=null;let k='L'+i+'_'+p
-if(u!==undefined)change({[k+'x']:u,[k+'y']:v});pick(i)})
-doc.addEventListener('pointercancel',()=>{drag=null;draw()})
-doc.addEventListener('click',e=>{if(P.mode){if(e.target.closest('a'))e.preventDefault();e.stopImmediatePropagation();return}if(document.body.classList.contains('full'))return
-let i=locate(e.target);if(i>=0&&!e.target.closest('summary')){e.stopImmediatePropagation();if(move||e.target.closest('a'))e.preventDefault();if(!move){pick(i);if(i>=start&&e.detail===2)document.querySelector("[data-k=L"+i+"_content]")?.select()}}},true)
-doc.head.insertAdjacentHTML('beforeend','<style>[data-picked]{outline:2px dashed #86e9d3!important;outline-offset:2px}.move *{cursor:move!important;touch-action:none;user-select:none}</style>')
-
+doc.addEventListener('pointermove',e=>{
+if(!drag||drag.id!==e.pointerId)return
+let d=drag,dx=e.clientX-d.x,dy=e.clientY-d.y,c=x=>Math.max(-4000,Math.min(4000,Math.round(x)))
+if(d.u===undefined){
+if(Math.hypot(dx,dy)*factor<4)return
+d.el.dataset.dragging=''
+}
+d.u=c(d.a+dx);d.v=c(d.b+dy);d.el.style.translate=d.u+'px '+d.v+'px'
+})
+doc.addEventListener('pointerup',e=>{
+if(!drag||drag.id!==e.pointerId)return
+let {i,p,u,v}=drag;drag=null;if(u===undefined)return
+suppress=true;selected=i;t=layers[i][2]
+let k='L'+i+'_'+p;change({[k+'x']:u,[k+'y']:v})
+})
+doc.addEventListener('pointercancel',()=>{if(drag){drag=null;draw()}})
+doc.addEventListener('click',e=>{
+if(suppress||P.mode){e.preventDefault();e.stopImmediatePropagation();suppress=false;return}
+if(document.body.classList.contains('full'))return
+let i=locate(e.target);if(i>=0&&!e.target.closest('summary')){e.stopImmediatePropagation();e.preventDefault();pick(i);if(i>=start&&e.detail===2)document.querySelector("[data-k=L"+i+"_content]")?.select()}
+},true)
+doc.head.insertAdjacentHTML('beforeend','<style>[data-picked]{outline:2px dashed #86e9d3!important;outline-offset:2px}.editing :is('+layers.map(l=>l[1]).join(',')+'){cursor:move;user-select:none}.editing [data-picked]{touch-action:none}.editing [data-dragging]{cursor:move;outline:2px solid #86e9d3!important;z-index:999999!important}</style>')
 function filterLayers(q){document.querySelectorAll('.layer').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q.toLowerCase()))}
 function finishPanel(){
 let r=$('right'),h=r.querySelector('h3')
 if(!h)return
-if(selected<0&&t===0)h.textContent='Шаблоны'
+if(selected<0&&t===0)h.textContent='Стиль профиля'
 h.insertAdjacentHTML('beforeend','<button title="Свернуть панель" onclick="panel(&quot;&quot;)">×</button>')
 let btn=(n,i)=>'<button class=back onclick="go('+i+')">'+n+'</button>',a=''
 if(selected>=0){
