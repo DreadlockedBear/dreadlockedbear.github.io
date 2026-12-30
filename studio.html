@@ -837,14 +837,15 @@ ${topRules(p,b,s,a,c)}
 .pp-uc-title {color:${c};font:800 ${p.title}px/1.1 ${opts.font[p.font]};white-space:normal;overflow:visible;letter-spacing:-.04em;margin:0 0 8px}
 .pp-uc-followers-count,.pp-uc-member-since {font-size:14px;color:${c}}
 .pp-uc-followers-count,.css-1aq5geu,.ps-contact,.ps-nav {display:flex;flex-wrap:wrap;gap:8px;justify-content:${center?'center':'flex-start'}}
-.css-3nlpdq {order:-1}
+.css-3nlpdq {order:-1;position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;translate:none!important;transform:none!important;float:none!important;clear:both;width:100%;max-width:100%;margin:12px 0 0!important;align-self:stretch;z-index:1}
+.css-1aq5geu {position:relative!important;inset:auto!important;translate:none!important;transform:none!important;float:none!important;width:100%;max-width:100%;min-width:0;display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-start;gap:8px;z-index:1}
 .profile-info-hstack {order:-2}
 .pp-uc-follow-button,.pp-uc-options-menu,.pp-fl-filter-button,.pp-pg-page-button,.pp-tabs-button,.react-select__control,.pp-fl-search-input {background:${s};border:0;border-radius:${r}px;color:${c};font:inherit;padding:8px 14px}
 .pp-uc-follow-button,.pp-tabs-button[aria-selected="true"],.pp-pg-page-button-active {background:${a};color:${b}}
 .pp-uc-follow-button[data-following="true"] {background:${s};color:${a}}
 .pp-uc-follow-text {color:inherit}
 .pp-uc-follow-button:hover,.pp-uc-options-menu:hover {outline:2px solid ${a}}
- .pp-uc-follow-button,.pp-uc-options-menu {position:relative;z-index:90}
+ .pp-uc-follow-button,.pp-uc-options-menu {position:relative;z-index:1}
 .pp-uc-options-menu-list,.chakra-menu__menu-list {z-index:99999;background:${s};color:${c}}
 [role="menu"],[data-popper-placement],.chakra-portal {z-index:2147483647}
 /* About me */
