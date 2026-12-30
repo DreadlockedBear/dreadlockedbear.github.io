@@ -536,7 +536,8 @@ function layout28(i){
  put(page+'::before','grid-area:auto;position:absolute;inset:0;max-width:100%;pointer-events:none')
  put(page+'::after','grid-area:auto;position:absolute;inset:0;max-width:100%;pointer-events:none')
  put(author,reset+';'+grid+';grid-area:author;grid-template-areas:"who" "actions" "bio";gap:14px;padding:0;overflow:visible;container-type:inline-size')
- put(author+' :is(.profile-info-wrapper-box,.profile-info-stack,.custom-layout-overlay,.css-3nlpdq)',wrap)
+ put(author+' :is(.profile-info-wrapper-box,.profile-info-stack,.custom-layout-overlay)',wrap)
+ put(author+' .css-3nlpdq',reset+';display:block;grid-area:actions;width:100%;max-width:100%;margin:0;padding:0;align-self:stretch;z-index:1')
  put('.profile-info-hstack',reset+';'+rows+';grid-area:who;padding:0;flex-direction:'+(i===0?'row':'column'))
  put('.profile-info-stack-inner',reset+';'+rows+';flex:1 1 auto;overflow-wrap:anywhere')
  put('.profile-info-stack-inner-flex',reset+';'+rows)
@@ -544,7 +545,7 @@ function layout28(i){
  put('.pp-uc-avatar','width:100%;height:100%;object-fit:cover;object-position:50% 20%')
  put(author+' :is(.pp-uc-title,.pp-uc-member-since,.pp-uc-followers-count,.profile-badges)',reset+';width:auto;overflow-wrap:anywhere;white-space:normal;text-align:center')
  put('.pp-uc-title::before','position:relative;inset:auto;transform:none;white-space:normal;overflow-wrap:anywhere;font-size:clamp(22px,10cqi,52px);line-height:1.1;letter-spacing:.03em')
- put(author+' .css-1aq5geu',reset+';'+rows+';grid-area:actions')
+ put(author+' .css-1aq5geu',reset+';'+rows+';display:flex;grid-area:auto;width:100%;max-width:100%;min-width:0;justify-content:center;flex-flow:row wrap;align-items:center;gap:10px')
  put(author+' :is(.pp-uc-follow-button,.pp-uc-options-menu)',reset+';width:auto;min-height:38px;flex:none;pointer-events:auto;z-index:3')
  put(bio,reset+';'+grid+';grid-area:bio;gap:16px;padding:0;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere')
  // Reflow sections independently of the original viewport. Leave internal controls and disclosures intact.
@@ -837,7 +838,7 @@ ${topRules(p,b,s,a,c)}
 .pp-uc-title {color:${c};font:800 ${p.title}px/1.1 ${opts.font[p.font]};white-space:normal;overflow:visible;letter-spacing:-.04em;margin:0 0 8px}
 .pp-uc-followers-count,.pp-uc-member-since {font-size:14px;color:${c}}
 .pp-uc-followers-count,.css-1aq5geu,.ps-contact,.ps-nav {display:flex;flex-wrap:wrap;gap:8px;justify-content:${center?'center':'flex-start'}}
-.css-3nlpdq {order:-1;position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;translate:none!important;transform:none!important;float:none!important;clear:both;width:100%;max-width:100%;margin:12px 0 0!important;align-self:stretch;z-index:1}
+.css-3nlpdq {display:block!important;order:0;grid-area:actions;position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;translate:none!important;transform:none!important;float:none!important;clear:both;width:100%;max-width:100%;margin:12px 0 0!important;align-self:stretch;z-index:1}
 .css-1aq5geu {position:relative!important;inset:auto!important;translate:none!important;transform:none!important;float:none!important;width:100%;max-width:100%;min-width:0;display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-start;gap:8px;z-index:1}
 .profile-info-hstack {order:-2}
 .pp-uc-follow-button,.pp-uc-options-menu,.pp-fl-filter-button,.pp-pg-page-button,.pp-tabs-button,.react-select__control,.pp-fl-search-input {background:${s};border:0;border-radius:${r}px;color:${c};font:inherit;padding:8px 14px}
