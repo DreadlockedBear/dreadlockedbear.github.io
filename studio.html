@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 30 · JanitorAI</title>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 31 · JanitorAI</title>
 <style>
 #rows .entry21{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding:6px 10px}
 body.import21 #resetAll{display:none}
@@ -205,7 +205,7 @@ header{overflow-x:auto}header button{white-space:nowrap;flex-shrink:0}
 }
 </style>
 <div id=toast role=status></div><input hidden type=file id=cssFile accept=".css,.txt,.html,.htm">
-<header><div id=logo></div><strong>Подсобка 30</strong><details id=themes><summary>Шаблоны</summary><div id=choices></div></details><button onclick="go(12)">Проект</button><button id=resetAll onclick="resetTemplate()">Сбросить до шаблона</button><output id=status></output><i></i><button title="Отменить" id=undo onclick="step(0)">↶</button><button title="Повторить" id=redo onclick="step(1)">↷</button><button id=view onclick="preview()">Просмотр</button><button class=pink onclick="go(7)">Получить код</button></header>
+<header><div id=logo></div><strong>Подсобка 31</strong><details id=themes><summary>Шаблоны</summary><div id=choices></div></details><button onclick="go(12)">Проект</button><button id=resetAll onclick="resetTemplate()">Сбросить до шаблона</button><output id=status></output><i></i><button title="Отменить" id=undo onclick="step(0)">↶</button><button title="Повторить" id=redo onclick="step(1)">↷</button><button id=view onclick="preview()">Просмотр</button><button class=pink onclick="go(7)">Получить код</button></header>
 <main><div id=tree hidden><div class=treehead>Слои<button onclick="closeTree()" title="Свернуть слои">×</button></div><div class=bar><input type=search id=findLayer placeholder="Поиск слоёв" aria-label="Поиск слоёв"></div><div id=rows></div></div><section><nav><button id=pc onclick="device(0)">ПК</button><button id=phone onclick="device(1)">Телефон</button><select id=width22 aria-label="Ширина макета" style="width:74px;background:#292436;color:white;border:0;padding:5px" onchange="if(m)phone22=+value;else desktop22=+value;zoom=0;fit()"></select><button hidden id=bad22 title="Показать недоступную картинку"></button><span id=size></span><i></i><button onclick="zoom=Math.max(.2,factor-.1);fit()">−</button><span id=scale></span><button onclick="zoom=factor+.1;fit()">＋</button><button onclick="zoom=0;fit()">Вписать</button><button id=home24 onclick="home24()" title="К началу макета">↑ Наверх</button></nav><div id=hint>Нажмите на элемент · Тяните за маркеры для изменения размера · Shift + ЛКМ · группа, ПКМ · меню</div><div id=work><div id=stage><iframe id=frame title="Макет JanitorAI" sandbox="allow-same-origin"></iframe></div></div><div id=path></div></section><aside id=right></aside></main>
 <footer id=tools><button id=layersBtn onclick="toggleTree()">Слои</button><button onclick="go(15)">Разделы</button><button class=pink onclick="go(10)">＋ Добавить</button><button onclick="go(9)">CSS</button><button id=props onclick="inspect()">Свойства</button></footer><div id=pop hidden></div><div id=handles hidden><b data-edge="x"></b><b data-edge="y"></b><b data-edge="xy"></b><output></output></div><input id=file type=file accept=".json" hidden>
 <script>
@@ -726,7 +726,7 @@ function locate(n){while(n&&n.matches){let i=layers.findIndex(([,s])=>n.matches(
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#themes'))$('themes').open=false})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('themes').open=false})
 function syncDrag(){doc.body.dataset.axis=P.flow?'x':P.scrollBox?'y':'page';doc.body.classList.toggle('editing',!P.mode&&!document.body.classList.contains('full'))}
-doc.addEventListener('dragstart',e=>{if(doc.body.classList.contains('editing'))e.preventDefault()})
+doc.addEventListener('dragstart',e=>{if(doc.body.classList.contains('editing')||P.mode&&!document.body.classList.contains('full'))e.preventDefault()})
 let multi30=[],clip30=null,move30=null,ignore30=false
 const primary30=()=>P.mode?targetKey:selected
 const keys30=()=>multi30.length&&multi30.includes(primary30())?multi30:[primary30()].filter(k=>k!==''&&k!==-1)
@@ -840,10 +840,11 @@ function act30(op){
 }
 function menu30(e,frameClick){
  if(document.body.classList.contains('full'))return
- let k=frameClick?key30(e.target):row30(e.target)
+ let k=frameClick?key30(hit31(e)):row30(e.target)
  if(k==null)return
  e.preventDefault()
  let b=frame.getBoundingClientRect(),x=frameClick?b.left+e.clientX*factor:e.clientX,y=frameClick?b.top+e.clientY*factor:e.clientY
+ if(frameClick&&P.mode&&targetKey&&e.target.closest(targetKey))k=targetKey
  if(frameClick&&keys30().length>1)k=keys30().find(id=>e.target.closest(sel30(id)))??k
  if(!keys30().includes(k))select30([k])
  let a=keys30(),pop=$('pop'),all=a.every(own30)
@@ -875,7 +876,7 @@ for(let d of [doc,document]){
  if(document.body.classList.contains('full')||e.target.isContentEditable)return
  if(d===doc&&ignore30){ignore30=false;e.preventDefault();e.stopImmediatePropagation();return}
  if(d!==doc&&!e.target.closest('#rows'))return
- let k=d===doc?key30(e.target):row30(e.target)
+ let k=d===doc?key30(hit31(e)):row30(e.target)
  if(k==null){if(d===doc&&!e.target.closest('summary'))select30([]);return}
  if(e.shiftKey){e.preventDefault();e.stopImmediatePropagation();let a=keys30();select30(a.includes(k)?a.filter(x=>x!==k):[...a,k])}
  else multi30=[]
@@ -885,7 +886,7 @@ for(let d of [doc,document]){
  let ctrl=e.ctrlKey||e.metaKey,op=e.key==='Escape'?'esc':e.key==='Delete'?'del':ctrl?({KeyD:'dup',KeyZ:e.shiftKey?'redo':'undo',KeyY:'redo',...(e.shiftKey?{KeyC:'copy',KeyV:'paste'}:{})})[e.code]:null
  if(!op||(!keys30().length&&!['esc','undo','redo'].includes(op)))return
  e.preventDefault();e.stopImmediatePropagation();$('pop').hidden=true
- if(op==='esc')select30([])
+ if(op==='esc'){cancel31();if(resize){$('handles').onpointercancel();return}select30([])}
  else if(op==='undo'||op==='redo')step(op==='redo')
  else if(!e.repeat)act30(op)
  },true)
@@ -893,7 +894,7 @@ for(let d of [doc,document]){
 doc.addEventListener('pointerdown',e=>{
  if(e.button!==0||document.body.classList.contains('full')||e.target.isContentEditable)return
  ignore30=false
- let k=key30(e.target),a=keys30()
+ let k=key30(hit31(e)),a=keys30();if(P.mode&&a.length>1)k=a.find(id=>e.target.closest(id))??k
  if(k==null)return
  if(e.shiftKey||locked30(k)){e.stopImmediatePropagation();return}
  if(a.length<2||!a.includes(k))return
@@ -908,7 +909,7 @@ doc.addEventListener('pointermove',e=>{
  let d=move30;if(!d||!e.buttons)return
  let dx=e.clientX-d.x,dy=e.clientY-d.y
  if(!d.moved&&Math.hypot(dx,dy)<4)return
- d.moved=true
+ d.moved=true;queueHandles()
  for(let r of d.rows){
  let clamp=v=>Math.max(-4000,Math.min(4000,Math.round(v)))
  r.u=clamp(r.x+dx);r.v=clamp(r.y+dy)
@@ -924,7 +925,7 @@ doc.addEventListener('pointerup',()=>{
  if(P.mode)s=patch30(s,r.id,'translate',r.u+'px '+r.v+'px',m)
  else{let key='L'+r.id+'_'+d.p;out[key+'x']=r.u;out[key+'y']=r.v}
  }
- change(P.mode?{source:s}:out)
+ if(P.mode)geometry31(s);else change(out)
 },true)
 doc.addEventListener('pointerdown',e=>{
 $('themes').open=false;suppress=false
@@ -979,7 +980,7 @@ doc.addEventListener('pointercancel',()=>{if(drag){drag=null;draw()}})
 doc.addEventListener('click',e=>{
 if(e.target.isContentEditable)return
 if(P.mode){if(document.body.classList.contains('full'))return
-let key=find21(e.target);if(!e.target.closest('summary'))e.preventDefault()
+let key=find21(hit31(e));if(!e.target.closest('summary'))e.preventDefault()
 e.stopImmediatePropagation();if(!skipImportClick&&key)show21(key);skipImportClick=false;return}
 if(suppress){e.preventDefault();e.stopImmediatePropagation();suppress=false;return}
 if(document.body.classList.contains('full'))return
@@ -1193,7 +1194,7 @@ return el
 function positionHandles(){
 let h=$('handles'),el=targetEl()
 h.hidden=true
-if(!el||(!P.mode&&val(selected,'locked'))||!el.getClientRects().length||document.body.classList.contains('full')||el.isContentEditable)return
+if(!el||(P.mode&&locked30(targetKey))||(!P.mode&&val(selected,'locked'))||!el.getClientRects().length||document.body.classList.contains('full')||el.isContentEditable)return
 let b=el.getBoundingClientRect(),f=frame.getBoundingClientRect(),w=$('work').getBoundingClientRect(),x=f.left+b.left*factor,y=f.top+b.top*factor
 let width=b.width*factor,height=b.height*factor
 if(P.mode){
@@ -1216,22 +1217,28 @@ $('handles').onpointerdown=e=>{
 let edge=e.target.dataset.edge;if(!edge||e.button!==0)return
 let el=targetEl();if(!el)return
 e.preventDefault();e.target.setPointerCapture(e.pointerId)
-resize={edge,id:e.pointerId,x:e.clientX,y:e.clientY,w:el.offsetWidth,h:el.offsetHeight,base:P,key:'L'+selected+'_'+(m?'m':''),scale:factor,cap:selected===15||selected===16?Math.ceil(parseFloat(doc.defaultView.getComputedStyle(el.closest(".profile-character-card-stack")).gridTemplateColumns.split(" ").at(selected===15&&P.card===3&&el.closest(".pp-cc-wrapper").clientWidth>=300?-2:-1))):0}
+resize={el,original:el.style.cssText,edge,id:e.pointerId,x:e.clientX,y:e.clientY,w:el.offsetWidth,h:el.offsetHeight,base:P,key:'L'+selected+'_'+(m?'m':''),scale:factor,cap:selected===15||selected===16?Math.ceil(parseFloat(doc.defaultView.getComputedStyle(el.closest(".profile-character-card-stack")).gridTemplateColumns.split(" ").at(selected===15&&P.card===3&&el.closest(".pp-cc-wrapper").clientWidth>=300?-2:-1))):0}
 }
 $('handles').onpointermove=e=>{
 let d=resize;if(!d||d.id!==e.pointerId)return
 if(d.base.mode){
  let dx=e.clientX-d.x,dy=e.clientY-d.y
- if(!d.patch&&Math.hypot(dx,dy)<3)return
- let source=d.base.source
+ if(!d.dims&&Math.hypot(dx,dy)<3)return
+ if(!d.dims){
+ d.dims={}
+ d.el.style.setProperty('transition','none','important')
+ d.el.style.setProperty('box-sizing','border-box','important')
+ if(getComputedStyle(d.el).display==='inline')d.el.style.setProperty('display','inline-block','important')
+ }
  for(let [axis,prop,v] of [['x','width',d.w+dx/d.scale],['y','height',d.h+dy/d.scale]]){
  if(!d.edge.includes(axis))continue
  let px=Math.max(1,Math.round(v))
- source=patch21(source,prop,px+'px')
+ d.dims[prop]=px+'px'
+ for(let pre of ['','min-','max-'])d.el.style.setProperty(pre+prop,d.dims[prop],'important')
  let input=$('right').querySelector('[data-prop21="'+prop+'"]')
  if(input)input.value=px
  }
- d.patch={source};doc.getElementById('theme').textContent=safeCSS(source);queueHandles();return
+ queueHandles();return
 }
 let patch={},size=(v,min,max)=>Math.max(min,Math.min(max,Math.round(v)))
 if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<4&&!d.patch)return
@@ -1245,7 +1252,15 @@ d.patch=patch;P={...d.base,...patch};doc.getElementById('theme').textContent=css
 }
 $('handles').onpointerup=e=>{
 let d=resize;if(!d||d.id!==e.pointerId)return
-resize=null;P=d.base;if(d.patch)change(d.patch);queueHandles()
+resize=null
+if(d.base.mode){
+ if(!d.dims)return
+ d.el.style.cssText=d.original
+ let source=d.base.source
+ for(let [prop,value] of Object.entries(d.dims))source=patch21(source,prop,value)
+ geometry31(source);return
+}
+P=d.base;if(d.patch)change(d.patch);queueHandles()
 }
 $('handles').onpointercancel=()=>{if(resize){P=resize.base;resize=null;draw();ui()}}
 let desktop22=1600,phone22=390
@@ -1387,7 +1402,7 @@ function edit21(key,value){
  else node.childNodes[+key].textContent=value
  change({markup:a.innerHTML},targetKey+key)
 }
-function coords21(el){let parts=getComputedStyle(el).translate.split(' ');return [0,1].map(i=>parseFloat(parts[i])||0)}
+function coords21(el){let parts=getComputedStyle(el).translate.split(' ');return [0,1].map(i=>(parseFloat(parts[i])||0)*(parts[i]?.endsWith('%')?(i?el.offsetHeight:el.offsetWidth)/100:1))}
 const listKey23='.pp-cc-list-container'
 function openList23(){show21(listKey23,true)}
 function settings23(){
@@ -1469,28 +1484,80 @@ $('right').addEventListener('input',e=>{
  if(k==='x'||k==='y')return move21(...['x','y'].map(s=>+$('right').querySelector('[data-prop21="'+s+'"]').value))
  set21(k,n.value+(n.dataset.unit||''))
 })
+// Keep the imported DOM (images, disclosure state, scroll position) alive during geometry edits.
+function geometry31(source){
+ if(source!==P.source){
+ past.push(P);if(past.length>80)past.shift()
+ future=[];last='';P={...P,source};save()
+ doc.getElementById('theme').textContent=css()
+ $('undo').disabled=false;$('redo').disabled=true
+ }
+ highlight();ui();queueHandles()
+}
+function hit31(e){
+ let top=e.target
+ if(!P.mode||!top?.matches)return top
+ for(let n of doc.elementsFromPoint(e.clientX,e.clientY)){
+ if(!n.closest('.pp-uc-about-me'))break
+ let cs=getComputedStyle(n)
+ if(n.childElementCount&&['grid','flex'].includes(cs.display)&&cs.backgroundImage==='none'&&cs.backgroundColor==='rgba(0, 0, 0, 0)'&&!Array.from(n.childNodes).some(c=>c.nodeType===3&&c.textContent.trim()))continue
+ if(top.contains(n)||n.contains(top))break
+ return n
+ }
+ return top
+}
+function dragKey31(e){
+ let node=hit31(e),hit=find21(node)
+ if(!targetKey||!hit)return hit
+ let n=targetEl(),b=n?.getBoundingClientRect()
+ if(!b)return hit
+ let inside=e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom
+ if(inside&&own30(targetKey)&&n!==doc.querySelector(".pp-uc-about-me"))return targetKey
+ // Never move a whole enclosing layout by missing a handle.
+ if(hit!==targetKey&&node.closest(hit)?.contains(n))return ''
+ return hit
+}
+function cancel31(){
+ let d=movingImport;movingImport=null
+ if(d?.pos){d.el.style.cssText=d.original;queueHandles()}
+ if(d?.el.hasPointerCapture(d.id))d.el.releasePointerCapture(d.id)
+}
 doc.addEventListener('pointerdown',e=>{
- if(!P.mode||document.body.classList.contains('full')||e.button!==0)return
- skipImportClick=false
- let key=find21(e.target);if(!key)return
+ if(!P.mode||document.body.classList.contains('full')||e.button!==0||!e.isPrimary)return
+ cancel31();skipImportClick=false
+ let key=dragKey31(e);if(!key||locked30(key)){if(e.pointerType==='mouse')e.preventDefault();return}
  let l=e.target.closest('.pp-cc-list-container')
  if(l&&l.scrollWidth>l.clientWidth+1&&(e.pointerType==='touch'||e.clientY>=l.getBoundingClientRect().bottom-16))return
- let el=e.target.closest(key)
- movingImport={key,el,id:e.pointerId,x:e.clientX,y:e.clientY,base:coords21(el)}
+ let el=hit31(e).closest(key)||targetEl()
+ if(!el)return
+ movingImport={key,el,id:e.pointerId,x:e.clientX,y:e.clientY,base:coords21(el),original:el.style.cssText}
  if(e.pointerType==='mouse')e.preventDefault()
 },true)
 doc.addEventListener('pointermove',e=>{
- let d=movingImport;if(!d||d.id!==e.pointerId||!e.buttons)return
+ let d=movingImport;if(!d||d.id!==e.pointerId)return
+ if(!(e.buttons&1))return cancel31()
  let x=e.clientX-d.x,y=e.clientY-d.y
- if(!d.pos&&Math.hypot(x,y)<5)return
- d.pos=[d.base[0]+x,d.base[1]+y];d.el.style.setProperty('translate',d.pos.map(n=>n+'px').join(' '),'important')
+ if(!d.pos){
+ if(Math.hypot(x,y)*factor<4)return
+ d.el.setPointerCapture(d.id)
+ targetKey=d.key;multi30=[];highlight()
+ d.el.style.setProperty('transition','none','important')
+ if(getComputedStyle(d.el).display==='inline')d.el.style.setProperty('display','inline-block','important')
+ }
+ d.pos=[Math.round(d.base[0]+x),Math.round(d.base[1]+y)]
+ d.el.style.setProperty('translate',d.pos.map(n=>n+'px').join(' '),'important')
+ queueHandles()
 },true)
-doc.addEventListener('pointerup',()=>{
- let d=movingImport;movingImport=null;if(!d?.pos)return
- targetKey=d.key;skipImportClick=true;move21(...d.pos);show21(d.key)
+doc.addEventListener('pointerup',e=>{
+ let d=movingImport;if(!d||d.id!==e.pointerId)return
+ movingImport=null;if(!d.pos)return
+ targetKey=d.key;skipImportClick=true;ignore30=true;t=15
+ d.el.style.cssText=d.original
+ geometry31(patch21(P.source,'translate',d.pos.map(v=>v+'px').join(' ')))
 },true)
-doc.addEventListener('pointercancel',()=>{if(movingImport?.pos)draw();movingImport=null})
-
+doc.addEventListener('pointercancel',cancel31)
+doc.addEventListener('lostpointercapture',e=>{if(movingImport?.id===e.pointerId)cancel31()})
+doc.defaultView.addEventListener('blur',cancel31)
 t=15;ui();draw();if(narrow())panel('')
 matchMedia('(max-width:850px)').addEventListener('change',()=>{if(narrow()&&treeOpen)closeTree();fit()})
 </script></html>
