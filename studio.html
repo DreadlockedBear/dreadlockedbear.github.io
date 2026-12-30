@@ -1,4 +1,10 @@
 <!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 33 · JanitorAI</title>
+<script>
+function bearEvent(path){
+ try { window.goatcounter?.count?.({path,title:path,event:true}) } catch {}
+}
+</script>
+<script async data-goatcounter="https://dreadybear.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 <style>
 #rows .entry21{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding:6px 10px}
 body.import21 #resetAll{display:none}
@@ -658,7 +664,7 @@ function layout28(i){
  if(source!==P.source){targetKey='';multi30=[];change({source});home24()}
  say(i<0?'Шаблон снят':'Применён шаблон «'+presets[i][0]+'» · Отмена ↶')
 }
-function apply(i){$('themes').open=false;if(P.mode)return layout28(i);let v=Object.fromEntries(fields.map((k,j)=>[k,presets[i][j+2]]));if(!savedLayout)pinLayout()
+function apply(i){if(presets[i])bearEvent('studio/template/'+presets[i][0]);$('themes').open=false;if(P.mode)return layout28(i);let v=Object.fromEntries(fields.map((k,j)=>[k,presets[i][j+2]]));if(!savedLayout)pinLayout()
 for(let k of positionKeys)if(+k.split('_')[0].slice(1)<start)v[k]=0
 Object.assign(v,{preset:i,pile:0,below:0,byline:0,swapRows:0,L11_w:0,L11_mw:0,L12_w:0,L12_mw:0,L12_h:0,L12_mh:0,place:v.card===1?0:1,offset:0,scrollBox:0,listWidth:100,align:1})
 change(v);choose(2);$('work').scrollTop=0}
@@ -883,7 +889,7 @@ function loadCSS(raw){
  if(/<\s*(?:script|iframe|object|embed|html|body|head|!doctype)\b/i.test(html)&&parts.length)return say('Вставьте только About Me или CSS, без полной страницы и скриптов')
  local26.clear();targetKey='';selected=-1;t=15;treeOpen=!narrow();$('findLayer').value=''
  change({mode:1,source:parts.length?parts.join('\n/* --- Studio: style --- */\n'):raw,markup:parts.length?html.trim():''})
- panel(narrow()?'':'right');doc.documentElement.scrollTop=0;$('work').scrollTop=0;say('Выберите элемент в макете или в слоях')
+ bearEvent('studio/import-css');panel(narrow()?'':'right');doc.documentElement.scrollTop=0;$('work').scrollTop=0;say('Выберите элемент в макете или в слоях')
 }
 $('cssFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{loadCSS(await file.text())}catch{say('Ошибка чтения файла')}e.target.value=''}
 function editor(){
@@ -892,7 +898,7 @@ function editor(){
  if(P.mode)$('right').insertAdjacentHTML('afterbegin','<button onclick="go(15)">← Редактировать визуально</button>')
  $('right').querySelector('[data-k='+k+']').spellcheck=false
 }
-function saveCSS(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([css()],{type:'text/css;charset=utf-8'}));a.download='profile.css';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function saveCSS(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([css()],{type:'text/css;charset=utf-8'}));a.download='profile.css';a.click();bearEvent('studio/download-css');setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 
 function sample(i){let tag=i%2&&slug()?slug():'story'
 return `<div class=pp-cc-wrapper><div class=profile-character-card-stack><a class=profile-character-card-stack-link-component href="#"><div class=profile-character-card-stack-link-component-box><div class=pp-cc-name>Bot ${String(i+1).padStart(2,'0')}</div></div><div class=profile-character-card-stats-box><div class=pp-cc-ribbon><div class=pp-cc-ribbon-wrap><div class=pp-cc-chats><span class=pp-cc-chats-count>◌ ${12+i}k</span></div></div></div></div><div class=profile-character-card-avatar-aspect-ratio>${img(art[i%4],'pp-cc-avatar')}</div></a><a class=profile-character-card-creator-name-link><span class=pp-cc-creator-name>${esc(P.nick)}</span></a><div class=profile-character-card-description-box><div class=pp-cc-description>${['The train stops at a station missing from every map. Someone on the platform knows your name. You have one minute to decide whether to get off.','One last delivery before sunrise.','A radio host picks up a call from tomorrow.'][i%3]}</div></div><div class=pp-cc-star-line><img class=pp-cc-star width=18 src="${icon('★')}"></div><div class=pp-cc-tags><ul><li class=pp-cc-tags-wrap><span class="pp-cc-tags-item pp-tag-limitless">Limitless</span></li><li class=pp-cc-tags-wrap-custom><a><span class="pp-cc-tags-item pp-cc-tags-custom pp-tag-${tag}">#${tag}</span></a></li></ul></div><div class=profile-character-card-box><p class=pp-cc-tokens-count>840 tokens</p></div></div></div>`}
@@ -919,7 +925,7 @@ function home24(){
 }
 function fit(){queueHandles();let w=P.mode?(m?phone22:desktop22):m?390:Math.max(P.width,1080),box=$('work');factor=zoom||Math.min(1,(box.clientWidth-parseFloat(getComputedStyle(box).padding)*2-2)/w);frame.width=w;let h=Math.ceil(Math.max(doc.body.firstElementChild.offsetHeight,doc.body.firstElementChild.scrollHeight));if(P.mode)h=m?844:Math.max(780,Math.round(w*.625),zoom?0:Math.floor((box.clientHeight-40)/factor));frame.height=h;$('width22').hidden=!P.mode;$('size').hidden=!!P.mode;viewport22();frame.style.transform='scale('+factor+')';stage.style.cssText='width:'+w*factor+'px;height:'+h*factor+'px;overflow:clip';$('size').textContent=w+' px';$('scale').textContent=Math.round(factor*100)+'%';$('pc').classList.toggle('on',!m);$('phone').classList.toggle('on',!!m)}
 const watch=new ResizeObserver(fit);new ResizeObserver(fit).observe($('work'))
-function download(code){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code?result():pack()],{type:'text/plain;charset=utf-8'}));a.download=code?'JanitorAI.txt':'Studio-28.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function download(code){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code?result():pack()],{type:'text/plain;charset=utf-8'}));a.download=code?'JanitorAI.txt':'Studio-28.json';a.click();bearEvent(code?'studio/download-html':'studio/download-project');setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 async function copyCode(only=0){
  const text=only?css():result(),old=document.activeElement,tmp=document.createElement('textarea')
  tmp.value=text;tmp.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';document.body.append(tmp);tmp.focus();tmp.select()
@@ -927,10 +933,10 @@ async function copyCode(only=0){
  try{ok=document.execCommand('copy')}catch{}
  tmp.remove();old?.focus({preventScroll:true})
  if(!ok)try{await navigator.clipboard.writeText(text);ok=true}catch{}
- if(ok)return say(only?'✓ CSS скопирован':'✓ Код для About Me скопирован')
+ if(ok)bearEvent(only?'studio/copy-css':'studio/copy-html');if(ok)return say(only?'✓ CSS скопирован':'✓ Код для About Me скопирован')
  go(7);$('out').value=text;$('out').select();say('Браузер запретил копирование. Нажмите Ctrl+C или ⌘C')
 }
-$('file').onchange=async e=>{try{let loaded=clean(JSON.parse(await e.target.files[0].text()));savedLayout=null;try{localStorage.removeItem(key+".layout")}catch{}change(loaded);go(loaded.mode?15:0)}catch{alert('Нужен проект Studio 10–21 в формате JSON')}e.target.value=''}
+$('file').onchange=async e=>{try{let loaded=clean(JSON.parse(await e.target.files[0].text()));savedLayout=null;try{localStorage.removeItem(key+".layout")}catch{}change(loaded);bearEvent('studio/import-project');go(loaded.mode?15:0)}catch{alert('Нужен проект Studio 10–21 в формате JSON')}e.target.value=''}
 onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&!e.target.matches('input,textarea')&&['KeyZ','KeyY'].includes(e.code)){e.preventDefault();step(e.shiftKey||e.code==='KeyY')}}
 function add(k){
 let i=layers.findIndex((_,i)=>!active(i));if(i<0)return alert('Все 16 мест заняты')
