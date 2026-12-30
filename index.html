@@ -1,5 +1,11 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DreadyBear • Ночная смена — CSS для Janitor AI</title>
+<script>
+function bearEvent(path){
+ try { window.goatcounter?.count?.({path,title:path,event:true}) } catch {}
+}
+</script>
+<script async data-goatcounter="https://dreadybear.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#121020;color:#fff0d6;font:16px/1.45 monospace;color-scheme:dark}
@@ -91,10 +97,10 @@ function show(i){
  heading.textContent=i.name;statusText.textContent='';pre.textContent=i.css
  async function put(text){
  pre.textContent=text
- try{await navigator.clipboard.writeText(text);statusText.textContent='Скопировано ✓'}
+ try{await navigator.clipboard.writeText(text);bearEvent('catalog/copy/'+i.name);statusText.textContent='Скопировано ✓'}
  catch{getSelection().selectAllChildren(pre);statusText.textContent='Скопируй выделенный код вручную.'}}
  copy.onclick=()=>put(i.css);wrap.onclick=()=>put('<style>\n'+i.css+'\n</style>')
- save.onclick=()=>download(i.name+'.css',i.css);view.showModal()
+ save.onclick=()=>{download(i.name+'.css',i.css);bearEvent('catalog/download/'+i.name)};view.showModal();bearEvent('catalog/open/'+i.name)
 }
 function render(){
  tabs.replaceChildren();main.replaceChildren()
