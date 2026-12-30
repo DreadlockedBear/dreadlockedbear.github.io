@@ -1,8 +1,8 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 37 · JanitorAI</title><style>#stage{position:relative}#surface36{display:none}
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 38 · JanitorAI</title><style>#stage{position:relative}#surface36{display:none}
 @media(max-width:850px){body:not(.full) #surface36{display:block;position:absolute;inset:0;z-index:1;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 body:not(.full) #stage.manual36 #surface36{touch-action:pinch-zoom}
 body:not(.full) #frame{pointer-events:none}
-#scale:after{content:" · 37";color:#9debd4}}
+#scale:after{content:" · 38";color:#9debd4}}
 .info34{padding:10px;background:#29273a;color:#cddbe1;font-size:13px;line-height:1.45}.info34 button{margin-top:7px;width:100%}</style>
 <script>
 function bearEvent(path){
@@ -287,10 +287,38 @@ body.full header strong{display:block!important;margin-right:auto;font-size:15px
 }
 </style>
 <div id=toast role=status></div><input hidden type=file id=profile34 accept=".html,.htm,.txt"><input hidden type=file id=cssFile accept=".css,.txt,.html,.htm">
-<header><div id=logo></div><strong>Подсобка 37</strong><details id=themes><summary>Шаблоны</summary><div id=choices></div></details><button onclick="go(12)">Проект</button><button id=resetAll onclick="resetTemplate()">Сбросить до шаблона</button><output id=status></output><i></i><button title="Отменить" id=undo onclick="step(0)">↶</button><button title="Повторить" id=redo onclick="step(1)">↷</button><button id=view onclick="preview()">Просмотр</button><button class=pink onclick="go(7)">Получить код</button></header>
+<header><div id=logo></div><strong>Подсобка 38</strong><details id=themes><summary>Шаблоны</summary><div id=choices></div></details><button onclick="go(12)">Проект</button><button id=resetAll onclick="resetTemplate()">Сбросить до шаблона</button><output id=status></output><i></i><button title="Отменить" id=undo onclick="step(0)">↶</button><button title="Повторить" id=redo onclick="step(1)">↷</button><button id=view onclick="preview()">Просмотр</button><button class=pink onclick="go(7)">Получить код</button></header>
 <main><div id=tree hidden><div class=treehead>Слои<button onclick="closeTree()" title="Свернуть слои">×</button></div><div class=bar><input type=search id=findLayer placeholder="Поиск слоёв" aria-label="Поиск слоёв"></div><div id=rows></div></div><section><nav><button id=pc onclick="device(0)">ПК</button><button id=phone onclick="device(1)">Телефон</button><select id=width22 aria-label="Ширина макета" style="width:74px;background:#292436;color:white;border:0;padding:5px" onchange="if(m)phone22=+value;else desktop22=+value;zoom=0;fit()"></select><button hidden id=bad22 title="Показать недоступную картинку"></button><span id=size></span><i></i><button onclick="zoom=Math.max(.2,factor-.1);fit()">−</button><span id=scale></span><button onclick="zoom=factor+.1;fit()">＋</button><button onclick="zoom=0;fit()">Вписать</button><button id=home24 onclick="home24()" title="К началу макета">↑ Наверх</button></nav><div id=hint>Нажмите на элемент · Тяните за маркеры для изменения размера · Shift + ЛКМ · группа, ПКМ · меню</div><div id=work><div id=stage><iframe id=frame title="Макет JanitorAI" sandbox="allow-same-origin"></iframe></div></div><div id=touch32 hidden><button id=name32 title="Свойства слоя"></button><button id=group32>Группа</button><button id=move32>Двигать</button><button id=actions32 aria-label="Действия со слоем">•••</button><button id=clear32 aria-label="Снять выделение">×</button></div><div id=path></div></section><aside id=right></aside></main>
 <footer id=tools><button id=layersBtn onclick="toggleTree()">Слои</button><button onclick="go(15)">Разделы</button><button class=pink onclick="go(10)">＋ Добавить</button><button onclick="go(9)">CSS</button><button id=props onclick="inspect()">Свойства</button></footer><div id=pop hidden></div><div id=handles hidden><b data-edge="x"></b><b data-edge="y"></b><b data-edge="xy"></b><span id=pad32></span><output></output></div><input id=file type=file accept=".json" hidden>
-<script>
+<style>
+#wash38{box-sizing:border-box;width:min(940px,96vw);max-height:92dvh;overflow:auto;background:#181724;color:#f5eff7;border:1px solid #52455d;border-radius:20px;padding:clamp(12px,3vw,26px);font:14px/1.5 system-ui;text-align:left;overscroll-behavior:contain}
+#wash38::backdrop{background:#080710d9}
+#wash38 button{background:#302c40;border:1px solid #49445b;color:inherit;padding:9px 13px;border-radius:10px;font:600 13px system-ui;min-height:40px}
+#wash38 button:disabled{opacity:.42}
+#wash38 button.hot38{background:#ffacc8;color:#281a2a}
+#wash38 h2{margin:0;font:700 24px system-ui}
+#wash38 p{color:#c6bdd6;margin:8px 0 14px}
+#wash38 .bar38{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#wash38 textarea{box-sizing:border-box;display:block;width:100%;height:clamp(128px,24dvh,310px);resize:vertical;background:#100f19;border:1px solid #444054;border-radius:12px;padding:12px;color:#ece9fa;font:13px/1.55 monospace}
+#wash38 .pair38{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#wash38 label{display:block;color:#a6e7d8;font:600 13px system-ui}
+#wash38 input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:#ffa5be}
+#wash38 #report38{white-space:pre-line;color:#ffe1b9;overflow-wrap:anywhere}
+#wash38 #compare38{overflow:hidden;position:relative}
+#wash38 iframe{position:absolute;left:0;top:0;transform-origin:top left;border:0;background:#17161d}
+@media(max-width:620px){#wash38 .pair38{grid-template-columns:1fr}#wash38 textarea{font-size:16px;height:17dvh}#wash38 button{padding:7px 10px}}
+</style>
+<dialog id="wash38" aria-labelledby="washTitle38">
+<div class="bar38"><h2 id="washTitle38">Прачечная</h2><button style="margin-left:auto" onclick="document.getElementById('wash38').close()">Закрыть ×</button></div>
+<p>Загрузите CSS или код About Me. Оригинал остаётся слева или сверху. Проверка не меняет проект.</p>
+<div class="bar38"><button id="current38">Из редактора</button><button onclick="document.getElementById('file38').click()">Выбрать файл</button><input id="file38" type="file" hidden accept=".txt,.css,.html,.htm"><button id="backup38">Скачать оригинал</button></div>
+<div class="pair38"><label>Оригинал<textarea id="raw38" placeholder="Вставьте код сюда" spellcheck="false"></textarea></label><label>После очистки<textarea readonly id="out38" placeholder="Здесь появится результат"></textarea></label></div>
+<div class="bar38"><button class="hot38" id="run38">Отстирать</button><label><input id="prefix38" type="checkbox"> Проверить удаление html body перед классами</label></div>
+<div id="report38" role="status"></div>
+<details id="visual38" hidden><summary>Сравнить макеты</summary><div class="bar38"><button id="before38">До</button><button id="after38">После</button><button id="phone38">Телефон</button><button id="desk38">ПК</button></div><div id="compare38"></div></details>
+<p>Проверяем макет 390 и 1280 px. Наведение, анимации, загрузку картинок и поведение в JanitorAI проверяйте отдельно. Порядок правил сохраняется.</p>
+<div class="bar38"><button class="hot38" id="copy38" disabled>Скопировать для About Me</button><button id="use38" disabled>Открыть в редакторе</button></div>
+</dialog><script>
 const $=id=>document.getElementById(id),W=[1080,390],stage=$('stage'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const bear='<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#351d38" d="M2 3h9v3h10V3h9v11h2v12h-4v4H4v-4H0V14h2z"/><path fill="#cd795d" d="M4 5h5v6H4zm19 0h5v6h-5zM5 11h22v4h3v10h-4v3H6v-3H2V15h3z"/><path fill="#ff91ac" d="M7 5h4V2h10v3h4v5H7zM4 11h24v2H4z"/><path fill="#ffdfae" d="M10 20h12v6H10zM15 4h2v5h-2zm-2 2h6v1h-6z"/><path fill="#301b37" d="M6 16h6v2H6zm14 0h6v2h-6zm-6 5h4v2h-4zm1 2h2v2h-2z"/></svg>';
 $('logo').innerHTML=bear;
@@ -377,7 +405,7 @@ for(let k of newkeys)D[k]=0
 D.emptyText='Здесь пока тихо'
 D.overlap=48;limits.overlap=[0,110]
 names[13]='Верхняя панель';names[14]='Поиск ботов';names[15]='С чего начать';names[16]='Проверка'
-function applyClasses29(topOnly){
+function applyClasses29(topOnly,doc=frame.contentDocument){
  for(let [name,classes] of Object.entries({"profile-top-bar-flex-outer": "_header_1vqwy_1 profile-top-bar-flex-outer pp-top-bar-outer", "pp-top-bar-outer": "_header_1vqwy_1 profile-top-bar-flex-outer pp-top-bar-outer", "pp-top-bar": "_bar_1vqwy_7 pp-top-bar profile-top-bar pp-top-bar-inner", "profile-top-bar": "_bar_1vqwy_7 pp-top-bar profile-top-bar pp-top-bar-inner", "pp-top-bar-inner": "_bar_1vqwy_7 pp-top-bar profile-top-bar pp-top-bar-inner", "profile-top-box-flex-inner": "_left_1vqwy_23 profile-top-box-flex-inner pp-top-bar-left", "pp-top-bar-left": "_left_1vqwy_23 profile-top-box-flex-inner pp-top-bar-left", "profile-top-bar-logo-box": "_logoContainer_1vqwy_33 profile-top-bar-logo-box", "pp-top-bar-logo": "_compact_a2d0l_1 pp-top-bar-logo profile-top-bar-logo", "profile-top-bar-logo": "_compact_a2d0l_1 pp-top-bar-logo profile-top-bar-logo", "pp-top-bar-tabs": "_nav_85eqn_1 pp-top-bar-tabs", "profile-top-box-search-input-spacer-top": "_spacer_1vqwy_56 profile-top-box-search-input-spacer-top pp-top-bar-search-spacer-top", "pp-top-bar-search-spacer-top": "_spacer_1vqwy_56 profile-top-box-search-input-spacer-top pp-top-bar-search-spacer-top", "profile-top-bar-search-wrapper": "_searchInputContainer_1vqwy_39 profile-top-bar-search-wrapper", "profile-top-bar-search-box": "_container_15rvx_1 profile-top-bar-search-box pp-top-bar-search-box", "pp-top-bar-search-box": "_container_15rvx_1 profile-top-bar-search-box pp-top-bar-search-box", "pp-top-bar-search-form": "_form_d8bkw_169 pp-top-bar-search-form", "profile-top-bar-search-input-group": "_inputGroup_d8bkw_1 profile-top-bar-search-input-group pp-top-bar-search-input-group", "pp-top-bar-search-input-group": "_inputGroup_d8bkw_1 profile-top-bar-search-input-group pp-top-bar-search-input-group", "pp-top-bar-search-icon": "_leftElement_d8bkw_8 pp-top-bar-search-icon", "pp-top-bar-search": "_inputContainer_d8bkw_27 pp-top-bar-search profile-top-bar-search search-input pp-top-bar-search-input", "profile-top-bar-search": "_inputContainer_d8bkw_27 pp-top-bar-search profile-top-bar-search search-input pp-top-bar-search-input", "pp-top-bar-search-input": "_inputContainer_d8bkw_27 pp-top-bar-search profile-top-bar-search search-input pp-top-bar-search-input", "pp-top-bar-search-right": "_rightElement_d8bkw_75 pp-top-bar-search-right", "pp-top-bar-filter-button": "_filterButton_d8bkw_164 pp-top-bar-filter-button", "profile-top-box-search-input-spacer-bottom": "_spacer_1vqwy_56 profile-top-box-search-input-spacer-bottom pp-top-bar-search-spacer-bottom", "pp-top-bar-search-spacer-bottom": "_spacer_1vqwy_56 profile-top-box-search-input-spacer-bottom pp-top-bar-search-spacer-bottom", "pp-top-bar-right": "pp-top-bar-right _right_1vqwy_48", "pp-top-bar-create-char": "_createButton_1cj8a_23 pp-top-bar-create-char profile-top-bar-create-char glow-on-hover", "profile-top-bar-create-char": "_createButton_1cj8a_23 pp-top-bar-create-char profile-top-bar-create-char glow-on-hover", "pp-top-bar-notifications": "_notificationsContainer_ubrhm_2 pp-top-bar-notifications profile-top-bar-notifications", "profile-top-bar-notifications": "_notificationsContainer_ubrhm_2 pp-top-bar-notifications profile-top-bar-notifications", "pp-top-bar-notifications-button": "_notificationsButton_ubrhm_7 pp-top-bar-notifications-button profile-top-bar-notifications-button", "profile-top-bar-notifications-button": "_notificationsButton_ubrhm_7 pp-top-bar-notifications-button profile-top-bar-notifications-button", "pp-top-bar-notifications-icon": "_notificationIcon_ubrhm_31 pp-top-bar-notifications-icon profile-top-bar-notifications-icon", "profile-top-bar-notifications-icon": "_notificationIcon_ubrhm_31 pp-top-bar-notifications-icon profile-top-bar-notifications-icon", "pp-top-bar-notifications-badge": "_notificationsBadge_ubrhm_41 pp-top-bar-notifications-badge profile-top-bar-notifications-badge", "profile-top-bar-notifications-badge": "_notificationsBadge_ubrhm_41 pp-top-bar-notifications-badge profile-top-bar-notifications-badge", "pp-top-bar-app-menu": "chakra-button chakra-menu__menu-button pp-top-bar-app-menu profile-top-bar-app-menu _buttonDesktop_1ot59_61 css-rvct59", "profile-top-bar-app-menu": "chakra-button chakra-menu__menu-button pp-top-bar-app-menu profile-top-bar-app-menu _buttonDesktop_1ot59_61 css-rvct59", "profile-page-container": "chakra-stack profile-page-container _center_rta4k_2 css-14l6kwv", "pp-page-background": "pp-page-background profile-page-background _backgroundImage_1woac_27 css-kfhiin", "profile-page-background": "pp-page-background profile-page-background _backgroundImage_1woac_27 css-kfhiin", "profile-page-flex": "profile-page-flex _layout_1guh8_1 css-1wfbrwg", "pp-uc-background": "pp-uc-background profile-uc-background profile-uc-background-flex _card_107xt_1 css-1k0ajgq", "profile-uc-background": "pp-uc-background profile-uc-background profile-uc-background-flex _card_107xt_1 css-1k0ajgq", "profile-uc-background-flex": "pp-uc-background profile-uc-background profile-uc-background-flex _card_107xt_1 css-1k0ajgq", "profile-background-box-1": "profile-background-box-1 css-0", "profile-background-box-2": "profile-background-box-2 _tint_4bjuh_1 css-17kq3e7", "profile-background-box-3": "profile-background-box-3 _sheen_4bjuh_22 css-1u4wp4l", "profile-info-wrapper-box": "profile-info-wrapper-box _wrapper_107xt_31 css-15vqpxh", "profile-info-stack": "chakra-stack profile-info-stack _infoStack_4wbmy_1 css-8g8ihq", "profile-info-hstack": "chakra-stack profile-info-hstack _infoRow_4wbmy_7 css-1uodvt1", "pp-uc-avatar-container": "pp-uc-avatar-container profile-avatar-container _container_tmqo1_1 css-79elbk", "profile-avatar-container": "pp-uc-avatar-container profile-avatar-container _container_tmqo1_1 css-79elbk", "pp-uc-avatar": "chakra-avatar pp-uc-avatar profile-avatar _avatar_tmqo1_25 css-gj5rdz", "profile-avatar": "chakra-avatar pp-uc-avatar profile-avatar _avatar_tmqo1_25 css-gj5rdz", "profile-info-stack-inner": "chakra-stack profile-info-stack-inner _infoColumn_4wbmy_14 css-11jxqc6", "profile-info-stack-inner-flex": "profile-info-stack-inner-flex _titleRow_4wbmy_23 css-lbyqo2", "pp-uc-title": "chakra-heading pp-uc-title profile-title-heading _title_4wbmy_23 css-18242y1", "profile-title-heading": "chakra-heading pp-uc-title profile-title-heading _title_4wbmy_23 css-18242y1", "profile-janitor-plus-box": "profile-janitor-plus-box _badgeBox_4wbmy_51 css-17c2y77", "pp-uc-followers-count": "pp-uc-followers-count profile-followers-count _followers_4wbmy_61 css-tj1bag", "profile-followers-count": "pp-uc-followers-count profile-followers-count _followers_4wbmy_61 css-tj1bag", "pp-uc-member-since": "pp-uc-member-since profile-member-since-box _memberSince_4wbmy_69 css-16mo0z4", "profile-member-since-box": "pp-uc-member-since profile-member-since-box _memberSince_4wbmy_69 css-16mo0z4", "pp-uc-about-me": "pp-uc-about-me profile-about-me _aboutMe_1d653_2 css-p5wazl _alignedImages_1d653_47", "profile-about-me": "pp-uc-about-me profile-about-me _aboutMe_1d653_2 css-p5wazl _alignedImages_1d653_47", "css-3nlpdq": "_actions_4wbmy_227 css-3nlpdq", "css-1aq5geu": "chakra-stack _actionsRow_4wbmy_232 css-1aq5geu", "profile-page-container-flex-box": "profile-page-container-flex-box _content_1guh8_20 css-1747r9t", "profile-tabs-chakra-tabs": "chakra-tabs profile-tabs-chakra-tabs _tabs_1uckt_1 css-1bx5ylf", "pp-tabs-wrapper": "chakra-tabs__tablist pp-tabs-wrapper profile-tabs-wrapper _tabList_1uckt_13 css-vaypm2", "profile-tabs-wrapper": "chakra-tabs__tablist pp-tabs-wrapper profile-tabs-wrapper _tabList_1uckt_13 css-vaypm2", "pp-tabs-button": "chakra-tabs__tab pp-tabs-button profile-tabs-button _tab_1uckt_1 css-1nrqjj0", "profile-tabs-button": "chakra-tabs__tab pp-tabs-button profile-tabs-button _tab_1uckt_1 css-1nrqjj0", "pp-tabs-indicator": "chakra-tabs__tab-indicator pp-tabs-indicator profile-tabs-indicator _indicator_1uckt_105 css-h3ayx3", "profile-tabs-indicator": "chakra-tabs__tab-indicator pp-tabs-indicator profile-tabs-indicator _indicator_1uckt_105 css-h3ayx3", "pp-tabs-panels": "chakra-tabs__tab-panels pp-tabs-panels profile-tabs-panels _panels_1uckt_112 css-1eee8fp", "profile-tabs-panels": "chakra-tabs__tab-panels pp-tabs-panels profile-tabs-panels _panels_1uckt_112 css-1eee8fp", "profile-tab-panel": "chakra-tabs__tab-panel profile-tab-panel _panel_1uckt_112 css-1cfoi85", "characters-list-container-flex": "characters-list-container-flex _containerMd_1vh8e_9 css-1qft3au", "character-list-pagination-flex": "character-list-pagination-flex _paginationRow_ju1m6_1 css-m8ywhg", "character-list-pagination-box": "character-list-pagination-box _paginationBox_ju1m6_8 css-dh2zqo", "profile-filters-flex-outer": "profile-filters-flex-outer _outerColumn_1r2py_2 css-1cdqd3a", "profile-filters-flex-inner": "profile-filters-flex-inner _innerFirst_1r2py_16 css-sxixz4", "profile-filters-flex-inner-hassearchfilter": "profile-filters-flex-inner-hassearchfilter _search_1r2py_46 css-1wt31gl", "profile-character-search-input-group": "chakra-input__group profile-character-search-input-group _groupMd_12bsb_14 css-1y0e7gb", "pp-fl-search-input": "chakra-input _searchInput_11rk0_1 pp-fl-search-input profile-character-search-input _input_11rk0_18 css-1g2mcom", "profile-character-search-input": "chakra-input _searchInput_11rk0_1 pp-fl-search-input profile-character-search-input _input_11rk0_18 css-1g2mcom", "pp-fl-filter-button": "chakra-button pp-fl-filter-button profile-filter-button _button_1j6tj_2 css-1n2in4t", "profile-filter-button": "chakra-button pp-fl-filter-button profile-filter-button _button_1j6tj_2 css-1n2in4t", "pp-fl-filter-button-icon": "pp-fl-filter-button-icon profile-filter-button-vsc-filter", "profile-filter-button-vsc-filter": "pp-fl-filter-button-icon profile-filter-button-vsc-filter", "profile-filters-flex-inner-onorderchanged": "profile-filters-flex-inner-onorderchanged _orderLast_1r2py_59 css-1i3ggec", "pp-cc-list-empty": "chakra-text pp-cc-list-empty css-0", "pp-footer": "_footer_iuvhl_1 pp-footer", "pp-top-bar-app-menu-list": "pp-top-bar-app-menu-list profile-top-bar-app-menu-list _listDesktop_1ot59_157 css-197qci7", "profile-top-bar-app-menu-list": "pp-top-bar-app-menu-list profile-top-bar-app-menu-list _listDesktop_1ot59_157 css-197qci7", "pp-top-bar-app-menu-list-item": "chakra-menu__menuitem pp-top-bar-app-menu-list-item profile-top-bar-app-menu-list-item _plusItem_1g0km_20 _linkDesktopWhite_w5u3i_244 css-f3bom4", "profile-top-bar-app-menu-list-item": "chakra-menu__menuitem pp-top-bar-app-menu-list-item profile-top-bar-app-menu-list-item _plusItem_1g0km_20 _linkDesktopWhite_w5u3i_244 css-f3bom4", "pp-cc-list-container": "css-16g5xvc", "pp-cc-wrapper": "css-13wmn96", "profile-character-card-stack": "css-1s5evre", "profile-character-card-stats-box": "css-10cv7r2", "profile-character-card-avatar-aspect-ratio": "css-1q7rmf0", "profile-character-card-box": "css-1c9wmts"}))for(let el of doc.getElementsByClassName(name))if(!!el.closest('header.pp-top-bar-outer')===topOnly&&(!el.closest('.pp-uc-about-me')||name==='pp-uc-about-me'))el.classList.add(...classes.split(' '))
 }
 function topMock(){return '<header class=pp-top-bar-outer><div class=pp-top-bar><div class=pp-top-bar-left><div class=profile-top-bar-logo-box><a class="pp-top-bar-logo css-1bmggo3"><h2><span>JAI</span></h2></a></div><nav class=pp-top-bar-tabs><span class=_pill_85eqn_27></span><a class=_tab_85eqn_50>Home</a><a class=_tab_85eqn_50>For you</a></nav></div><div class=pp-top-bar-search-spacer-top></div><div class=profile-top-bar-search-wrapper><div class=pp-top-bar-search-box><div class=pp-top-bar-search-form><form action="/search"><div class="pp-top-bar-search-input-group MuiInputBase-root MuiOutlinedInput-root"><div class="MuiInputAdornment-root pp-top-bar-search-icon"><div class=_searchIcon_d8bkw_21><svg class="MuiSvgIcon-root" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg></div></div><div class=pp-top-bar-search><input type=search name=search-input class="MuiInputBase-input MuiOutlinedInput-input" id=search-input placeholder="Search JanitorAI"></div><div class=pp-top-bar-search-right role=button aria-label=Search></div></div></form><div class=pp-top-bar-filter-button><button><svg class="pp-top-bar-filter-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></svg></button></div></div></div></div><div class=pp-top-bar-search-spacer-bottom></div><div class=pp-top-bar-right><a class="pp-top-bar-create-char glow-on-hover"><span>＋ Create a Character</span></a><div class=pp-top-bar-notifications><button class=pp-top-bar-notifications-button><svg class="pp-top-bar-notifications-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V10a7 7 0 0 1 14 0v6l2 2H3ZM10 21h4"/></svg></button></div><div class=pp-top-bar-app-menu><button>●</button></div></div></div></header>'}
@@ -556,14 +584,14 @@ function layout28(i){
  group(selectors,reset+';grid-template-areas:none;grid-template-columns:'+one+';grid-template-rows:none')
  group(containers,grid+';gap:12px')
  if(containers.size)put(bio+' :is('+[...containers].join(',')+') > :not(input,style,script)',reset)
- put(bio+' :is(.hotel-main-layout,.hotel-bottom-row,.hotel-top-row,.hotel-content-grid,.hotel-lobby-sidebar,.hotel-content-area,.hotel-header)',reset+';'+grid+';gap:12px;padding:0')
- put(bio+' .hotel-content-grid','grid-template-columns:minmax(0,1fr) minmax(38px,16%)')
- put(bio+' .hotel-side-image img','width:100%;height:100%;object-fit:contain')
- put(bio+' > :is(.custom-hotel-btn-img,.custom-menu-img)','display:none')
- put(bio+' .hotel-avatar-frame','width:min(100%,320px);margin:auto;aspect-ratio:4/5;height:auto')
- put(bio+' :is(.hotel-floors,.hotel-accordion-wrapper)','width:100%;min-width:0;min-height:0;height:auto')
- put(bio+' .hotel-floors-grid','flex-direction:column;height:auto')
- put(bio+' .hotel-floor','width:100%;flex:0 0 88px')
+
+
+
+
+
+
+
+
  put(bio+' > '+cover,'grid-column:1/-1;max-height:440px')
  put(bots,reset+';grid-area:bots;display:block;overflow:visible;padding:0;container-type:inline-size')
  put(bots+' :is(#profile-tabs,.pp-tabs-panels,.profile-tab-panel,.characters-list-container-flex,.profile-filters-flex-outer,.character-list-pagination-flex,.pp-pg-container)',reset+';grid-template:none;flex-wrap:wrap;gap:12px;padding-block:0;overflow:visible')
@@ -609,20 +637,20 @@ function layout28(i){
  put('.pp-uc-title','writing-mode:horizontal-tb;line-height:1.1;letter-spacing:.035em;padding:0;max-width:100%;font-size:'+(parseFloat(getComputedStyle(doc.querySelector('.pp-uc-title')).fontSize)===0?'0':'clamp(18px,6cqi,38px)'))
  put('.pp-uc-title::before','font-size:clamp(20px,8cqi,44px);writing-mode:horizontal-tb;inset:auto;max-width:100%;transform:none;translate:none')
  put(author+' .css-1aq5geu :is(.pp-uc-follow-button,.pp-uc-options-menu)','min-width:42px;max-width:100%;inset:auto;margin:0;transform:none;opacity:1;visibility:visible')
- if(doc.querySelector('.custom-hotel-btn-img')){
- put('.css-1aq5geu :is(.pp-uc-follow-button,.pp-uc-options-menu)','display:inline-flex;align-items:center;justify-content:center;padding:8px 18px;color:#f4e3c2;background:#281e16;border:1px solid #ab8b5f;border-radius:4px;font-size:14px')
- put('.css-1aq5geu .pp-uc-follow-button span','display:inline;visibility:visible;opacity:1')
- }
- put(bio+' :is(.apiary-gallerys-grid,.apiary-garden-grid)','display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:10px;max-height:410px;overflow:auto')
- put(bio+' .mg-house','grid-auto-rows:minmax(216px,auto);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));max-height:660px;overflow:auto')
- put(bio+' .mg-house > *','max-height:360px;overflow:auto;min-height:180px')
- put(bio+' .hns','aspect-ratio:4/5;min-height:260px;overflow:hidden')
- put(bio+' :is(.crl-track,.mg-gal-track)','display:flex;flex-flow:row nowrap;grid-template:none;width:max-content;max-width:none')
- put(bio+' .crl-slot','flex:0 0 128px;max-width:128px')
- put(bio+' :is(.crl-air,.mg-gallery)','overflow:hidden;max-width:100%')
- put(bio+' > :is(.apiary-gallerys,.apiary-garden,.apiary-links,.apiary-note)','height:auto;max-height:none;min-height:0;overflow:visible')
- put(bio+' > :is(.my-cover,.hw-cover,.mg-house,.nf,.hns,.hotel-main-layout)','grid-column:1/-1')
- put(bio+' > :is(.my-cover,.hw-cover) img','width:100%;height:auto;max-height:380px;object-fit:cover;object-position:50% 22%')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  put(bots+' :is(.pp-tabs-wrapper,.profile-filters-flex-inner,.character-list-pagination-flex)','inset:auto;margin:0;transform:none;translate:none;min-height:0;max-height:none;max-width:100%;width:100%;grid-area:auto')
  put(bots+' .profile-character-card-description-box','padding:10px;max-width:100%;overflow:auto;max-height:11em;visibility:visible;opacity:1;transform:none')
  put(stack+' .pp-cc-description','padding:0;line-height:1.5;max-height:9em;overflow:auto;opacity:1;visibility:visible')
@@ -642,10 +670,10 @@ function layout28(i){
  put('.profile-info-stack-inner','width:auto;flex:1 1 50%')
  put('.pp-uc-avatar-container','width:min(100px,30%)')
  })
- if(!side)media('min-width:900px',()=>{
- put(bio+' .hotel-main-layout','grid-template-columns:minmax(0,1fr) minmax(0,2fr)')
- put(bio+' .hotel-top-row','grid-template-columns:repeat(3,minmax(0,1fr))')
- })
+
+
+
+
  put('.profile-page-container','overflow-x:clip')
  put(bots+' .pp-pg-total',reset+';width:auto;padding-block:4px')
  put(bots+' .profile-character-search-input-group',reset+';flex:1 1 auto')
@@ -664,7 +692,7 @@ function layout28(i){
  })
  if(i===0)media('min-width:900px',()=>{
  put(list,'grid-template-columns:repeat(3,minmax(0,1fr))')
- put(bio+' > .hns','aspect-ratio:2.45;height:auto;min-height:0')
+
  })
  let at=source.search(/\/\* (?:Studio21 |Layout23 )/)
  if(at<0)at=source.length
@@ -731,6 +759,7 @@ if(P.mode){
  const active=Number(P.source.match(/\/\* Studio28 layout (\d) \*\//)?.[1]??-1)
  $('choices').innerHTML='<p>Выберите схему. Вернуть авторское расположение можно в любой момент.</p><button class=restore onclick="layout28(-1)">↶ Исходная раскладка</button>'+presets.map(([n,d],i)=>'<button class="tile '+(active===i?'on':'')+'" onclick="apply('+i+')">'+mini(i)+'<span><b>'+n+'</b><small>'+['Автор и разделы сверху · постеры','Слева профиль · справа досье','Автор по центру · лента перед био','Компактный каталог · профиль справа'][i]+'</small></span></button>').join('')
 }else $('choices').innerHTML='<button class=restore onclick="resetTemplate()">Сбросить до шаблона «'+presets[P.preset][0]+'»</button>'+presets.map(([n,d],i)=>'<button class="tile '+(fields.every((k,j)=>P[k]===presets[i][j+2])?'on':'')+'" onclick="apply('+i+')">'+mini(i)+'<span><b>'+n+'</b><small>'+d+'</small></span></button>').join('')+(savedLayout?'<button class=restore onclick="restoreLayout()">↶ Моя раскладка</button>':'')+(P.mode?'':'<button class=restore onclick="pinLayout();ui();say(&quot;Текущая раскладка сохранена&quot;)">Запомнить текущую раскладку</button>');
+$('choices').insertAdjacentHTML('afterbegin','<button class=restore onclick="openWash38()">🧺 Прачечная</button>')
 syncView()
 let f=input,A='area',C='color'
 $('right').innerHTML='<h3>'+names[t]+'</h3>'+[
@@ -741,7 +770,7 @@ $('right').innerHTML='<h3>'+names[t]+'</h3>'+[
 ()=>f('gallery','Шаблон')+f('images','URL изображений по одному в строке',A)+'<p>В макете пустой альбом показывает примеры. Для экспорта добавьте ссылки HTTPS.</p>',
 ()=>f('nav','Шаблон ссылок')+rowsForm('links')+'<p>Для внешних ссылок укажите полный адрес. Telegram и Discord остаются в шапке.</p>',
 ()=>f('extra','Дополнительные блоки')+rowsForm('sections'),
-()=>'<p>Скопируйте код, вставьте его в About Me в настройках профиля JanitorAI и сохраните.</p><button class=pink onclick="copyCode()">Скопировать для About Me</button><button onclick="download(1)">Скачать JanitorAI.txt</button><small id=note></small><textarea readonly id=out>'+esc(result())+'</textarea><small>В код не входят тестовые боты, имя и аватар. Пустые ссылки и некорректные адреса пропускаются.</small>'
+()=>'<p>Скопируйте код, вставьте его в About Me в настройках профиля JanitorAI и сохраните.</p><button class=pink onclick="copyCode()">Скопировать для About Me</button><button onclick="openWash38()">🧺 Прачечная</button><button onclick="download(1)">Скачать JanitorAI.txt</button><small id=note></small><textarea readonly id=out>'+esc(result())+'</textarea><small>В код не входят тестовые боты, имя и аватар. Пустые ссылки и некорректные адреса пропускаются.</small>'
 ][t]?.()||"";if(!more()){finishPanel();guide();renderTree()}}
 const lines=x=>x.split('\n').map(x=>x.trim()).filter(Boolean),pairs=x=>lines(x).map(x=>x.split('|').map(y=>y.trim())),url=x=>/^https:\/\/[^\s"<>]+$/i.test(x||''),anchor=x=>x.toLowerCase().replace(/[^\p{L}\d_-]+/gu,'-'),slug=()=>/^[a-z0-9_-]+$/i.test(P.slug)?P.slug.toLowerCase():''
 const img=(x,c='')=>'<img class="'+c+'" src="'+esc(x)+'" alt="">',link=(n,u)=>url(u)||/^#[\w-]+$/.test(u)?'<a href="'+esc(u)+'">'+esc(n)+'</a>':''
@@ -885,40 +914,131 @@ function cleanCSS37(raw){
  // Preserve CSS comments and strings. Remove wrapper tags only in CSS syntax.
  return String(raw||'').replace(/\/\*[\s\S]*?(?:\*\/|$)|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|<(?:\\?\/)?style\b[^>]*>/gi,x=>x[0]==='<'?'\n':x)
 }
+const sep38='\n/* --- Studio: style --- */\n'
+const heads38=['01 · Top bar','02 · Profile','03 · Characters','04 · Shared card','05 · Narrow screens']
 function safeCSS(s){return cleanCSS37(s).replace(/<\/style\b/gi,'\\3c /style')}
-function css(){
- const raw=P.mode?P.source:[themeCSS(),P.custom,styles()].join('\n')
- return safeCSS(raw).split('/* --- Studio: style --- */').join('\n').trim()
+function split38(s){
+ // Split only at top-level boundaries, never inside strings, comments or nested rules.
+ let pos=0,depth=0,groups=[],tokens=/\/\*[\s\S]*?(?:\*\/|$)|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\\[\s\S]|[{}()[\]]/g
+ for(let m of s.matchAll(tokens)){
+ let x=m[0]
+ if(!depth&&x==='/* --- Studio: style --- */'){groups.push(s.slice(pos,m.index).trim());pos=m.index+x.length}
+ if(x.length===1)depth+=('{(['.includes(x)?1:-1)
+ }
+ groups.push(s.slice(pos).trim())
+ return groups
 }
-function result(){
- let html=(P.mode?P.markup:bio()).trim()
- const extra=[]
- if(P.mode)html=html.replace(/<style\b[^>]*>([\s\S]*?)<\\?\/style\s*>/gi,(_,v)=>{extra.push(safeCSS(v));return ''}).trim()
- const code=[...extra,css()].filter(Boolean).join('\n')
- return [code?'<style>\n'+code+'\n</style>':'',html].filter(Boolean).join('\n')
+function distribute38(src){
+ // Keep the cascade intact. Only advance a section at a top-level rule boundary.
+ let chunks=[],at=0,level=0,slot=0,order=['','','','','']
+ const mask=src.replace(/\/\*[\s\S]*?\*\/|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\\[\s\S]/g,v=>' '.repeat(v.length))
+ for(let i=0;i<mask.length;i++){
+ let c=mask[i]
+ if(c==='{'||c==='('||c==='[')level++
+ else if(c==='}'||c===')'||c===']')level--
+ if(level===0&&(c==='}'||c===';')){
+ let q=mask.slice(at,i+1).trim().split('{')[0]
+ let k=/^@(?:media|container)\b/.test(q)?4:/\.pp-cc-|\.profile-character-card/.test(q)?3:/\.pp-(?:tabs|pg|fl)-|\.profile-filters-|\.profile-character-search/.test(q)?2:/\.pp-uc-|\.profile-(?:page|info|avatar)|\.ps10/.test(q)?1:0
+ chunks.push([k,src.slice(at,i+1)]);at=i+1
+ }
+ }
+ if(level||/\/\* (?:Studio|EndStudio|Layout23|Saved28)|@(?:import|charset|namespace)\b/i.test(src))return [src]
+ for(let [k,v] of chunks){slot=Math.max(slot,k);order[slot]+=v}
+ order[slot]+=src.slice(at)
+ return order.map(v=>v.trim())
 }
+function blocks38(src){
+ let pieces=split38(src),out=['','','','',''],slot=0
+ if(pieces.length===1&&!pieces[0].startsWith('/* 01 · Top bar */'))pieces=distribute38(pieces[0])
+ for(let part of pieces){
+ let h=heads38.findIndex(x=>part.startsWith('/* '+x+' */'))
+ if(h>=0){slot=Math.max(h,slot);part=part.slice(heads38[h].length+6).trim()}
+ if(part)out[slot]+=(out[slot]?'\n':'')+part
+ if(pieces.length>1)slot=Math.min(4,slot+1)
+ }
+ return out.map((v,i)=>'/* '+heads38[i]+' */'+(v?'\n'+v:''))
+}
+function bundle38(){
+ if(P.mode){
+ let extra=[]
+ let html=P.markup.replace(/<style\b([^>]*)>([\s\S]*?)<\\?\/style\s*>/gi,(_,attrs,v)=>{extra.push(media38(attrs,v));return ''})
+ return {html,src:[...extra,P.source].filter(Boolean).join(sep38)}
+ }
+ let a=themeCSS().split(/(?=\/\* 0[1-5] · )/)
+ a[4]+='\n'+P.custom+'\n'+styles()
+ return {html:bio(),src:a.join(sep38)}
+}
+function css(){return split38(safeCSS(bundle38().src)).join('\n')}
+function wrap38(src,html){
+ return [html.trim(),...blocks38(safeCSS(src)).map(x=>'<style>\n'+x+'\n</style>')].filter(Boolean).join('\n')
+}
+function result(){let v=bundle38();return wrap38(v.src,v.html)}
+function media38(attrs,v){
+ let media=attrs.match(/\bmedia\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i)
+ let q=media&&(media[1]||media[2]||media[3])
+ if(q)q=q.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')
+ if(q&&/[{};]/.test(q))throw Error('Проверьте условие media')
+ return q?'@media '+q+' {\n'+v.trim()+'\n}':v.trim()
+}
+function parse38(value){
+ let raw=value.replace(/^\uFEFF/,'').trim(),notes=[],parts=[]
+ if(!raw)throw Error('Вставьте CSS или About Me')
+ if(/<(?:html|body)\b/i.test(raw)&&/pp-uc-about-me/.test(raw))throw Error('Дамп всей страницы откройте через «Данные из HTML страницы»')
+ if(/<(?:html|head|body)\b/i.test(raw)&&/^\s*</.test(raw)){
+ raw=raw.replace(/<!doctype[^>]*>|<\/?(?:html|head|body)\b[^>]*>|<meta\b[^>]*>|<title\b[^>]*>[\s\S]*?<\/title>/gi,'')
+ notes.push('Снята оболочка документа. Проверьте классы body.')
+ }
+ if(/<\\\/style\s*>/i.test(raw))notes.push('Исправлен экранированный тег style')
+ if(!/^\s*</.test(raw.replace(/^(?:\s*\/\*[\s\S]*?\*\/)*\s*/,''))&&!/(?:^|\n)\s*<style\b/i.test(raw)){
+ let src=cleanCSS37(raw).trim()
+ if(!src)throw Error('Нет правил CSS')
+ return {src,html:'',notes}
+ }
+ let html=raw.replace(/<style\b([^>]*)>([\s\S]*?)<\\?\/style\s*>/gi,(_,attrs,v)=>{
+ if(/<style\b/i.test(v))notes.push('Проверьте вложенные style')
+ parts.push(media38(attrs,cleanCSS37(v)));return ''
+ }).trim()
+ if(/<\\?\/?style\b/i.test(html))throw Error('Непарный тег style. Проверьте открывающий и закрывающий теги.')
+ if(/<\s*(?:script|iframe|object|embed|base|link|html|body|head|!doctype)\b|\son\w+\s*=|(?:href|src)\s*=\s*["']?\s*javascript:/i.test(html))throw Error('Уберите скрипты, обработчики и внешние подключения из HTML')
+ if(parts.length&&/^\s*(?:\/\*[\s\S]*?\*\/\s*)*(?:[.#][\w-]+|@media|html\s+body)[^{<>]*\{/.test(html))throw Error('Часть CSS находится вне style. Отделите её от HTML перед импортом.')
+ if(!parts.length&&!html)throw Error('Нет кода профиля')
+ return {src:parts.join(sep38),html,notes}
+}
+
+
+
+
+
+
+
+
+
+
+
+
 function openCSS(){go(9)}
 let toastTimer
 function say(s){$('toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',narrow()?1750:3500)}
 function loadCSS(raw){
- if(/<(?:html|body)\b/i.test(raw)&&/pp-uc-about-me/.test(raw))return say('Для HTML всей страницы используйте кнопку «Данные из HTML страницы»')
+ let parsed;try{parsed=parse38(raw)}catch(e){say(e.message);return}
 
- raw=raw.replace(/^\uFEFF/,'').trim()
- if(!/<style\b/i.test(raw))raw=cleanCSS37(raw).trim()
- else if(!/<\/style\s*>/i.test(raw))raw=raw.replace(/<\\\/style\s*>/gi,'</style>')
- if(!/<style\b/i.test(raw)&&/^<(?:div|details|p|section|img|a|span|article|nav|main|!--)\b/i.test(raw))raw+='\n<style>'+(P.mode?P.source:'')+'</style>'
 
- let parts=[],html=raw.replace(/<!--[\s\S]*?-->/g,"").replace(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi,(_,v)=>{parts.push(v);return ''})
- if(!raw.trim()||/<\/?style\b/i.test(html)||(!parts.length&&/^\s*</.test(raw)))return say('Нужен CSS или закрытые блоки <style>…</style>')
- if(/<\s*(?:script|iframe|object|embed|html|body|head|!doctype)\b/i.test(html)&&parts.length)return say('Вставьте только About Me или CSS, без полной страницы и скриптов')
+
+
+
+
+
+
+
+
  local26.clear();targetKey='';selected=-1;t=15;treeOpen=!narrow();$('findLayer').value=''
- change({mode:1,source:parts.length?parts.join('\n/* --- Studio: style --- */\n'):raw,markup:html.trim()&&parts.length?html.trim():P.mode?P.markup:''})
+ change({mode:1,source:parsed.src,markup:parsed.html})
  bearEvent('studio/import-css');panel(narrow()?'':'right');doc.documentElement.scrollTop=0;$('work').scrollTop=0;say('Выберите элемент в макете или в слоях')
 }
 $('cssFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{loadCSS(await file.text())}catch{say('Ошибка чтения файла')}e.target.value=''}
 function editor(){
  const k=P.mode?'source':'custom'
- $('right').innerHTML='<h3>Редактор CSS</h3><button class=pink onclick="$(\'cssFile\').click()">↑ Загрузить CSS, TXT или HTML</button><button onclick="document.getElementById(&quot;profile34&quot;).click()">Данные из HTML страницы</button><details><summary>Вставить код из буфера</summary><textarea id=pasted placeholder="CSS или About Me с блоками style"></textarea><button onclick="loadCSS($(\'pasted\').value)">Открыть в редакторе</button></details>'+input('mode','Источник экспорта')+(P.mode?'<aside class="info34">'+(P.markup.trim()?'HTML биографии загружен.':'Только CSS. Для обложки и меню добавьте HTML из About Me.')+' <span id="source34">Данные профиля для предпросмотра</span><button onclick="reset34()">Вернуть демоданные</button></aside>':'')+'<small>'+(P.mode?'Код и визуальные правки сохраняются вместе.':'Стили дополняют шаблон. Для работы без шаблона выберите второй режим.')+'</small><div class=row><button onclick="saveCSS()">↓ Только CSS без тегов (.css)</button></div>'+input(k,'CSS · предпросмотр при вводе','area')+(P.mode?input('markup','HTML для About Me · без style','area'):'')+'<button onclick="copyCode()">Копировать для About Me</button>'
+ $('right').innerHTML='<h3>Редактор CSS</h3><button onclick="openWash38()">🧺 Прачечная</button><button class=pink onclick="$(\'cssFile\').click()">↑ Загрузить CSS, TXT или HTML</button><button onclick="document.getElementById(&quot;profile34&quot;).click()">Данные из HTML страницы</button><details><summary>Вставить код из буфера</summary><textarea id=pasted placeholder="CSS или About Me с блоками style"></textarea><button onclick="loadCSS($(\'pasted\').value)">Открыть в редакторе</button></details>'+input('mode','Источник экспорта')+(P.mode?'<aside class="info34">'+(P.markup.trim()?'HTML биографии загружен.':'Только CSS. Для обложки и меню добавьте HTML из About Me.')+' <span id="source34">Данные профиля для предпросмотра</span><button onclick="reset34()">Вернуть демоданные</button></aside>':'')+'<small>'+(P.mode?'Код и визуальные правки сохраняются вместе.':'Стили дополняют шаблон. Для работы без шаблона выберите второй режим.')+'</small><div class=row><button onclick="saveCSS()">↓ Только CSS без тегов (.css)</button></div>'+input(k,'CSS · предпросмотр при вводе','area')+(P.mode?input('markup','HTML для About Me · без style','area'):'')+'<button onclick="copyCode()">Копировать для About Me</button>'
  if(P.mode)$('right').insertAdjacentHTML('afterbegin','<button onclick="go(15)">← Редактировать визуально</button>')
  $('right').querySelector('[data-k='+k+']').spellcheck=false
 }
@@ -952,7 +1072,7 @@ frame.style.zoom=useZoom?String(factor):''
 frame.style.transform=useZoom?'none':'scale('+factor+')'
 stage.style.cssText='width:'+Math.ceil(w*factor)+'px;height:'+Math.ceil(h*factor)+'px;overflow:hidden';$('size').textContent=w+' px';$('scale').textContent=Math.round(factor*100)+'%';$('pc').classList.toggle('on',!m);$('phone').classList.toggle('on',!!m)}
 const watch=new ResizeObserver(fit);new ResizeObserver(fit).observe($('work'))
-function download(code){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code?result():pack()],{type:'text/plain;charset=utf-8'}));a.download=code?'JanitorAI.txt':'Studio-28.json';a.click();bearEvent(code?'studio/download-html':'studio/download-project');setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function download(code){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code?result():pack()],{type:'text/plain;charset=utf-8'}));a.download=code?'JanitorAI.txt':'Studio-38.json';a.click();bearEvent(code?'studio/download-html':'studio/download-project');setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 async function copyCode(){
  const text=result(),old=document.activeElement,tmp=document.createElement('textarea')
  tmp.value=text;tmp.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';document.body.append(tmp);tmp.focus();tmp.select()
@@ -1570,22 +1690,22 @@ $('profile34').onchange=async e=>{
  data34={name,avatar:picture(q('img.pp-uc-avatar,.pp-uc-avatar img')),followers:txt('.pp-uc-followers-count span'),member:txt('.pp-uc-member-since'),badges:[...t.content.querySelectorAll('.profile-badges img,img.profile-badge-img')].map(picture).filter(Boolean),cards:[...t.content.querySelectorAll('.pp-cc-wrapper')].slice(0,60).map(n=>({name:txt('.pp-cc-name',n),image:picture(q('.pp-cc-avatar',n)),desc:txt('.pp-cc-description',n),tokens:txt('.pp-cc-tokens-count',n),chats:txt('.pp-cc-chats-count',n),tags:[...n.querySelectorAll('.pp-cc-tags-item')].map(a=>a.textContent.trim())}))}
  if(!P.mode)change({mode:1});else draw();status34();say('Подставлены данные профиля · только для предпросмотра')
 }
-function hydrate22(){
- status34()
+function hydrate22(doc=frame.contentDocument,markup=P.markup){
+ if(doc===frame.contentDocument)status34()
  const q=s=>doc.querySelector(s),d=data34||{}
  q('.pp-uc-title').textContent=d.name||(P.nick.startsWith('@')?P.nick:'@'+P.nick)
  q('.pp-uc-avatar-container').innerHTML=img(d.avatar||(url(P.avatar)?P.avatar:svg(bear.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))),'pp-uc-avatar profile-avatar _avatar_tmqo1_25 css-gj5rdz')
  if(d.followers)q('.pp-uc-followers-count span').textContent=d.followers
  if(d.member)q('.pp-uc-member-since').textContent=d.member
  q('.profile-badges').innerHTML=(d.badges||[icon('✦'),icon('♛')]).map(x=>img(x,'profile-badge-img')).join('')
- q('.pp-uc-about-me').replaceChildren(fragment21(P.markup,true).content)
+ q('.pp-uc-about-me').replaceChildren(fragment21(markup,true).content)
  const n=d.cards?d.cards.length:P.empty?0:P.count
  q('.pp-pg-total strong').textContent=n
  const empty=q('.pp-cc-list-empty')
  if(n)empty.outerHTML='<div class="pp-cc-list-container css-16g5xvc">'+Array.from({length:n},(_,i)=>sample(i)).join('')+'</div><div class="pp-pg-container"><button class="pp-pg-page-button pp-pg-page-button-active">1</button><button class="pp-pg-page-button">2</button></div>'
  else empty.textContent='No characters'
  q('.pp-fl-filter-button').innerHTML='<svg class="pp-fl-filter-button-icon profile-filter-button-vsc-filter" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></svg> Filters'
- applyClasses29(false)
+ applyClasses29(false,doc)
  doc.querySelectorAll('.pp-cc-list-container > .pp-cc-wrapper').forEach((el,i)=>{
  const get=c=>el.querySelector('.pp-cc-'+c),c=d.cards?.[i]
  el.setAttribute('role','group')
@@ -1605,7 +1725,7 @@ function hydrate22(){
  }
  })
  for(const el of doc.querySelectorAll('.pp-uc-about-me img')){const tmp=local26.get(el.getAttribute('src')||path21(el));if(tmp)el.src=tmp;el.draggable=false}
- broken22()
+ if(doc===frame.contentDocument)broken22()
 }
 $('right').addEventListener('click',e=>{let k=e.target.closest('[data-img22]')?.dataset.img22;if(k)show21(k,true)})
 doc.addEventListener('error',broken22,true)
@@ -2014,5 +2134,141 @@ mobile32.addEventListener('change',screen32)
 screen32()
 t=15;ui();draw();if(narrow())panel('')
 matchMedia('(max-width:850px)').addEventListener('change',()=>{if(narrow()&&treeOpen)closeTree();fit()})
+
+
+function openWash38(){
+ $('wash38').showModal()
+ if(!$('raw38').value)$('raw38').focus()
+}
+{
+ const dialog=$('wash38'),raw=$('raw38'),out=$('out38'),report=$('report38'),box=$('compare38')
+ let revision=0,frames=[],side=1,size=0
+ function clear38(){
+ revision++;frames=[];box.replaceChildren();out.value='';report.textContent=''
+ $('visual38').hidden=true;$('copy38').disabled=$('use38').disabled=true
+ }
+ raw.oninput=$('prefix38').onchange=clear38
+ $('current38').onclick=()=>{clear38();raw.value=P.mode?[P.markup,...split38(P.source).map(s=>'<style>'+s+'</style>')].join('\n'):result()}
+ $('file38').onchange=async e=>{const file=e.target.files[0];if(!file)return;clear38();raw.value=await file.text();e.target.value=''}
+ $('backup38').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw.value],{type:'text/plain'}));a.download='Janitor-original.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ }
+ $('copy38').onclick=async()=>{
+ out.focus();out.select()
+ try{if(!document.execCommand('copy'))await navigator.clipboard.writeText(out.value);report.textContent='Скопировано для About Me\n'+report.textContent}
+ catch{report.textContent='Код выделен. Выберите «Копировать».'}
+ }
+ $('use38').onclick=()=>{if(out.value){let code=out.value;dialog.close();loadCSS(code)}}
+ function show38(){
+ frames.forEach((f,i)=>{
+ let on=i===size*2+side,scale=Math.min(1,(box.clientWidth||320)/Number(f.width))
+ f.style.opacity=on?'1':'0';f.style.pointerEvents=on?'auto':'none';f.inert=!on
+ f.style.transform='scale('+scale+')'
+ if(on)box.style.height=Math.ceil(f.height*scale)+'px'
+ })
+ ;['before38','after38','phone38','desk38'].forEach((id,i)=>$(id).classList.toggle('hot38',i<2?side===i:size===i-2))
+ }
+ $('before38').onclick=()=>{side=0;show38()};$('after38').onclick=()=>{side=1;show38()}
+ $('phone38').onclick=()=>{size=0;show38()};$('desk38').onclick=()=>{size=1;show38()}
+ $('visual38').ontoggle=show38
+ window.addEventListener('resize',()=>{if(dialog.open)show38()})
+ dialog.onclose=()=>{revision++;frames=[];box.replaceChildren();$('visual38').hidden=true}
+ dialog.addEventListener('keydown',e=>e.stopPropagation())
+ function make38(w,html,styles){
+ const f=document.createElement('iframe')
+ f.width=w;f.height=w===390?844:900;f.setAttribute('sandbox','allow-same-origin');f.title='Макет '+w
+ f.style.cssText='width:'+w+'px;height:'+f.height+'px;max-width:none;opacity:0'
+ box.append(f);frames.push(f)
+ const d=f.contentDocument
+ d.head.innerHTML='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data: https:; form-action \'none\'; base-uri \'none\'">'
+ for(let el of doc.head.querySelectorAll('style')){
+ if(['theme','normal22'].includes(el.id)||el.textContent.includes('html.touch32'))continue
+ const n=el.cloneNode(true);n.media='all';d.head.append(n)
+ }
+ d.body.innerHTML=shell34
+ hydrate22(d,html)
+ d.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()},true)
+ for(let css of styles){
+ let n=d.createElement('style');n.textContent=css;d.head.append(n)
+ }
+ let freeze=d.createElement('style')
+ freeze.textContent='*,*::before,*::after{animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important}'
+ d.head.append(freeze)
+ return f
+ }
+ function same38(a,b){
+ let props='display visibility position z-index opacity color background-color background-image background-position background-size font-family font-size font-weight font-style line-height letter-spacing text-align text-shadow box-shadow transform rotate scale translate overflow-x overflow-y clip-path object-fit object-position border-radius border-top-color border-top-width grid-template-columns gap padding margin content pointer-events animation-name'.split(' ')
+ let nodes=f=>[...f.contentDocument.querySelectorAll('html,body,body *')]
+ let x=nodes(a),y=nodes(b)
+ if(x.length!==y.length)return false
+ for(let i=0;i<x.length;i++){
+ let u=x[i],v=y[i],r=u.getBoundingClientRect(),s=v.getBoundingClientRect()
+ if(['x','y','width','height'].some(k=>Math.abs(r[k]-s[k])>.1))return false
+ for(let pseudo of [null,'::before','::after']){
+ let p=a.contentWindow.getComputedStyle(u,pseudo),q=b.contentWindow.getComputedStyle(v,pseudo)
+ if(pseudo&&p.content===q.content&&['none','normal'].includes(p.content))continue
+ if(props.some(k=>p.getPropertyValue(k)!==q.getPropertyValue(k)))return false
+ }
+ }
+ return true
+ }
+ $('run38').onclick=async()=>{
+ clear38();let ticket=revision
+ try{
+ const {src,html,notes}=parse38(raw.value)
+ if(/<(?:body|html)\s+[^>]*(?:class|id|style)\s*=/i.test(raw.value))throw Error('На html или body есть классы, ID или стили. Удаление оболочки может изменить макет. Оригинал оставлен.')
+ if(/<style\b[^>]*\b(?:disabled|title)\b/i.test(raw.value))throw Error('Обнаружена отключённая или альтернативная таблица стилей. Нужна ручная проверка.')
+ const clean=safeCSS(src)
+ if(raw.value.match(/<style\b/gi)?.length!==5)notes.push('CSS разложен по пяти блокам без перестановки правил.')
+ if(!html)notes.push('HTML биографии не загружен. Стили её элементов нельзя проверить.')
+ 
+ const masked=clean.replace(/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,x=>' '.repeat(x.length))
+ let depth=0
+ for(let c of masked){if(c==='{')depth++;if(c==='}'&&--depth<0)break}
+ if(depth||/\/\*(?![\s\S]*\*\/)/.test(masked))throw Error('Проверьте скобки и комментарии CSS. Оригинал сохранён.')
+ for(let [rx,msg] of [[/:root\b/i,':root'],[/url\s*\(/i,'url() — проверьте картинки'],[/@import|@font-face/i,'внешние шрифты или импорт'],[/:target\b/i,'якорная навигация'],[/body:is\(body,#/i,'усилители приоритета Studio'],[/\{\s*\}/,'пустые правила'],[/!important/i,'!important']])if(rx.test(masked))notes.push('Сохранено для проверки · '+msg)
+ const matches=[...masked.matchAll(/(^|[{},])(\s*)html\s+body\s+(?=\.[\w-])/gi)]
+ let next=clean
+ if(matches.length){
+ notes.push('Префиксов html body · '+matches.length)
+ if($('prefix38').checked)for(let m of matches.reverse()){const i=m.index+m[1].length+m[2].length,j=m.index+m[0].length;if(/^html\s+body\s+$/i.test(clean.slice(i,j)))next=next.slice(0,i)+next.slice(j)}
+ }
+ if(!html&&/^\s*</.test(next))throw Error('Проверьте HTML в поле CSS')
+ report.textContent='Сверяю два размера экрана…'
+ $('visual38').hidden=false;$('visual38').open=true
+ for(let w of [390,1280]){
+ make38(w,html,split38(src));make38(w,html,blocks38(next))
+ }
+ await Promise.race([Promise.allSettled(frames.flatMap(f=>[...f.contentDocument.images].map(im=>{im.loading='eager';return im.decode()}))),new Promise(r=>setTimeout(r,3000))])
+ if(ticket!==revision)return
+ let uncertain=frames.some(f=>[...f.contentDocument.images].some(im=>!im.complete||!im.naturalWidth))
+ let ok=same38(frames[0],frames[1])&&same38(frames[2],frames[3])
+ let absent=matches.some(m=>{
+ const sel=masked.slice(m.index+m[0].length).match(/^\.[\w-]+/)?.[0]
+ return !sel||!frames[0].contentDocument.querySelector(sel)
+ })
+ if(!ok||(absent||uncertain)&&next!==clean){
+ if(next!==clean){
+ notes.push('Удаление префиксов отменено. Макеты различаются, нет нужного элемента или недоступны картинки.')
+ next=clean
+ for(let i of [1,3]){
+ let d=frames[i].contentDocument
+ for(let [j,n] of [...d.head.querySelectorAll('style')].slice(-6,-1).entries())n.textContent=blocks38(clean)[j]
+ }
+ ok=same38(frames[0],frames[1])&&same38(frames[2],frames[3])
+ }
+ }
+ if(!ok)throw Error('Макеты расходятся. Применение заблокировано, сравните варианты.')
+ if(uncertain)notes.push('Часть изображений недоступна. Сравнение неполное.')
+ if(next!==clean)notes.push('Удалены префиксы html body. Проверьте состояния при наведении.')
+ out.value=wrap38(next,html)
+ report.textContent=['5 блоков · размеры и проверенные стили совпали на 390 и 1280 px.',...notes].join('\n')
+ $('copy38').disabled=$('use38').disabled=false
+ }catch(e){report.textContent=e.message}
+ finally{if(ticket===revision)show38()}
+ }
+ if(new URLSearchParams(location.search).has('wash'))openWash38()
+}
+
 </script></html>
 
