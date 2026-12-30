@@ -1,8 +1,8 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 36 · JanitorAI</title><style>#stage{position:relative}#surface36{display:none}
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 37 · JanitorAI</title><style>#stage{position:relative}#surface36{display:none}
 @media(max-width:850px){body:not(.full) #surface36{display:block;position:absolute;inset:0;z-index:1;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 body:not(.full) #stage.manual36 #surface36{touch-action:pinch-zoom}
 body:not(.full) #frame{pointer-events:none}
-#scale:after{content:" · 36";color:#9debd4}}
+#scale:after{content:" · 37";color:#9debd4}}
 .info34{padding:10px;background:#29273a;color:#cddbe1;font-size:13px;line-height:1.45}.info34 button{margin-top:7px;width:100%}</style>
 <script>
 function bearEvent(path){
@@ -287,7 +287,7 @@ body.full header strong{display:block!important;margin-right:auto;font-size:15px
 }
 </style>
 <div id=toast role=status></div><input hidden type=file id=profile34 accept=".html,.htm,.txt"><input hidden type=file id=cssFile accept=".css,.txt,.html,.htm">
-<header><div id=logo></div><strong>Подсобка 34</strong><details id=themes><summary>Шаблоны</summary><div id=choices></div></details><button onclick="go(12)">Проект</button><button id=resetAll onclick="resetTemplate()">Сбросить до шаблона</button><output id=status></output><i></i><button title="Отменить" id=undo onclick="step(0)">↶</button><button title="Повторить" id=redo onclick="step(1)">↷</button><button id=view onclick="preview()">Просмотр</button><button class=pink onclick="go(7)">Получить код</button></header>
+<header><div id=logo></div><strong>Подсобка 37</strong><details id=themes><summary>Шаблоны</summary><div id=choices></div></details><button onclick="go(12)">Проект</button><button id=resetAll onclick="resetTemplate()">Сбросить до шаблона</button><output id=status></output><i></i><button title="Отменить" id=undo onclick="step(0)">↶</button><button title="Повторить" id=redo onclick="step(1)">↷</button><button id=view onclick="preview()">Просмотр</button><button class=pink onclick="go(7)">Получить код</button></header>
 <main><div id=tree hidden><div class=treehead>Слои<button onclick="closeTree()" title="Свернуть слои">×</button></div><div class=bar><input type=search id=findLayer placeholder="Поиск слоёв" aria-label="Поиск слоёв"></div><div id=rows></div></div><section><nav><button id=pc onclick="device(0)">ПК</button><button id=phone onclick="device(1)">Телефон</button><select id=width22 aria-label="Ширина макета" style="width:74px;background:#292436;color:white;border:0;padding:5px" onchange="if(m)phone22=+value;else desktop22=+value;zoom=0;fit()"></select><button hidden id=bad22 title="Показать недоступную картинку"></button><span id=size></span><i></i><button onclick="zoom=Math.max(.2,factor-.1);fit()">−</button><span id=scale></span><button onclick="zoom=factor+.1;fit()">＋</button><button onclick="zoom=0;fit()">Вписать</button><button id=home24 onclick="home24()" title="К началу макета">↑ Наверх</button></nav><div id=hint>Нажмите на элемент · Тяните за маркеры для изменения размера · Shift + ЛКМ · группа, ПКМ · меню</div><div id=work><div id=stage><iframe id=frame title="Макет JanitorAI" sandbox="allow-same-origin"></iframe></div></div><div id=touch32 hidden><button id=name32 title="Свойства слоя"></button><button id=group32>Группа</button><button id=move32>Двигать</button><button id=actions32 aria-label="Действия со слоем">•••</button><button id=clear32 aria-label="Снять выделение">×</button></div><div id=path></div></section><aside id=right></aside></main>
 <footer id=tools><button id=layersBtn onclick="toggleTree()">Слои</button><button onclick="go(15)">Разделы</button><button class=pink onclick="go(10)">＋ Добавить</button><button onclick="go(9)">CSS</button><button id=props onclick="inspect()">Свойства</button></footer><div id=pop hidden></div><div id=handles hidden><b data-edge="x"></b><b data-edge="y"></b><b data-edge="xy"></b><span id=pad32></span><output></output></div><input id=file type=file accept=".json" hidden>
 <script>
@@ -365,7 +365,10 @@ if(v('anim'))rules+='animation:db'+v('anim')+' 3s ease-in-out infinite;'
 if(v('hover')){rules+='transition:transform .25s,filter .25s;';a+=q+':hover{'+['','transform:translateY(-5px)','filter:drop-shadow(0 0 9px '+P.accent+')','transform:scale(1.04)'][v('hover')]+'}\n'}
 if(rules||v('rules'))a+=q+'{'+rules+v('rules')+'}\n'
 })
-return ('\n.ps10{position:relative}\n@keyframes db1{50%{transform:translateY(-6px)}}@keyframes db2{50%{filter:brightness(1.35)}}\n'+a+(b?'@media(max-width:760px){'+b+'}\n':''))}
+let head=layers.some((_,i)=>i>=start&&active(i)&&!val(i,'flowBlock'))?'.ps10{position:relative}\n':''
+if(a.includes('animation:db1 '))head+='@keyframes db1{50%{transform:translateY(-6px)}}\n'
+if(a.includes('animation:db2 '))head+='@keyframes db2{50%{filter:brightness(1.35)}}\n'
+return (head+a+(b?'@media(max-width:760px){'+b+'}\n':''))}
 Object.assign(opts,{
 bar:['В тон фона','Контрастная','С акцентной линией'],logo:['Скрыть','Оставить'],home:['Показать','Скрыть'],create:['Обычная','Яркая','Скрыть'],globalSearch:['С полем','С нижней линией','Скрыть'],
 tabsLook:['Подчёркивание','Кнопки','Скрыть вкладки'],find:['В одну группу','Поиск сверху','Скрыть поле'],filters:['Показать','Скрыть'],sorter:['Показать','Скрыть'],badges:['В ряд','Круглые','Скрыть'],portrait:['По шаблону','Круг','Арка','Скошенные углы'],crop:['По центру','По верхнему краю'],motion:['Без движения','Приподнять','Наклонить','Приблизить фото'],folds:['Независимо','По одной','Вкладки'],pile:['Без перекрытия','Стопка','Веер'],empty:['С карточками','Нет персонажей']})
@@ -738,7 +741,7 @@ $('right').innerHTML='<h3>'+names[t]+'</h3>'+[
 ()=>f('gallery','Шаблон')+f('images','URL изображений по одному в строке',A)+'<p>В макете пустой альбом показывает примеры. Для экспорта добавьте ссылки HTTPS.</p>',
 ()=>f('nav','Шаблон ссылок')+rowsForm('links')+'<p>Для внешних ссылок укажите полный адрес. Telegram и Discord остаются в шапке.</p>',
 ()=>f('extra','Дополнительные блоки')+rowsForm('sections'),
-()=>'<p>Скопируйте код, вставьте его в About Me в настройках профиля JanitorAI и сохраните.</p><button class=pink onclick="copyCode()">Скопировать для About Me</button><button onclick="download(1)">Скачать JanitorAI.txt</button><button onclick="copyCode(1)">Копировать CSS</button><small id=note></small><textarea readonly id=out>'+esc(result())+'</textarea><small>В код не входят тестовые боты, имя и аватар. Пустые ссылки и некорректные адреса пропускаются.</small>'
+()=>'<p>Скопируйте код, вставьте его в About Me в настройках профиля JanitorAI и сохраните.</p><button class=pink onclick="copyCode()">Скопировать для About Me</button><button onclick="download(1)">Скачать JanitorAI.txt</button><small id=note></small><textarea readonly id=out>'+esc(result())+'</textarea><small>В код не входят тестовые боты, имя и аватар. Пустые ссылки и некорректные адреса пропускаются.</small>'
 ][t]?.()||"";if(!more()){finishPanel();guide();renderTree()}}
 const lines=x=>x.split('\n').map(x=>x.trim()).filter(Boolean),pairs=x=>lines(x).map(x=>x.split('|').map(y=>y.trim())),url=x=>/^https:\/\/[^\s"<>]+$/i.test(x||''),anchor=x=>x.toLowerCase().replace(/[^\p{L}\d_-]+/gu,'-'),slug=()=>/^[a-z0-9_-]+$/i.test(P.slug)?P.slug.toLowerCase():''
 const img=(x,c='')=>'<img class="'+c+'" src="'+esc(x)+'" alt="">',link=(n,u)=>url(u)||/^#[\w-]+$/.test(u)?'<a href="'+esc(u)+'">'+esc(n)+'</a>':''
@@ -878,13 +881,21 @@ ${cardRules(p)}
 ${listStyle(true)}
 }`}
 
-function safeCSS(s){return s.replace(/<\/style\b/gi,'<\\/style')}
-function css(){return safeCSS(P.mode?P.source:[themeCSS(),P.custom,styles()].join("\n"))}
+function cleanCSS37(raw){
+ // Preserve CSS comments and strings. Remove wrapper tags only in CSS syntax.
+ return String(raw||'').replace(/\/\*[\s\S]*?(?:\*\/|$)|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|<(?:\\?\/)?style\b[^>]*>/gi,x=>x[0]==='<'?'\n':x)
+}
+function safeCSS(s){return cleanCSS37(s).replace(/<\/style\b/gi,'\\3c /style')}
+function css(){
+ const raw=P.mode?P.source:[themeCSS(),P.custom,styles()].join('\n')
+ return safeCSS(raw).split('/* --- Studio: style --- */').join('\n').trim()
+}
 function result(){
- const html=P.mode?P.markup:bio()
- const blocks=P.mode?css().split('/* --- Studio: style --- */'):[...themeCSS().split(/(?=\/\* 0[1-5] · )/)]
- if(!P.mode)blocks[4]+="\n/* Custom CSS and layers */\n"+P.custom+"\n"+styles()
- return [html.trim(),...blocks.filter(x=>x.trim()).map(x=>'<style>'+safeCSS(x.trim()).replace(/\r?\n(?:[ \t]*\r?\n)+/g,'\n')+'</style>')].filter(Boolean).join('\n')
+ let html=(P.mode?P.markup:bio()).trim()
+ const extra=[]
+ if(P.mode)html=html.replace(/<style\b[^>]*>([\s\S]*?)<\\?\/style\s*>/gi,(_,v)=>{extra.push(safeCSS(v));return ''}).trim()
+ const code=[...extra,css()].filter(Boolean).join('\n')
+ return [code?'<style>\n'+code+'\n</style>':'',html].filter(Boolean).join('\n')
 }
 function openCSS(){go(9)}
 let toastTimer
@@ -893,6 +904,8 @@ function loadCSS(raw){
  if(/<(?:html|body)\b/i.test(raw)&&/pp-uc-about-me/.test(raw))return say('Для HTML всей страницы используйте кнопку «Данные из HTML страницы»')
 
  raw=raw.replace(/^\uFEFF/,'').trim()
+ if(!/<style\b/i.test(raw))raw=cleanCSS37(raw).trim()
+ else if(!/<\/style\s*>/i.test(raw))raw=raw.replace(/<\\\/style\s*>/gi,'</style>')
  if(!/<style\b/i.test(raw)&&/^<(?:div|details|p|section|img|a|span|article|nav|main|!--)\b/i.test(raw))raw+='\n<style>'+(P.mode?P.source:'')+'</style>'
 
  let parts=[],html=raw.replace(/<!--[\s\S]*?-->/g,"").replace(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi,(_,v)=>{parts.push(v);return ''})
@@ -905,7 +918,7 @@ function loadCSS(raw){
 $('cssFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{loadCSS(await file.text())}catch{say('Ошибка чтения файла')}e.target.value=''}
 function editor(){
  const k=P.mode?'source':'custom'
- $('right').innerHTML='<h3>Редактор CSS</h3><button class=pink onclick="$(\'cssFile\').click()">↑ Загрузить CSS, TXT или HTML</button><button onclick="document.getElementById(&quot;profile34&quot;).click()">Данные из HTML страницы</button><details><summary>Вставить код из буфера</summary><textarea id=pasted placeholder="CSS или About Me с блоками style"></textarea><button onclick="loadCSS($(\'pasted\').value)">Открыть в редакторе</button></details>'+input('mode','Источник экспорта')+(P.mode?'<aside class="info34">'+(P.markup.trim()?'HTML биографии загружен.':'Только CSS. Для обложки и меню добавьте HTML из About Me.')+' <span id="source34">Данные профиля для предпросмотра</span><button onclick="reset34()">Вернуть демоданные</button></aside>':'')+'<small>'+(P.mode?'Код и визуальные правки сохраняются вместе.':'Стили дополняют шаблон. Для работы без шаблона выберите второй режим.')+'</small><div class=row><button onclick="copyCode(1)">Копировать CSS</button><button onclick="saveCSS()">↓ .css</button></div>'+input(k,'CSS · предпросмотр при вводе','area')+(P.mode?input('markup','HTML для About Me · без style','area'):'')+'<button onclick="copyCode()">Копировать для About Me</button>'
+ $('right').innerHTML='<h3>Редактор CSS</h3><button class=pink onclick="$(\'cssFile\').click()">↑ Загрузить CSS, TXT или HTML</button><button onclick="document.getElementById(&quot;profile34&quot;).click()">Данные из HTML страницы</button><details><summary>Вставить код из буфера</summary><textarea id=pasted placeholder="CSS или About Me с блоками style"></textarea><button onclick="loadCSS($(\'pasted\').value)">Открыть в редакторе</button></details>'+input('mode','Источник экспорта')+(P.mode?'<aside class="info34">'+(P.markup.trim()?'HTML биографии загружен.':'Только CSS. Для обложки и меню добавьте HTML из About Me.')+' <span id="source34">Данные профиля для предпросмотра</span><button onclick="reset34()">Вернуть демоданные</button></aside>':'')+'<small>'+(P.mode?'Код и визуальные правки сохраняются вместе.':'Стили дополняют шаблон. Для работы без шаблона выберите второй режим.')+'</small><div class=row><button onclick="saveCSS()">↓ Только CSS без тегов (.css)</button></div>'+input(k,'CSS · предпросмотр при вводе','area')+(P.mode?input('markup','HTML для About Me · без style','area'):'')+'<button onclick="copyCode()">Копировать для About Me</button>'
  if(P.mode)$('right').insertAdjacentHTML('afterbegin','<button onclick="go(15)">← Редактировать визуально</button>')
  $('right').querySelector('[data-k='+k+']').spellcheck=false
 }
@@ -940,14 +953,14 @@ frame.style.transform=useZoom?'none':'scale('+factor+')'
 stage.style.cssText='width:'+Math.ceil(w*factor)+'px;height:'+Math.ceil(h*factor)+'px;overflow:hidden';$('size').textContent=w+' px';$('scale').textContent=Math.round(factor*100)+'%';$('pc').classList.toggle('on',!m);$('phone').classList.toggle('on',!!m)}
 const watch=new ResizeObserver(fit);new ResizeObserver(fit).observe($('work'))
 function download(code){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code?result():pack()],{type:'text/plain;charset=utf-8'}));a.download=code?'JanitorAI.txt':'Studio-28.json';a.click();bearEvent(code?'studio/download-html':'studio/download-project');setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-async function copyCode(only=0){
- const text=only?css():result(),old=document.activeElement,tmp=document.createElement('textarea')
+async function copyCode(){
+ const text=result(),old=document.activeElement,tmp=document.createElement('textarea')
  tmp.value=text;tmp.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';document.body.append(tmp);tmp.focus();tmp.select()
  let ok=false
  try{ok=document.execCommand('copy')}catch{}
  tmp.remove();old?.focus({preventScroll:true})
  if(!ok)try{await navigator.clipboard.writeText(text);ok=true}catch{}
- if(ok)bearEvent(only?'studio/copy-css':'studio/copy-html');if(ok)return say(only?'✓ CSS скопирован':'✓ Код для About Me скопирован')
+ if(ok)bearEvent('studio/copy-html');if(ok)return say('✓ Код для About Me скопирован')
  go(7);$('out').value=text;$('out').select();say('Браузер запретил копирование. Нажмите Ctrl+C или ⌘C')
 }
 $('file').onchange=async e=>{try{let loaded=clean(JSON.parse(await e.target.files[0].text()));savedLayout=null;try{localStorage.removeItem(key+".layout")}catch{}change(loaded);bearEvent('studio/import-project');go(loaded.mode?15:0)}catch{alert('Нужен проект Studio 10–21 в формате JSON')}e.target.value=''}
