@@ -1,4 +1,9 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 35 · JanitorAI</title><style>.info34{padding:10px;background:#29273a;color:#cddbe1;font-size:13px;line-height:1.45}.info34 button{margin-top:7px;width:100%}</style>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 36 · JanitorAI</title><style>#stage{position:relative}#surface36{display:none}
+@media(max-width:850px){body:not(.full) #surface36{display:block;position:absolute;inset:0;z-index:1;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+body:not(.full) #stage.manual36 #surface36{touch-action:pinch-zoom}
+body:not(.full) #frame{pointer-events:none}
+#scale:after{content:" · 36";color:#9debd4}}
+.info34{padding:10px;background:#29273a;color:#cddbe1;font-size:13px;line-height:1.45}.info34 button{margin-top:7px;width:100%}</style>
 <script>
 function bearEvent(path){
  try { window.goatcounter?.count?.({path,title:path,event:true}) } catch {}
@@ -929,7 +934,7 @@ function home24(){
  for(const el of [doc.scrollingElement,doc.body,stage,$('work')])el?.scrollTo({top:0,left:0,behavior:'instant'})
  queueHandles()
 }
-function fit(){queueHandles();let w=P.mode?(m?phone22:desktop22):m?390:Math.max(P.width,1080),box=$('work');factor=zoom||Math.min(1,(box.clientWidth-parseFloat(getComputedStyle(box).padding)*2-2)/w);if(!(factor>0))return;if(+frame.width!==w)frame.width=w;let h=Math.ceil(Math.max(doc.body.firstElementChild.offsetHeight,doc.body.firstElementChild.scrollHeight));if(P.mode)h=m?844:Math.max(780,Math.round(w*.625),zoom?0:Math.floor((box.clientHeight-40)/factor));if(!(h>0))return;if(+frame.height!==h)frame.height=h;$('width22').hidden=!P.mode;$('size').hidden=!!P.mode;viewport22();let useZoom=narrow()&&CSS.supports('zoom','0.9')
+function fit(){stage.classList.toggle('manual36',!!(P.mode||P.scrollBox));queueHandles();let w=P.mode?(m?phone22:desktop22):m?390:Math.max(P.width,1080),box=$('work');factor=zoom||Math.min(1,(box.clientWidth-parseFloat(getComputedStyle(box).padding)*2-2)/w);if(!(factor>0))return;if(+frame.width!==w)frame.width=w;let h=Math.ceil(Math.max(doc.body.firstElementChild.offsetHeight,doc.body.firstElementChild.scrollHeight));if(P.mode)h=m?844:Math.max(780,Math.round(w*.625),zoom?0:Math.floor((box.clientHeight-40)/factor));if(!(h>0))return;if(+frame.height!==h)frame.height=h;$('width22').hidden=!P.mode;$('size').hidden=!!P.mode;viewport22();let useZoom=narrow()&&CSS.supports('zoom','0.9')
 frame.style.zoom=useZoom?String(factor):''
 frame.style.transform=useZoom?'none':'scale('+factor+')'
 stage.style.cssText='width:'+Math.ceil(w*factor)+'px;height:'+Math.ceil(h*factor)+'px;overflow:hidden';$('size').textContent=w+' px';$('scale').textContent=Math.round(factor*100)+'%';$('pc').classList.toggle('on',!m);$('phone').classList.toggle('on',!!m)}
@@ -1832,7 +1837,7 @@ for(let [n,txt] of [[document.querySelector('header .pink'),'Код'],[$('view')
  if(n)original32.set(n,[n.textContent,txt])
 }
 const scroll32=doc.createElement('style')
-scroll32.textContent='html.touch32 body [data-picked],html.touch32 body.editing [data-picked][data-picked]{touch-action:auto!important}html.touch32 body *{-webkit-touch-callout:none}html.touch32 body :not(input,textarea,[contenteditable=true]){user-select:none!important}'
+scroll32.textContent='html.touch32 body [data-picked],html.touch32 body.editing [data-picked][data-picked]{touch-action:auto!important}html.touch32 body *{-webkit-touch-callout:none!important;-webkit-user-drag:none!important;-webkit-user-select:none!important}html.touch32 body :not(input,textarea,[contenteditable=true]){user-select:none!important}'
 doc.head.append(scroll32)
 function screen32(){
  const small=narrow(),full=document.body.classList.contains('full')
@@ -1926,41 +1931,72 @@ document.addEventListener('pointerdown',e=>{
 window.visualViewport?.addEventListener('resize',screen32)
 mobile32.addEventListener('change',screen32)
 {
- const win=doc.defaultView
- let tap=null,until=0,timer
- function cancel(){clearTimeout(timer);tap=null}
- function moved(e){return Math.hypot(e.screenX-tap.x,e.screenY-tap.y)>10}
- win.addEventListener('pointerdown',e=>{
-   cancel();until=0
-   if(!narrow()||e.pointerType!=='touch'||!e.isPrimary||document.body.classList.contains('full')||e.target.isContentEditable)return
-   until=performance.now()+900
-   if(!$('pop').hidden)return
-   let node=hit31(e),key=key30(node)
-   if(key==null){until=0;return}
-   tap={id:e.pointerId,x:e.screenX,y:e.screenY,node,key}
-   timer=setTimeout(()=>{
-     if(!tap)return
-     cancel();until=performance.now()+1200
-     menu30(e,true,key)
-   },540)
- },true)
- win.addEventListener('pointermove',e=>{if(tap&&moved(e))cancel()},true)
- win.addEventListener('pointercancel',cancel,true)
- win.addEventListener('scroll',cancel,true)
- $('work').addEventListener('scroll',cancel,{passive:true})
- win.addEventListener('pointerup',e=>{
-   if(!tap||tap.id!==e.pointerId)return
-   if(moved(e))return cancel()
-   let {node,key}=tap;cancel()
-   until=performance.now()+700
-   e.preventDefault();e.stopImmediatePropagation()
+ const surface=document.createElement('div'),work=$('work')
+ surface.id='surface36'
+ stage.append(surface)
+ let g=null,timer
+ function reset(){clearTimeout(timer);g=null}
+ function choose36(long){
+   const a=g
+   reset()
+   if(!a||a.axis||a.key==null||!a.node.isConnected)return
+   const {node,key}=a
    if(!P.mode)pickedIndex=Math.max(0,[...doc.querySelectorAll(layers[key][1])].indexOf(node.closest(layers[key][1])))
-   let a=keys30()
-   select30(group32?(a.includes(key)?a.filter(x=>x!==key):[...a,key]):[key])
- },true)
- for(let type of ['click','contextmenu'])win.addEventListener(type,e=>{
-   if(performance.now()<until&&e.pointerType!=='mouse'){e.preventDefault();e.stopImmediatePropagation()}
- },true)
+   let keys=keys30()
+   if(long){
+     if(!keys.includes(key))select30([key])
+     menu30({target:node,clientX:a.x,clientY:a.y,preventDefault(){}},false,key)
+   }else{
+     select30(group32?(keys.includes(key)?keys.filter(x=>x!==key):[...keys,key]):[key])
+   }
+   queueHandles()
+ }
+ function pan36(a,delta){
+   const horizontal=a.axis==='x',prop=horizontal?'scrollLeft':'scrollTop'
+   let rest=delta/a.scale
+   for(let n=a.node;n&&Math.abs(rest)>.01;n=n.parentElement){
+     let css=getComputedStyle(n)
+     if(n!==doc.scrollingElement&&!/auto|scroll/.test(horizontal?css.overflowX:css.overflowY))continue
+     let before=n[prop]
+     n[prop]+=rest
+     rest-=n[prop]-before
+   }
+   work[prop]+=rest*a.scale
+   queueHandles()
+ }
+ surface.onpointerdown=e=>{
+   reset()
+   if(!e.isPrimary||e.button!==0)return
+   e.preventDefault()
+   const b=frame.getBoundingClientRect(),scale=b.width/Number(frame.width)
+   if(!(scale>0))return
+   const x=(e.clientX-b.left)/scale,y=(e.clientY-b.top)/scale
+   const target=doc.elementFromPoint(x,y)
+   if(!target)return
+   const node=hit31({target,clientX:x,clientY:y})
+   g={id:e.pointerId,node,key:key30(node),scale,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY}
+   surface.setPointerCapture(e.pointerId)
+   timer=setTimeout(()=>choose36(true),550)
+ }
+ surface.onpointermove=e=>{
+   if(!g||g.id!==e.pointerId)return
+   let dx=e.clientX-g.x,dy=e.clientY-g.y
+   if(!g.axis){
+     if(Math.hypot(dx,dy)<9)return
+     clearTimeout(timer)
+     g.axis=Math.abs(dx)>Math.abs(dy)?'x':'y'
+   }
+   if(g.axis==='x'||P.mode||P.scrollBox||e.pointerType==='mouse')pan36(g,g.axis==='x'?g.lastX-e.clientX:g.lastY-e.clientY)
+   g.lastX=e.clientX;g.lastY=e.clientY
+ }
+ surface.onpointerup=e=>{
+   if(!g||g.id!==e.pointerId)return
+   if(Math.hypot(e.clientX-g.x,e.clientY-g.y)>=9)return reset()
+   choose36(false)
+ }
+ surface.onlostpointercapture=surface.onpointercancel=reset
+ surface.oncontextmenu=surface.onclick=e=>e.preventDefault()
+ window.addEventListener('blur',reset)
 }
 screen32()
 t=15;ui();draw();if(narrow())panel('')
