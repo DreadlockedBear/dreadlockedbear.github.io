@@ -1,8 +1,8 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 40 · JanitorAI</title><style>#stage{position:relative}#surface36{display:none}
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Подсобка 42 · JanitorAI</title><style>#stage{position:relative}#surface36{display:none}
 @media(max-width:850px){body:not(.full) #surface36{display:block;position:absolute;inset:0;z-index:1;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 body:not(.full) #stage.manual36 #surface36{touch-action:pinch-zoom}
 body:not(.full) #frame{pointer-events:none}
-#scale:after{content:" · 40";color:#9debd4}}
+#scale:after{content:" · 42";color:#9debd4}}
 .info34{padding:10px;background:#29273a;color:#cddbe1;font-size:13px;line-height:1.45}.info34 button{margin-top:7px;width:100%}</style>
 <script>
 function bearEvent(path){
@@ -286,9 +286,20 @@ body.full header{justify-content:flex-end}
 body.full header strong{display:block!important;margin-right:auto;font-size:15px;padding-left:10px}
 }
 </style>
+<style>
+#sim42{display:flex;align-items:center;gap:6px;padding:4px 8px;background:#1a1826;flex:none;overflow:auto;white-space:nowrap;font-size:12px}
+#sim42 button{padding:5px 8px;flex:none}#over42{color:#ffb08d;margin-right:auto}
+.full #sim42,.full #nativeStatus40{display:none}
+#nativeStatus40{font-size:11px}
+#code42{width:min(94vw,900px);background:#201e2c;color:white;border:1px solid #554963;border-radius:16px}
+#code42::backdrop{background:#090813cc}
+#raw42{height:56dvh;font:15px/1.5 monospace;white-space:pre}
+#err42{color:#ffae98}
+</style>
+<dialog id=code42><div class=row><b>Код About Me</b><i></i><button onclick="$('code42').close()">Закрыть ×</button></div><p>Вставь HTML со стилями или чистый CSS. Применение можно отменить стрелкой ↶.</p><textarea id=raw42 spellcheck=false></textarea><p id=err42 role=alert></p><div class=row><button class=pink onclick="apply42()">Применить</button><button onclick="$('raw42').select()">Выделить всё</button></div></dialog>
 <div id=toast role=status></div><input hidden type=file id=profile34 accept=".html,.htm,.txt"><input hidden type=file id=cssFile accept=".css,.txt,.html,.htm">
-<header><div id=logo></div><strong>Подсобка 40</strong><details id=themes><summary>Шаблоны</summary><div id=choices></div></details><button onclick="go(12)">Проект</button><button id=resetAll onclick="resetTemplate()">Сбросить до шаблона</button><output id=status></output><i></i><button title="Отменить" id=undo onclick="step(0)">↶</button><button title="Повторить" id=redo onclick="step(1)">↷</button><button id=view onclick="preview()">Просмотр</button><button class=pink onclick="go(7)">Получить код</button></header>
-<main><div id=tree hidden><div class=treehead>Слои<button onclick="closeTree()" title="Свернуть слои">×</button></div><div class=bar><input type=search id=findLayer placeholder="Поиск слоёв" aria-label="Поиск слоёв"></div><div id=rows></div></div><section><nav><button id=pc onclick="device(0)">ПК</button><button id=phone onclick="device(1)">Телефон</button><select id=width22 aria-label="Ширина макета" style="width:74px;background:#292436;color:white;border:0;padding:5px" onchange="if(m)phone22=+value;else desktop22=+value;zoom=0;fit()"></select><button hidden id=bad22 title="Показать недоступную картинку"></button><span id=size></span><i></i><button onclick="zoom=Math.max(.2,factor-.1);fit()">−</button><span id=scale></span><button onclick="zoom=factor+.1;fit()">＋</button><button onclick="zoom=0;fit()">Вписать</button><button id=home24 onclick="home24()" title="К началу макета">↑ Наверх</button></nav><small id=nativeStatus40 hidden style="padding:4px 10px;color:#ffcf98" role=status></small><div id=hint>Нажмите на элемент · Тяните за маркеры для изменения размера · Shift + ЛКМ · группа, ПКМ · меню</div><div id=work><div id=stage><iframe id=frame title="Макет JanitorAI" sandbox="allow-same-origin"></iframe></div></div><div id=touch32 hidden><button id=name32 title="Свойства слоя"></button><button id=group32>Группа</button><button id=move32>Двигать</button><button id=actions32 aria-label="Действия со слоем">•••</button><button id=clear32 aria-label="Снять выделение">×</button></div><div id=path></div></section><aside id=right></aside></main>
+<header><div id=logo></div><strong>Подсобка 42</strong><details id=themes><summary>Шаблоны</summary><div id=choices></div></details><button onclick="go(12)">Проект</button><button id=resetAll onclick="resetTemplate()">Сбросить до шаблона</button><output id=status></output><i></i><button title="Отменить" id=undo onclick="step(0)">↶</button><button title="Повторить" id=redo onclick="step(1)">↷</button><button id=view onclick="preview()">Просмотр</button><button class=pink onclick="go(7)">Получить код</button></header>
+<main><div id=tree hidden><div class=treehead>Слои<button onclick="closeTree()" title="Свернуть слои">×</button></div><div class=bar><input type=search id=findLayer placeholder="Поиск слоёв" aria-label="Поиск слоёв"></div><div id=rows></div></div><section><nav><button id=pc onclick="device(0)">ПК</button><button id=phone onclick="device(1)">Телефон</button><select id=width22 aria-label="Ширина макета" style="width:74px;background:#292436;color:white;border:0;padding:5px" onchange="if(m)phone22=+value;else desktop22=+value;zoom=0;fit()"></select><button hidden id=bad22 title="Показать недоступную картинку"></button><span id=size></span><i></i><button onclick="zoom=Math.max(.2,factor-.1);fit()">−</button><span id=scale></span><button onclick="zoom=factor+.1;fit()">＋</button><button onclick="zoom=0;fit()">Вписать</button><button id=home24 onclick="home24()" title="К началу макета">↑ Наверх</button></nav><div id=sim42 hidden><button onclick="show21('.css-1aq5geu',true)">Follow + Options</button><button onclick="show21('.profile-badges',true)">Бейджи</button><span id=over42 role=status></span><button onclick="open42()">About Me</button></div><small id=nativeStatus40 hidden style="padding:4px 10px;color:#ffcf98" role=status></small><div id=hint>Нажмите на элемент · Тяните за маркеры для изменения размера · Shift + ЛКМ · группа, ПКМ · меню</div><div id=work><div id=stage><iframe id=frame title="Макет JanitorAI" sandbox="allow-same-origin"></iframe></div></div><div id=touch32 hidden><button id=name32 title="Свойства слоя"></button><button id=group32>Группа</button><button id=move32>Двигать</button><button id=actions32 aria-label="Действия со слоем">•••</button><button id=clear32 aria-label="Снять выделение">×</button></div><div id=path></div></section><aside id=right></aside></main>
 <footer id=tools><button id=layersBtn onclick="toggleTree()">Слои</button><button onclick="go(15)">Разделы</button><button class=pink onclick="go(10)">＋ Добавить</button><button onclick="go(9)">CSS</button><button id=props onclick="inspect()">Свойства</button></footer><div id=pop hidden></div><div id=handles hidden><b data-edge="x"></b><b data-edge="y"></b><b data-edge="xy"></b><span id=pad32></span><output></output></div><input id=file type=file accept=".json" hidden>
 <style>
 #wash38{box-sizing:border-box;width:min(940px,96vw);max-height:92dvh;overflow:auto;background:#181724;color:#f5eff7;border:1px solid #52455d;border-radius:20px;padding:clamp(12px,3vw,26px);font:14px/1.5 system-ui;text-align:left;overscroll-behavior:contain}
@@ -520,7 +531,7 @@ function layout28(i){
  if(i>=0){
  source=source.replace(/\/\* Layout23 (pc|phone) ([0-9 ]+) \*\/([\s\S]*?)\/\* EndLayout23 \*\//g,'/* Saved28 $1 $2 */@media not all{$3}/* EndSaved28 */')
  const side=i===1||i===3,film=i===2
- const rule=(selector,props)=>'body:is(body,#s28) '+selector+'{'+props.split(';').filter(Boolean).map(v=>v+'!important;').join('')+'}\n'
+ const rule=(selector,props)=>':is(*,#s28) '+selector+'{'+props.split(';').filter(Boolean).map(v=>v+'!important;').join('')+'}\n'
  const page='.profile-page-flex',list='.pp-cc-list-container',card=list+' > .pp-cc-wrapper',stack='.profile-character-card-stack'
  // Rebuild the profile hierarchy, including imports whose original wrappers are display:contents.
  const reset='position:relative;inset:auto;grid-area:auto;order:0;float:none;translate:none;scale:none;transform:none;margin:0;min-width:0;max-width:100%;width:100%;height:auto;min-height:0;max-height:none;box-sizing:border-box;align-self:start'
@@ -1018,6 +1029,36 @@ function parse38(value){
 
 
 
+function open42(){
+ $('raw42').value=P.mode?[P.markup,...split38(P.source).map(v=>'<style>\n'+v+'\n</style>')].filter(Boolean).join('\n'):result()
+ $('err42').textContent=''
+ $('code42').showModal()
+}
+$('code42').addEventListener('keydown',e=>e.stopPropagation())
+function apply42(){
+ let raw=$('raw42').value
+ try{parse38(raw)}catch(e){$('err42').textContent=e.message;return}
+ $('code42').close();loadCSS(raw)
+}
+let pending42=false
+function measure42(){
+ if(pending42)return
+ pending42=true
+ requestAnimationFrame(()=>{
+ pending42=false
+ if(!P.mode)return
+ const badges=[...doc.querySelectorAll('.profile-badges img')],hits=[]
+ for(let [selector,name] of [['.pp-uc-follow-button','Follow'],['.pp-uc-options-menu','Options']]){
+ let el=doc.querySelector(selector);if(!el)continue
+ let a=el.getBoundingClientRect()
+ for(let n of badges){
+ let b=n.getBoundingClientRect()
+ if(Math.min(a.right,b.right)>Math.max(a.left,b.left)+.5&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)+.5){hits.push(name);break}
+ }
+ }
+ $('over42').textContent=hits.length?'Пересечение с бейджами · '+hits.join(' + '):''
+ })
+}
 function openCSS(){go(9)}
 let toastTimer
 function say(s){$('toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',narrow()?1750:3500)}
@@ -1040,7 +1081,7 @@ function loadCSS(raw){
 $('cssFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{loadCSS(await file.text())}catch{say('Ошибка чтения файла')}e.target.value=''}
 function editor(){
  const k=P.mode?'source':'custom'
- $('right').innerHTML='<h3>Редактор CSS</h3><button onclick="openWash38()">🧺 Прачечная</button><button class=pink onclick="$(\'cssFile\').click()">↑ Загрузить CSS, TXT или HTML</button><button onclick="document.getElementById(&quot;profile34&quot;).click()">Данные из HTML страницы</button><button onclick="file40.click()">CSS сайта для превью · PublicProfilePage.css</button><details><summary>Вставить код из буфера</summary><textarea id=pasted placeholder="CSS или About Me с блоками style"></textarea><button onclick="loadCSS($(\'pasted\').value)">Открыть в редакторе</button></details>'+input('mode','Источник экспорта')+(P.mode?'<aside class="info34">'+(P.markup.trim()?'HTML биографии загружен.':'Только CSS. Для обложки и меню добавьте HTML из About Me.')+' <span id="source34">Данные профиля для предпросмотра</span><button onclick="reset34()">Вернуть демоданные</button></aside>':'')+'<small>'+(P.mode?'Код и визуальные правки сохраняются вместе.':'Стили дополняют шаблон. Для работы без шаблона выберите второй режим.')+'</small><div class=row><button onclick="saveCSS()">↓ Только CSS без тегов (.css)</button></div>'+input(k,'CSS · предпросмотр при вводе','area')+(P.mode?input('markup','HTML для About Me · без style','area'):'')+'<button onclick="copyCode()">Копировать для About Me</button>'
+ $('right').innerHTML='<h3>Редактор CSS</h3><button onclick="open42()">Вставить или изменить About Me</button><button onclick="openWash38()">🧺 Прачечная</button><button class=pink onclick="$(\'cssFile\').click()">↑ Загрузить CSS, TXT или HTML</button><button onclick="document.getElementById(&quot;profile34&quot;).click()">Данные из HTML страницы</button><button onclick="file40.click()">CSS сайта для превью · PublicProfilePage.css</button><details><summary>Вставить код из буфера</summary><textarea id=pasted placeholder="CSS или About Me с блоками style"></textarea><button onclick="loadCSS($(\'pasted\').value)">Открыть в редакторе</button></details>'+input('mode','Источник экспорта')+(P.mode?'<aside class="info34">'+(P.markup.trim()?'HTML биографии загружен.':'Только CSS. Для обложки и меню добавьте HTML из About Me.')+' <span id="source34">Данные профиля для предпросмотра</span><button onclick="reset34()">Вернуть демоданные</button></aside>':'')+'<small>'+(P.mode?'Код и визуальные правки сохраняются вместе.':'Стили дополняют шаблон. Для работы без шаблона выберите второй режим.')+'</small><div class=row><button onclick="saveCSS()">↓ Только CSS без тегов (.css)</button></div>'+input(k,'CSS · предпросмотр при вводе','area')+(P.mode?input('markup','HTML для About Me · без style','area'):'')+'<button onclick="copyCode()">Копировать для About Me</button>'
  if(P.mode)$('right').insertAdjacentHTML('afterbegin','<button onclick="go(15)">← Редактировать визуально</button>')
  $('right').querySelector('[data-k='+k+']').spellcheck=false
 }
@@ -1052,7 +1093,7 @@ const svg=x=>'data:image/svg+xml,'+encodeURIComponent(x).replace(/'/g,'%27'),ico
 function mock(){return `<div>${topMock()}<div class=profile-page-flex><div class=pp-uc-background><div class=profile-info-wrapper-box><div class=profile-info-stack><div class=profile-info-hstack><div class=pp-uc-avatar-container>${url(P.avatar)?img(P.avatar,'pp-uc-avatar'):bear}</div><div class=profile-info-stack-inner><div class=profile-info-stack-inner-flex><h2 class=pp-uc-title>${esc(P.nick)}</h2></div><div class=pp-uc-followers-count><span>1,024</span><span>followers</span></div><div class=pp-uc-member-since>Member since 2024</div><div class=profile-badges><span class=profile-badge-img>✦</span><span class=profile-badge-img>♛</span></div></div></div><div class=pp-uc-about-me>${P.mode?fragment21(P.markup,true).innerHTML:bio(true)}</div><div class=css-3nlpdq><div class=css-1aq5geu><button class=pp-uc-follow-button data-following=false><span class=pp-uc-follow-text>Follow ＋</span></button><button class=pp-uc-options-menu>•••</button></div></div></div></div></div>
 <div class=profile-page-container-flex-box><div id=profile-tabs><div class=pp-tabs-wrapper><button class=pp-tabs-button aria-selected=true>Characters</button><button class=pp-tabs-button>Chats</button><button class=pp-tabs-button>Scripts</button></div><div class=pp-tabs-panels><div class=profile-tab-panel><div class=characters-list-container-flex><div class=character-list-pagination-flex><div class=character-list-pagination-box><span class=pp-pg-total>${P.count} characters</span></div></div><div class=profile-filters-flex-outer><div class=profile-filters-flex-inner><div class=profile-filters-flex-inner-hassearchfilter><div class=profile-character-search-input-group><input class=pp-fl-search-input placeholder="Search for characters…"></div></div><button class=pp-fl-filter-button>Filters</button><div class=profile-filters-flex-inner-onorderchanged><button class=react-select__control>Latest ▾</button></div></div></div>${P.empty?'<p class=pp-cc-list-empty>No characters</p>':'<div class=pp-cc-list-container>'+Array.from({length:P.count},(_,i)=>sample(i)).join('')+'</div>'}<div class=pp-pg-container><button class="pp-pg-page-button pp-pg-page-button-active">1</button><button class=pp-pg-page-button>2</button></div></div></div></div></div></div></div></div>`}
 const frame=$('frame'),doc=frame.contentDocument
-doc.head.innerHTML='<style id=normal22>*{box-sizing:border-box}body{margin:0}.pp-top-bar{display:flex;align-items:center;gap:10px;padding:12px;font:14px system-ui}.profile-top-bar-search-wrapper{flex:1;min-width:0}.pp-top-bar input{min-width:0}@media(max-width:760px){.pp-top-bar-tabs,.pp-top-bar-create-char{display:none!important}}a{text-decoration:none}svg{width:100%}.pp-top-bar svg{width:20px}.pp-top-bar-search-input-group{background:transparent}button,summary{cursor:pointer}.profile-filters-flex-inner-hassearchfilter{min-width:0;flex:1 1 130px}</style><style id=baseMock>@layer mock{ html,body{margin:0;background:#17161d;color:#eee;font:16px/1.5 system-ui} *{box-sizing:border-box} img{max-width:100%;height:auto;display:block} svg{max-width:100%} a{text-decoration:none;color:inherit} h2,p,ul{margin:0}ul{padding:0;list-style:none} button,input,.pp-top-bar-create-char{font:inherit;color:inherit;background:#34323c;border:none;padding:7px 12px;border-radius:6px;max-width:100%} .MuiInputBase-root{display:flex;align-items:center;min-width:0}.MuiInputAdornment-root{display:flex;padding-left:10px}.MuiInputBase-input{min-width:0}.pp-top-bar svg,.pp-fl-filter-button svg{vertical-align:middle} .pp-top-bar-outer{position:sticky;top:0;z-index:10000} .pp-top-bar,.pp-top-bar-left,.pp-top-bar-right,.pp-top-bar-search-box,.pp-top-bar-tabs,.profile-info-hstack,.css-1aq5geu,.pp-tabs-wrapper,.profile-filters-flex-inner,.profile-badges,.pp-cc-tags ul,.pp-uc-followers-count,.pp-pg-container{display:flex;align-items:center;gap:8px} .pp-top-bar{padding:8px 16px;background:#24232b;font-size:14px} .profile-top-bar-search-wrapper,.pp-top-bar-search-form,.profile-filters-flex-inner-hassearchfilter{flex:1;min-width:0} input{width:100%} .profile-page-container,.profile-page-flex,.profile-info-stack,.profile-info-stack-inner,.characters-list-container-flex,.profile-character-card-stack{display:flex;flex-direction:column;gap:1rem} .profile-page-container{min-height:70vh;position:relative;isolation:isolate} .pp-page-background{position:fixed;inset:0;z-index:-1;pointer-events:none} .profile-page-flex{width:100%;gap:2rem;padding:1rem;align-items:stretch} .pp-uc-background{position:relative;width:100%;min-width:0;background:#26252e;padding:16px;border-radius:10px} .profile-page-container-flex-box{flex:1;min-width:0} .profile-info-hstack{gap:1rem} .pp-uc-avatar-container{width:150px;flex-shrink:0;max-width:100%} .pp-uc-avatar{width:100%;aspect-ratio:1;object-fit:cover} .profile-info-stack-inner{min-width:0;gap:6px} .pp-uc-title{font-size:2rem} .pp-tabs-wrapper{margin-bottom:1rem} .pp-cc-list-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.75rem} .pp-cc-wrapper{min-width:0;position:relative;background:#23222b;border-radius:10px} .profile-character-card-stack{position:relative;gap:.5rem;padding:10px} .profile-character-card-stats-box{position:absolute;top:2.5rem;right:0;z-index:1} .profile-character-card-avatar-aspect-ratio{position:relative;aspect-ratio:1} .pp-cc-avatar{width:100%;height:100%;object-fit:cover} .pp-cc-tags ul,.profile-filters-flex-inner{flex-wrap:wrap} @media(min-width:62em){.profile-page-flex{flex-direction:row}.pp-uc-background{width:36rem;max-width:40rem}} @media(max-width:760px){html{overflow-x:clip}.pp-top-bar-tabs,.pp-top-bar-create-char{display:none}.pp-top-bar{padding:6px;flex-wrap:wrap}.profile-top-bar-search-wrapper{order:5;flex:1 0 100%}.pp-top-bar-right{margin-left:auto}.pp-top-bar-tabs{display:none}.pp-cc-list-container{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-uc-avatar-container{max-width:38%}} } @media(max-width:760px){html{overflow-x:hidden!important}body>div#root{overflow-x:clip!important;width:100%;max-width:100vw}} </style><style>@layer mock{.pp-top-bar-left,.pp-top-bar-right,.pp-top-bar-tabs,.pp-top-bar-search-box,.pp-top-bar-search-form,.pp-top-bar-search-input-group,.MuiInputAdornment-root{display:flex;align-items:center;gap:8px}.pp-top-bar-search-form,.pp-top-bar-search-form form,.pp-top-bar-search{min-width:0;flex:1}.pp-top-bar svg{width:20px;height:20px;vertical-align:middle}.pp-top-bar h2{margin:0}.pp-top-bar input{width:100%;min-width:0;background:transparent}.pp-top-bar-search-input-group{border-radius:8px;background:#34323c}.pp-top-bar-search-icon{padding-left:10px}@media(max-width:760px){.pp-top-bar-tabs{display:none}.pp-top-bar{flex-wrap:wrap}.profile-top-bar-search-wrapper{order:5;flex:1 0 100%}.pp-top-bar-right{margin-left:auto}}}</style><style media="not all" id="native34">@layer mock{#root{overflow-x:clip}.profile-page-container,.profile-page-flex,.profile-page-container-flex-box,#profile-tabs,.pp-tabs-panels,.profile-tab-panel,.characters-list-container-flex,.character-list-pagination-flex,.profile-filters-flex-outer,.profile-filters-flex-inner,.profile-character-search-input-group{min-width:0;max-width:100%}.profile-page-container-flex-box,.profile-filters-flex-inner,.profile-filters-flex-outer{width:100%}.character-list-pagination-flex{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.profile-filters-flex-inner{display:flex;flex-wrap:wrap;gap:8px}.profile-filters-flex-inner-hassearchfilter{flex:1 1 120px}.react-select__control{padding:7px}.profile-badge-img{width:26px;height:26px}.pp-cc-chats{display:flex;gap:4px;align-items:center}.pp-cc-chats svg{width:13px}.pp-cc-wrapper{overflow-wrap:anywhere}.pp-cc-gradient-1,.pp-cc-gradient-2,.pp-cc-gradient-3,.profile-background-box-1,.profile-background-box-2,.profile-background-box-3{position:absolute;inset:0;pointer-events:none}.pp-top-bar-search-form form{display:flex}.pp-top-bar-tabs{white-space:nowrap}.pp-top-bar-create-char{white-space:nowrap}.pp-top-bar-search-input-group{min-width:0}.pp-top-bar-outer{background:#17161d}.profile-info-stack{position:relative}.pp-uc-title{overflow-wrap:anywhere}.pp-uc-about-me:empty{display:none}@media(max-width:760px){.pp-top-bar-left,.profile-top-bar-search-wrapper,.pp-top-bar-search-spacer-top,.pp-top-bar-search-spacer-bottom,.pp-top-bar-create-char{display:none}.pp-top-bar:before{content:"‹ Back";color:inherit}.pp-top-bar{flex-wrap:nowrap;min-height:44px;padding:6px 12px}.pp-top-bar-right{margin-left:auto}.pp-top-bar-right:before{content:"⌕　⋮";font-size:20px}.pp-top-bar-app-menu{display:none}.pp-uc-title{font-size:1.45rem}.pp-fl-filter-button{white-space:nowrap}.profile-page-flex{padding:10px}.pp-cc-list-container{gap:8px}.profile-character-card-stack{padding:6px}}}</style><style id=theme></style>'
+doc.head.innerHTML='<style id=normal22>*{box-sizing:border-box}body{margin:0}.pp-top-bar{display:flex;align-items:center;gap:10px;padding:12px;font:14px system-ui}.profile-top-bar-search-wrapper{flex:1;min-width:0}.pp-top-bar input{min-width:0}@media(max-width:760px){.pp-top-bar-tabs,.pp-top-bar-create-char{display:none!important}}a{text-decoration:none}svg{width:100%}.pp-top-bar svg{width:20px}.pp-top-bar-search-input-group{background:transparent}button,summary{cursor:pointer}.profile-filters-flex-inner-hassearchfilter{min-width:0;flex:1 1 130px}</style><style id=baseMock>@layer mock{ html,body{margin:0;background:#17161d;color:#eee;font:16px/1.5 system-ui} *{box-sizing:border-box} img{max-width:100%;height:auto;display:block} svg{max-width:100%} a{text-decoration:none;color:inherit} h2,p,ul{margin:0}ul{padding:0;list-style:none} button,input,.pp-top-bar-create-char{font:inherit;color:inherit;background:#34323c;border:none;padding:7px 12px;border-radius:6px;max-width:100%} .MuiInputBase-root{display:flex;align-items:center;min-width:0}.MuiInputAdornment-root{display:flex;padding-left:10px}.MuiInputBase-input{min-width:0}.pp-top-bar svg,.pp-fl-filter-button svg{vertical-align:middle} .pp-top-bar-outer{position:sticky;top:0;z-index:10000} .pp-top-bar,.pp-top-bar-left,.pp-top-bar-right,.pp-top-bar-search-box,.pp-top-bar-tabs,.profile-info-hstack,.css-1aq5geu,.pp-tabs-wrapper,.profile-filters-flex-inner,.profile-badges,.pp-cc-tags ul,.pp-uc-followers-count,.pp-pg-container{display:flex;align-items:center;gap:8px} .pp-top-bar{padding:8px 16px;background:#24232b;font-size:14px} .profile-top-bar-search-wrapper,.pp-top-bar-search-form,.profile-filters-flex-inner-hassearchfilter{flex:1;min-width:0} input{width:100%} .profile-page-container,.profile-page-flex,.profile-info-stack,.profile-info-stack-inner,.characters-list-container-flex,.profile-character-card-stack{display:flex;flex-direction:column;gap:1rem} .profile-page-container{min-height:70vh;position:relative;isolation:isolate} .pp-page-background{position:fixed;inset:0;z-index:-1;pointer-events:none} .profile-page-flex{width:100%;gap:2rem;padding:1rem;align-items:stretch} .pp-uc-background{position:relative;width:100%;min-width:0;background:#26252e;padding:16px;border-radius:10px} .profile-page-container-flex-box{flex:1;min-width:0} .profile-info-hstack{gap:1rem} .pp-uc-avatar-container{width:150px;flex-shrink:0;max-width:100%} .pp-uc-avatar{width:100%;aspect-ratio:1;object-fit:cover} .profile-info-stack-inner{min-width:0;gap:6px} .pp-uc-title{font-size:2rem} .pp-tabs-wrapper{margin-bottom:1rem} .pp-cc-list-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.75rem} .pp-cc-wrapper{min-width:0;position:relative;background:#23222b;border-radius:10px} .profile-character-card-stack{position:relative;gap:.5rem;padding:10px} .profile-character-card-stats-box{position:absolute;top:2.5rem;right:0;z-index:1} .profile-character-card-avatar-aspect-ratio{position:relative;aspect-ratio:1} .pp-cc-avatar{width:100%;height:100%;object-fit:cover} .pp-cc-tags ul,.profile-filters-flex-inner{flex-wrap:wrap} @media(min-width:62em){.profile-page-flex{flex-direction:row}.pp-uc-background{width:36rem;max-width:40rem}} @media(max-width:760px){html{overflow-x:clip}.pp-top-bar-tabs,.pp-top-bar-create-char{display:none}.pp-top-bar{padding:6px;flex-wrap:wrap}.profile-top-bar-search-wrapper{order:5;flex:1 0 100%}.pp-top-bar-right{margin-left:auto}.pp-top-bar-tabs{display:none}.pp-cc-list-container{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-uc-avatar-container{max-width:38%}} } @media(max-width:760px){html{overflow-x:hidden!important}body>div#root{overflow-x:clip!important;width:100%;max-width:100vw}} </style><style>@layer mock{.pp-top-bar-left,.pp-top-bar-right,.pp-top-bar-tabs,.pp-top-bar-search-box,.pp-top-bar-search-form,.pp-top-bar-search-input-group,.MuiInputAdornment-root{display:flex;align-items:center;gap:8px}.pp-top-bar-search-form,.pp-top-bar-search-form form,.pp-top-bar-search{min-width:0;flex:1}.pp-top-bar svg{width:20px;height:20px;vertical-align:middle}.pp-top-bar h2{margin:0}.pp-top-bar input{width:100%;min-width:0;background:transparent}.pp-top-bar-search-input-group{border-radius:8px;background:#34323c}.pp-top-bar-search-icon{padding-left:10px}@media(max-width:760px){.pp-top-bar-tabs{display:none}.pp-top-bar{flex-wrap:wrap}.profile-top-bar-search-wrapper{order:5;flex:1 0 100%}.pp-top-bar-right{margin-left:auto}}}</style><style media="not all" id="native34">@layer mock{#root{overflow-x:clip}.profile-page-container,.profile-page-flex,.profile-page-container-flex-box,#profile-tabs,.pp-tabs-panels,.profile-tab-panel,.characters-list-container-flex,.character-list-pagination-flex,.profile-filters-flex-outer,.profile-filters-flex-inner,.profile-character-search-input-group{min-width:0;max-width:100%}.profile-page-container-flex-box,.profile-filters-flex-inner,.profile-filters-flex-outer{width:100%}.character-list-pagination-flex{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.profile-filters-flex-inner{display:flex;flex-wrap:wrap;gap:8px}.profile-filters-flex-inner-hassearchfilter{flex:1 1 120px}.react-select__control{padding:7px}.profile-badge-img{width:26px;height:26px}.pp-cc-chats{display:flex;gap:4px;align-items:center}.pp-cc-chats svg{width:13px}.pp-cc-wrapper{overflow-wrap:anywhere}.pp-cc-gradient-1,.pp-cc-gradient-2,.pp-cc-gradient-3,.profile-background-box-1,.profile-background-box-2,.profile-background-box-3{position:absolute;inset:0;pointer-events:none}.pp-top-bar-search-form form{display:flex}.pp-top-bar-tabs{white-space:nowrap}.pp-top-bar-create-char{white-space:nowrap}.pp-top-bar-search-input-group{min-width:0}.pp-top-bar-outer{background:#17161d}.pp-uc-title{overflow-wrap:anywhere}.pp-uc-about-me:empty{display:none}@media(max-width:760px){.pp-top-bar-left,.profile-top-bar-search-wrapper,.pp-top-bar-search-spacer-top,.pp-top-bar-search-spacer-bottom,.pp-top-bar-create-char{display:none}.pp-top-bar:before{content:"‹ Back";color:inherit}.pp-top-bar{flex-wrap:nowrap;min-height:44px;padding:6px 12px}.pp-top-bar-right{margin-left:auto}.pp-top-bar-right:before{content:"⌕　⋮";font-size:20px}.pp-top-bar-app-menu{display:none}.pp-uc-title{font-size:1.45rem}.pp-fl-filter-button{white-space:nowrap}.profile-page-flex{padding:10px}.pp-cc-list-container{gap:8px}.profile-character-card-stack{padding:6px}}}</style><style id=theme></style>'
 doc.addEventListener('click',e=>{let n=e.target;if(n.closest('.pp-top-bar-outer')){if(!document.body.classList.contains('full'))go(13);return}if(n.closest('a'))e.preventDefault();if(n.closest('details summary'))return
 let b=n.closest('.pp-uc-follow-button');if(b&&b.firstChild){b.dataset.following=b.dataset.following==='true'?'false':'true';b.firstChild.textContent=b.dataset.following==='true'?'Following':'Follow ＋'}
 if(!document.body.classList.contains('full'))choose(n.closest('.pp-cc-wrapper')?3:n.closest('.profile-page-container-flex-box')?2:n.closest('.ps-pics')?4:n.closest('.ps-nav')?5:n.closest('.ps10 details')?6:1)})
@@ -1069,12 +1110,12 @@ function home24(){
  for(const el of [doc.scrollingElement,doc.body,stage,$('work')])el?.scrollTo({top:0,left:0,behavior:'instant'})
  queueHandles()
 }
-function fit(){stage.classList.toggle('manual36',!!(P.mode||P.scrollBox));queueHandles();let w=P.mode?(m?phone22:desktop22):m?390:Math.max(P.width,1080),box=$('work');factor=zoom||Math.min(1,(box.clientWidth-parseFloat(getComputedStyle(box).padding)*2-2)/w);if(!(factor>0))return;if(+frame.width!==w)frame.width=w;let h=Math.ceil(Math.max(doc.body.firstElementChild.offsetHeight,doc.body.firstElementChild.scrollHeight));if(P.mode)h=m?844:Math.max(780,Math.round(w*.625),zoom?0:Math.floor((box.clientHeight-40)/factor));if(!(h>0))return;if(+frame.height!==h)frame.height=h;$('width22').hidden=!P.mode;$('size').hidden=!!P.mode;viewport22();let useZoom=narrow()&&CSS.supports('zoom','0.9')
+function fit(){stage.classList.toggle('manual36',!!(P.mode||P.scrollBox));queueHandles();let w=P.mode?(m?phone22:desktop22):m?390:Math.max(P.width,1080),box=$('work');factor=zoom||Math.min(1,(box.clientWidth-parseFloat(getComputedStyle(box).padding)*2-2)/w);if(!(factor>0))return;if(+frame.width!==w)frame.width=w;let h=Math.ceil(Math.max(doc.body.firstElementChild.offsetHeight,doc.body.firstElementChild.scrollHeight));if(P.mode)h=w===innerWidth?innerHeight:m?844:Math.round(w*9/16);if(!(h>0))return;if(+frame.height!==h)frame.height=h;$('width22').hidden=!P.mode;$('size').hidden=!!P.mode;viewport22();let useZoom=narrow()&&CSS.supports('zoom','0.9')
 frame.style.zoom=useZoom?String(factor):''
 frame.style.transform=useZoom?'none':'scale('+factor+')'
 stage.style.cssText='width:'+Math.ceil(w*factor)+'px;height:'+Math.ceil(h*factor)+'px;overflow:hidden';$('size').textContent=w+' px';$('scale').textContent=Math.round(factor*100)+'%';$('pc').classList.toggle('on',!m);$('phone').classList.toggle('on',!!m)}
 const watch=new ResizeObserver(fit);new ResizeObserver(fit).observe($('work'))
-function download(code){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code?result():pack()],{type:'text/plain;charset=utf-8'}));a.download=code?'JanitorAI.txt':'Studio-40.json';a.click();bearEvent(code?'studio/download-html':'studio/download-project');setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function download(code){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code?result():pack()],{type:'text/plain;charset=utf-8'}));a.download=code?'JanitorAI.txt':'Studio-42.json';a.click();bearEvent(code?'studio/download-html':'studio/download-project');setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 async function copyCode(){
  const text=result(),old=document.activeElement,tmp=document.createElement('textarea')
  tmp.value=text;tmp.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';document.body.append(tmp);tmp.focus();tmp.select()
@@ -1164,7 +1205,7 @@ function structure30(keys,copy){
  })
  return {source,markup:a.innerHTML,keys:added.map(x=>path(x[1]))}
 }
-const props30=['color','background','background-color','border-radius','font-size','opacity','rotate','width','height','translate','display','z-index','position']
+const props30=['top','right','bottom','left','margin-top','margin-bottom','gap','color','background','background-color','border-radius','font-size','opacity','rotate','width','height','translate','display','z-index','position']
 function act30(op){
  $('pop').hidden=true
  let keys=keys30(),k=keys.at(-1)
@@ -1562,7 +1603,7 @@ selected=-1;t=0;zoom=0;drag=null;pickedIndex=0
 if(document.body.classList.contains('full'))preview()
 change({...D});panel(!narrow());$('work').scrollTo(0,0);say('Базовый профиль восстановлен. Вернуть проект — ↶')
 }
-function queueHandles(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;positionHandles()})}
+function queueHandles(){measure42();if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;positionHandles()})}
 function targetEl(){
 if(P.mode){
  if(!targetKey)return null
@@ -1651,9 +1692,9 @@ if(d.base.mode){
 P=d.base;if(d.patch)change(d.patch);queueHandles()
 }
 $('handles').onpointercancel=()=>{if(resize){P=resize.base;resize=null;draw();ui()}}
-let desktop22=1600,phone22=390
+let desktop22=innerWidth>850?innerWidth:1600,phone22=innerWidth<=850?innerWidth:390
 function viewport22(){
- $('width22').innerHTML=(m?[320,360,390,430]:[1080,1280,1366,1440,1600,1920]).map(w=>'<option '+(w===(m?phone22:desktop22)?'selected':'')+'>'+w+'</option>').join('')
+ $('width22').innerHTML=[...new Set(m?[320,360,390,430,phone22]:[1080,1280,1366,1440,1600,1920,desktop22])].sort((a,b)=>a-b).map(w=>'<option '+(w===(m?phone22:desktop22)?'selected':'')+'>'+w+'</option>').join('')
 }
 const local26=new Map()
 function broken22(){
@@ -1677,7 +1718,39 @@ function broken22(){
  }
 }
 const shell34="<div id=\"root\"><div class=\"_wrapper_13xo6_1 \"><header class=\"_header_1vqwy_1 profile-top-bar-flex-outer pp-top-bar-outer\"><div class=\"_bar_1vqwy_7 pp-top-bar profile-top-bar pp-top-bar-inner\"><div class=\"_left_1vqwy_23 profile-top-box-flex-inner pp-top-bar-left\"><div class=\"_logoContainer_1vqwy_33 profile-top-bar-logo-box\"><a class=\"_compact_a2d0l_1 pp-top-bar-logo profile-top-bar-logo\">JAI</a></div><nav class=\"_nav_85eqn_1 pp-top-bar-tabs\"><span class=\"_pill_85eqn_27\"></span><a class=\"_tab_85eqn_50\">Home</a><a class=\"_tab_85eqn_50\">For you</a></nav></div><div class=\"_spacer_1vqwy_56 profile-top-box-search-input-spacer-top pp-top-bar-search-spacer-top\"></div><div class=\"_searchInputContainer_1vqwy_39 profile-top-bar-search-wrapper\"><div class=\"_container_15rvx_1 profile-top-bar-search-box pp-top-bar-search-box\"><div class=\"_form_d8bkw_169 pp-top-bar-search-form\"><form><div class=\"_inputGroup_d8bkw_1 profile-top-bar-search-input-group pp-top-bar-search-input-group\"><div class=\"_leftElement_d8bkw_8 pp-top-bar-search-icon\">⌕</div><div class=\"_inputContainer_d8bkw_27 pp-top-bar-search profile-top-bar-search search-input pp-top-bar-search-input\"><input id=\"search-input\" placeholder=\"Search\"></div><div class=\"_rightElement_d8bkw_75 pp-top-bar-search-right\" role=\"button\"></div></div></form><div class=\"_filterButton_d8bkw_164 pp-top-bar-filter-button\"><button type=\"button\">▽</button></div></div></div></div><div class=\"_spacer_1vqwy_56 profile-top-box-search-input-spacer-bottom pp-top-bar-search-spacer-bottom\"></div><div class=\"pp-top-bar-right _right_1vqwy_48\"><div class=\"_container_1cj8a_1\"><a class=\"_createButton_1cj8a_23 pp-top-bar-create-char profile-top-bar-create-char glow-on-hover\">＋ Create a Character</a><div class=\"_notificationsContainer_ubrhm_2 pp-top-bar-notifications profile-top-bar-notifications\"><button class=\"_notificationsButton_ubrhm_7 pp-top-bar-notifications-button profile-top-bar-notifications-button\" type=\"button\">♧</button></div><button class=\"chakra-button chakra-menu__menu-button pp-top-bar-app-menu profile-top-bar-app-menu _buttonDesktop_1ot59_61 css-rvct59\" type=\"button\">●</button></div></div></div></header><main class=\"_main_8e84q_1 _customPadding_8e84q_16\"><div class=\"chakra-stack profile-page-container _center_rta4k_2 css-14l6kwv\"><div class=\"pp-page-background profile-page-background _backgroundImage_1woac_27 css-kfhiin\"></div><div class=\"profile-page-flex _layout_1guh8_1 css-1wfbrwg\"><div class=\"pp-uc-background profile-uc-background profile-uc-background-flex _card_107xt_1 css-1k0ajgq\"><div class=\"profile-background-box-1 css-0\"></div><div class=\"profile-background-box-2 _tint_4bjuh_1 css-17kq3e7\"></div><div class=\"profile-background-box-3 _sheen_4bjuh_22 css-1u4wp4l\"></div><div class=\"profile-info-wrapper-box _wrapper_107xt_31 css-15vqpxh\"><div class=\"chakra-stack profile-info-stack _infoStack_4wbmy_1 css-8g8ihq\"><div class=\"chakra-stack profile-info-hstack _infoRow_4wbmy_7 css-1uodvt1\"><div class=\"pp-uc-avatar-container profile-avatar-container _container_tmqo1_1 css-79elbk\"></div><div class=\"chakra-stack profile-info-stack-inner _infoColumn_4wbmy_14 css-11jxqc6\"><div class=\"profile-info-stack-inner-flex _titleRow_4wbmy_23 css-lbyqo2\"><h2 class=\"chakra-heading pp-uc-title profile-title-heading _title_4wbmy_23 css-18242y1\"></h2><div class=\"profile-janitor-plus-box _badgeBox_4wbmy_51 css-17c2y77\"></div></div><div class=\"pp-uc-followers-count profile-followers-count _followers_4wbmy_61 css-tj1bag\"><span>1,024</span><span>followers</span></div><div class=\"pp-uc-member-since profile-member-since-box _memberSince_4wbmy_69 css-16mo0z4\">Member since 2024</div><div class=\"profile-badges\"></div></div></div><div class=\"pp-uc-about-me profile-about-me _aboutMe_1d653_2 css-p5wazl _alignedImages_1d653_47\"></div><div class=\"_actions_4wbmy_227 css-3nlpdq\"><div class=\"chakra-stack _actionsRow_4wbmy_232 css-1aq5geu\"><button class=\"Btn pp-uc-follow-button profile-uc-follow-button\" data-following=\"false\"><span class=\"pp-uc-follow-text\">Follow ＋</span></button><button class=\"chakra-menu__menu-button pp-uc-options-menu\">•••</button></div></div></div></div></div><div class=\"profile-page-container-flex-box _content_1guh8_20 css-1747r9t\"><div class=\"chakra-tabs profile-tabs-chakra-tabs _tabs_1uckt_1 css-1bx5ylf\" id=\"profile-tabs\"><div class=\"chakra-tabs__tablist pp-tabs-wrapper profile-tabs-wrapper _tabList_1uckt_13 css-vaypm2\" role=\"tablist\"><button data-tab=\"characters\" class=\"chakra-tabs__tab pp-tabs-button profile-tabs-button _tab_1uckt_1 css-1nrqjj0\" role=\"tab\" aria-selected=\"true\" data-index=\"0\" type=\"button\">Characters</button><div class=\"chakra-tabs__tab-indicator pp-tabs-indicator profile-tabs-indicator _indicator_1uckt_105 css-h3ayx3\"></div></div><div class=\"chakra-tabs__tab-panels pp-tabs-panels profile-tabs-panels _panels_1uckt_112 css-1eee8fp\"><div class=\"chakra-tabs__tab-panel profile-tab-panel _panel_1uckt_112 css-1cfoi85\" data-tab=\"characters\" role=\"tabpanel\"><div class=\"_characters_1t3jl_1 css-2n7zf2\"><div class=\"characters-list-container-flex _containerMd_1vh8e_9 css-1qft3au\"><div class=\"character-list-pagination-flex _paginationRow_ju1m6_1 css-m8ywhg\"><div class=\"character-list-pagination-box _paginationBox_ju1m6_8 css-dh2zqo\" data-scroll-target=\"pagination\"><div class=\"profile-badge-flex-outer Btn2-purple pp-pg-total\"><p class=\"css-wd8hou\"><strong></strong> characters</p></div></div><div class=\"profile-filters-flex-outer _outerColumn_1r2py_2 css-1cdqd3a\"><div class=\"profile-filters-flex-inner _innerFirst_1r2py_16 css-sxixz4\"><div class=\"profile-filters-flex-inner-hassearchfilter _search_1r2py_46 css-1wt31gl\"><div class=\"chakra-input__group profile-character-search-input-group _groupMd_12bsb_14 css-1y0e7gb\"><input placeholder=\"Search for characters...\" class=\"chakra-input _searchInput_11rk0_1 pp-fl-search-input profile-character-search-input _input_11rk0_18 css-1g2mcom\"></div></div><button class=\"chakra-button pp-fl-filter-button profile-filter-button _button_1j6tj_2 css-1n2in4t\" type=\"button\">Filters</button><div class=\"profile-filters-flex-inner-onorderchanged _orderLast_1r2py_59 css-1i3ggec\"><div class=\"default transparent css-b62m3t-container\"><span class=\"css-7pg0cj-a11yText\"></span><span role=\"log\" class=\"css-7pg0cj-a11yText\"></span><div class=\"react-select__control css-13cymwt-control\"><div class=\"react-select__value-container react-select__value-container--has-value css-hlgwow\"><div class=\"react-select__single-value css-1dimb5e-singleValue\">Latest ▾</div><input role=\"combobox\" class=\"css-1hac4vs-dummyInput\"></div><div class=\"react-select__indicators css-1wy0on6\"><span class=\"react-select__indicator-separator css-1u9des2-indicatorSeparator\"></span><div class=\"react-select__indicator react-select__dropdown-indicator css-1xc3v61-indicatorContainer\"></div></div></div></div></div></div></div></div><div><p class=\"chakra-text pp-cc-list-empty css-0\"></p></div></div></div></div></div></div></div></div></div></main><footer class=\"_footer_iuvhl_1 pp-footer\"></footer></div></div>"
-let data34=null
+let data34=null,badgeCount41=6
+try{badgeCount41=Number(localStorage.getItem('previewBadges41')??6)}catch{}
+function badges41(n){
+ badgeCount41=Math.min(100,Math.max(0,Math.floor(n)||0))
+ try{localStorage.setItem('previewBadges41',badgeCount41)}catch{}
+ draw()
+}
+const base41=`
+html{--chakra-space-1:.25rem;--chakra-space-1-5:.375rem;--chakra-space-2:.5rem;--chakra-space-3:.75rem;--chakra-space-4:1rem;--chakra-space-5:1.25rem;--chakra-space-6:1.5rem;--chakra-space-8:2rem;--chakra-space-12:3rem;--chakra-sizes-full:100%;--chakra-sizes-8:2rem;--chakra-sizes-10:2.5rem;--chakra-fontSizes-sm:.875rem;--chakra-fontSizes-md:1rem;--chakra-fontSizes-2xl:1.5rem;--chakra-fontSizes-3xl:1.875rem;--chakra-fontWeights-bold:700;--chakra-fontWeights-semibold:600;--chakra-radii-md:.375rem}
+@layer mock{
+.profile-page-flex{padding:0;align-items:normal}
+.pp-uc-background{display:flex;flex-direction:column;align-items:start;width:auto;min-width:100%;padding:12px;gap:16px;height:fit-content}
+.profile-info-wrapper-box{position:relative;width:100%}
+.profile-info-stack,.profile-info-stack-inner{gap:8px}
+.profile-info-hstack{gap:8px}
+.profile-info-stack-inner{flex:1;overflow:hidden}
+.profile-info-stack-inner-flex{display:flex;align-items:center;overflow:hidden;min-width:0;margin-right:48px}
+.pp-uc-title{font-size:24px;line-height:1.33;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.pp-uc-followers-count{display:block}
+.pp-uc-member-since{font-size:14px}
+.pp-uc-avatar-container{width:auto;max-width:none;position:relative}
+.pp-uc-avatar{width:120px;height:120px;vertical-align:top}
+.profile-badges{flex-wrap:wrap;gap:6px}
+.profile-badge,.profile-badge-img{width:32px;height:32px}
+.profile-badge-img{object-fit:contain}
+.css-3nlpdq{width:100%}
+.css-1aq5geu{margin-top:20px;flex-wrap:wrap;gap:8px}
+.pp-uc-follow-flex{display:flex;gap:8px}
+.pp-uc-options-menu,.pp-uc-follow-button{height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;position:relative;padding:0 16px;white-space:nowrap}
+.pp-uc-about-me:not(:empty){margin-top:16px}
+@media(min-width:30em){.css-1aq5geu{gap:16px}}
+@media(min-width:48em){.pp-uc-background{min-width:36rem;max-width:40rem}.pp-uc-avatar{width:150px;height:150px}.pp-uc-title{font-size:30px;line-height:1.2}}
+}`
 const profileCSS40='https://frontend-production-assets.b-cdn.net/PublicProfilePage-CI4s3LR8.css'
 let active40='',state40='',localSheet40=''
 const file40=document.createElement('input')
@@ -1691,7 +1764,10 @@ file40.onchange=async()=>{
 }
 function nativeHeader40(){
  const status=$('nativeStatus40')
- status.hidden=!P.mode
+ let base=doc.getElementById('base41')
+ if(!base){base=doc.createElement('style');base.id='base41';base.textContent=base41;doc.getElementById('theme').before(base)}
+ base.media=P.mode?'all':'not all'
+ status.hidden=$('sim42').hidden=!P.mode
  const path=P.mode&&!localSheet40?(data34?.sheet||profileCSS40):''
  if(path!==active40){
   active40=path
@@ -1753,7 +1829,19 @@ function hydrate22(doc=frame.contentDocument,markup=P.markup){
  q('.pp-uc-avatar-container').innerHTML=img(d.avatar||(url(P.avatar)?P.avatar:svg(bear.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))),'pp-uc-avatar profile-avatar _avatar_tmqo1_25 css-gj5rdz')
  if(d.followers)q('.pp-uc-followers-count span').textContent=d.followers
  if(d.member)q('.pp-uc-member-since').textContent=d.member
- q('.profile-badges').innerHTML=(d.badges||[icon('✦'),icon('♛')]).map(x=>img(x,'profile-badge-img')).join('')
+ const badges=q('.profile-badges')
+ badges.classList.add('chakra-stack','_badges_1v5iu_1','css-1n7vfh0')
+ q('.pp-uc-member-since').before(badges)
+ badges.innerHTML=(d.badges||Array.from({length:badgeCount41},(_,i)=>icon(['✦','♛','♥','✧'][i%4]))).map(x=>'<div class="profile-badge _badge_1v5iu_1 css-x3wokz">'+img(x,'profile-badge-img _badgeImage_1v5iu_15 css-1x0d536')+'</div>').join('')
+ if(!badges.children.length)badges.remove()
+ const follow=q('.pp-uc-follow-button'),wrap=doc.createElement('div')
+ wrap.className='pp-uc-follow-flex profile-uc-follow-flex _row_1mfc6_1 css-1vakbk4'
+ follow.before(wrap);wrap.append(follow)
+ follow.firstElementChild.className='chakra-text pp-uc-follow-text profile-uc-follow-text _label_1mfc6_6 css-e9kr8m'
+ follow.firstElementChild.textContent='Follow'
+ const options=q('.pp-uc-options-menu')
+ options.classList.add('chakra-button','profile-uc-options-menu','_button_4wbmy_247','css-15w88gn')
+ options.innerHTML='<span>Options</span><span class="chakra-button__icon">⌄</span>'
  }
  q('.pp-uc-about-me').replaceChildren(fragment21(markup,true).content)
  const n=d.cards?d.cards.length:P.empty?0:P.count
@@ -1782,14 +1870,14 @@ function hydrate22(doc=frame.contentDocument,markup=P.markup){
  }
  })
  for(const el of doc.querySelectorAll('.pp-uc-about-me img')){const tmp=local26.get(el.getAttribute('src')||path21(el));if(tmp)el.src=tmp;el.draggable=false}
- if(doc===frame.contentDocument)broken22()
+ if(doc===frame.contentDocument){broken22();measure42()}
 }
 $('right').addEventListener('click',e=>{let k=e.target.closest('[data-img22]')?.dataset.img22;if(k)show21(k,true)})
 doc.addEventListener('error',broken22,true)
-doc.addEventListener('load',broken22,true)
+doc.addEventListener('load',()=>{broken22();measure42()},true)
 
 let targetKey='', movingImport=null,skipImportClick=false
-const native21=[['Верхняя панель','.pp-top-bar'],['Логотип','.profile-top-bar-logo-box'],['Навигация','.pp-top-bar-tabs'],['Поиск по сайту','#search-input'],['Создание персонажа','.pp-top-bar-create-char'],['Уведомления','.pp-top-bar-notifications-button'],['Меню','.pp-top-bar-app-menu'],['Страница','.profile-page-flex'],['Шапка','.pp-uc-background'],['Биография','.pp-uc-about-me'],['Значки','.profile-badges'],['Поиск персонажей','.pp-fl-search-input'],['Фильтр','.pp-fl-filter-button'],['Сортировка','.profile-filters-flex-inner-onorderchanged'],['Портрет бота','.pp-cc-avatar'],['Изображение автора','.pp-uc-avatar'],...layers.slice(0,start).filter((_,i)=>![6,7,8,18].includes(i))]
+const native21=[['Подписка + опции','.css-1aq5geu'],['Контейнер действий','.css-3nlpdq'],['Обёртка подписки','.pp-uc-follow-flex'],['Данные автора','.profile-info-stack-inner'],['Портрет и данные','.profile-info-hstack'],['Стек автора','.profile-info-stack'],['Обёртка шапки','.profile-info-wrapper-box'],['Фото карточки · контейнер','.profile-character-card-avatar-aspect-ratio'],['Сетка карточки','.profile-character-card-stack'],['Верхняя панель','.pp-top-bar'],['Логотип','.profile-top-bar-logo-box'],['Навигация','.pp-top-bar-tabs'],['Поиск по сайту','#search-input'],['Создание персонажа','.pp-top-bar-create-char'],['Уведомления','.pp-top-bar-notifications-button'],['Меню','.pp-top-bar-app-menu'],['Страница','.profile-page-flex'],['Шапка','.pp-uc-background'],['Биография','.pp-uc-about-me'],['Значки','.profile-badges'],['Поиск персонажей','.pp-fl-search-input'],['Фильтр','.pp-fl-filter-button'],['Сортировка','.profile-filters-flex-inner-onorderchanged'],['Портрет бота','.pp-cc-avatar'],['Изображение автора','.pp-uc-avatar'],...layers.slice(0,start).filter((_,i)=>![6,7,8,18].includes(i))]
 function fragment21(str,preview=false){
  let a=document.createElement('template');a.innerHTML=str
  if(preview)for(let n of a.content.querySelectorAll('*')){
@@ -1828,7 +1916,7 @@ function find21(n){
 }
 function show21(key,scroll=false){
  targetKey=key;selected=-1;t=15;ui();layerPanel32();highlight();$('right').scrollTop=0
- let el=key&&doc.querySelector(key)
+ let el=key&&doc.querySelector(key);if(!el)return say('Элемент отсутствует в этом профиле')
  if(scroll&&el){for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true
  el.scrollIntoView({block:'center',inline:'nearest'})}
 }
@@ -1844,7 +1932,8 @@ function patch21(source,prop,value,phone=m){
  if(!value)return source
  let inline=['width','height','translate','rotate'].includes(prop)&&targetKey&&(getComputedStyle(doc.querySelector(targetKey)).display==='inline'||(i>=0&&P.source.slice(i,i+marker.length+targetKey.length+165).includes('display:inline-block!important;')))
  let limits=['width','height'].includes(prop)?'box-sizing:border-box!important;min-'+prop+':'+value+'!important;max-'+prop+':'+value+'!important;':''
- let rule='body:is(body,#studio21a):is(body,#studio21b) '+targetKey+'{'+(inline?'display:inline-block!important;':'')+limits+prop+':'+value+'!important;}'
+ let selector=targetKey.replace(/(::(?:before|after))?$/,(_,pseudo)=>':is(*,#studio21a):is(*,#studio21b)'+(pseudo||''))
+ let rule=selector+'{'+(inline?'display:inline-block!important;':'')+limits+prop+':'+value+'!important;}'
  let line=marker+(phone?'@media(max-width:760px){'+rule+'}':rule)+'/* end21 */'
  let idx=phone?-1:source.indexOf('/* Studio21 phone ')
  return idx<0?source.trimEnd()+'\n'+line:source.slice(0,idx)+line+'\n'+source.slice(idx)
@@ -1888,10 +1977,10 @@ function apply23(n,i,v){
  let re=new RegExp('\\s*/\\* Layout23 '+device+' [0-9 ]+\\*/[\\s\\S]*?/\\* EndLayout23 \\*/','g')
  let source=P.source.replace(re,'')
  if(n>=0){
- let q='body:is(body,#s23a):is(body,#s23b):is(body,#s23c) .pp-cc-list-container',card=q+' > .pp-cc-wrapper'
+ let q=':is(*,#s23a):is(*,#s23b):is(*,#s23c) .pp-cc-list-container',card=q+' > .pp-cc-wrapper'
  let rule=(sel,s)=>sel+'{'+s.split(';').filter(Boolean).map(x=>x+'!important;').join('')+'}\n'
  let css=rule(q,'display:'+(strip?'flex':'grid')+';flex-flow:row nowrap;grid-template-columns:repeat('+(n===3?1:c)+',minmax(0,1fr));grid-auto-flow:row;grid-template-rows:none;gap:'+(n>=3?0:g)+'px;align-items:start;justify-content:flex-start;box-sizing:border-box;min-width:0;width:100%;max-width:100%;height:auto;max-height:'+(n===2?h+'px':'none')+';overflow-x:'+(strip?'auto':n===2?'hidden':'visible')+';overflow-y:'+(strip?'hidden':n===2?'auto':'visible')+';scrollbar-width:thin;touch-action:auto;scroll-snap-type:'+(strip?'x proximity':'none')+(strip?';padding-block:32px 48px':''))
- css+=rule('body:is(body,#s23a):is(body,#s23b) .profile-page-container-flex-box','min-width:0;max-width:100%;box-sizing:border-box')
+ css+=rule(':is(*,#s23a):is(*,#s23b) .profile-page-container-flex-box','min-width:0;max-width:100%;box-sizing:border-box')
  css+=rule(card,'position:relative;inset:auto;grid-area:auto;box-sizing:border-box;min-width:0;max-width:100%;width:'+(strip||n===3?w+'px':'100%')+';flex:0 0 auto;margin:0;scroll-snap-align:start;justify-self:center')
  if(n>=3)css+=rule(card+' ~ .pp-cc-wrapper','margin-'+(strip?'left':'top')+':-'+Math.min(o,w-60)+'px')+rule(card+':is(:hover,:focus-within)','z-index:99')
  if(n===4)css+=rule(card+':nth-child(odd)','rotate:-2deg')+rule(card+':nth-child(even)','rotate:2deg')
@@ -1904,9 +1993,12 @@ function apply23(n,i,v){
 
 function inspect21(){
  let r=$('right'),el=targetKey&&doc.querySelector(targetKey),isOwn=targetKey.includes(' > ')
- if(!el){r.innerHTML='<h3>Загруженный профиль</h3><button class=pink onclick="openList23()">Раскладка ботов ↔</button><p>Нажмите на текст, изображение или карточку в макете. Потяните элемент, чтобы переместить его.</p><button onclick="toggleTree()">Слои профиля</button><button onclick="go(10)">＋ Добавить</button><button onclick="go(9)">Исходный код</button><button onclick="go(7)">Получить код</button>';return}
+ if(!el){r.innerHTML='<h3>Загруженный профиль</h3>'+(!data34?.header?'<label>Бейджи в превью<input type=number min=0 max=100 value="'+badgeCount41+'" onchange="badges41(+this.value)"></label>':'')+'<button class=pink onclick="openList23()">Раскладка ботов ↔</button><p>Нажмите на текст, изображение или карточку в макете. Потяните элемент, чтобы переместить его.</p><button onclick="toggleTree()">Слои профиля</button><button onclick="go(10)">＋ Добавить</button><button onclick="go(9)">Исходный код</button><button onclick="go(7)">Получить код</button>';return}
  let cs=getComputedStyle(el),[x,y]=coords21(el)
  let html='<h3>'+esc(isOwn?name21(el):native21.find(x=>x[1]===targetKey)?.[0]||'Слой')+'</h3>'
+ if(el.closest('.css-1aq5geu')||el.matches('.css-3nlpdq,.profile-badges')){
+ html+='<div class=row><button onclick="show21(&quot;.css-1aq5geu&quot;,true)">Обе кнопки</button><button onclick="show21(&quot;.profile-badges&quot;,true)">Значки</button></div>'
+ }
  if(targetKey===listKey23)html+=layout23()
  else if(el.closest(listKey23))html+='<button class=pink onclick="openList23()">Раскладка ботов ↔</button>'
  let parent=find21(el.parentElement)
@@ -1926,12 +2018,13 @@ function inspect21(){
  html+='<div class=row>'+number('Размер текста','font-size',parseFloat(cs.fontSize))+number('Скругление','border-radius',parseFloat(cs.borderRadius))+'</div>'
  html+='<div class=row>'+number('Сдвиг X','x',x)+number('Сдвиг Y','y',y)+'</div><div class=row>'+number('Ширина','width',el.offsetWidth)+number('Высота','height',el.offsetHeight)+'</div><div class=row>'+number('Поворот °','rotate',parseFloat(cs.rotate)||0,'deg')+number('Видимость %','opacity',cs.opacity*100,'%')+'</div>'
  html+='<button onclick="set21(\'display\',\''+(cs.display==='none'?'block':'none')+'\');ui()">'+(cs.display==='none'?'Показать':'Скрыть')+'</button><button onclick="clear21()">Сбросить стиль слоя</button><button onclick="go(9)">Исходный код</button>'
+ html+='<details><summary>Положение и отступы</summary><label>Позиция<select onchange="set21(&quot;position&quot;,this.value)">'+['static','relative','absolute','fixed','sticky'].map(x=>'<option '+(cs.position===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'+['top','right','bottom','left','margin-top','margin-bottom','gap','z-index'].map((k,i)=>number(['Сверху','Справа','Снизу','Слева','Отступ сверху','Отступ снизу','Интервал','Z'][i],k,parseFloat(cs.getPropertyValue(k)),i===7?'':'px')).join('')+'</details>'
  if(isOwn)html+='<button onclick="act30(&quot;del&quot;)">Удалить блок</button>'
  r.innerHTML=html
 }
 function clear21(){
  let source=P.source
- for(let prop of ['color','background','background-color','translate','width','height','rotate','opacity','display','border-radius','font-size'])source=patch21(source,prop,'')
+ for(let prop of props30)source=patch21(source,prop,'')
  change({source})
 }
 function add21(kind){
@@ -1942,7 +2035,8 @@ $('right').addEventListener('input',e=>{
  let n=e.target,k=n.dataset.prop21
  if(!P.mode)return
  if(n.dataset.content21!==undefined)return edit21(n.dataset.content21,n.value)
- if(!k||!n.value||!n.validity.valid)return
+ if(!k||!n.validity.valid)return
+ if(!n.value){if(k!=='x'&&k!=='y')set21(k,'');return}
  if(k==='x'||k==='y')return move21(...['x','y'].map(s=>+$('right').querySelector('[data-prop21="'+s+'"]').value))
  set21(k,n.value+(n.dataset.unit||''))
 })
